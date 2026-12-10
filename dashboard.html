@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202610211345';
+  window.__BUILD = '202612101930';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -2347,6 +2347,15 @@
   .mchip.active { background: linear-gradient(180deg, var(--gold-light), var(--gold)); color: var(--on-gold); border-color: transparent; }
   .mchip .seg-n { font-size: 11px; opacity: .8; }
   .tdd-colours .mchip { height: 30px; font-size: 12.5px; }
+  /* Booking age: show only bookings booked at least N days ago */
+  .tdd-age { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+  .tdd-age input[type=range] { flex: 1 1 220px; max-width: 360px; accent-color: var(--gold); height: 28px; }
+  .tdd-age.off input[type=range] { opacity: .45; }
+  .tdd-age-val { font-size: 13px; color: var(--text-secondary); min-width: 210px; }
+  .tdd-age-val b { color: var(--gold-light); font-size: 15px; }
+  .tdd-age-pre { display: inline-flex; gap: 6px; }
+  .tdd-age-pre .mchip { height: 30px; padding: 0 10px; font-size: 12.5px; }
+  @media (max-width: 600px) { .tdd-age input[type=range] { flex-basis: 100%; max-width: none; order: 5; } .tdd-age-val { min-width: 0; flex-basis: 100%; order: 6; } }
   .tdd-model-sum { font-size: 13px; color: var(--text-secondary); margin: 2px 0 10px; line-height: 1.6; }
   .tdd-model-sum b { color: var(--text-primary); }
   .tdd-model-sum .link-btn { color: var(--gold-light); margin-left: 4px; }
@@ -2958,6 +2967,13 @@
       <button type="button" class="seg" data-tdd="late">Late</button>
       <button type="button" class="seg" data-tdd="week">This week</button>
       <button type="button" class="seg" data-tdd="nodate">No date</button>
+    </div>
+    <div class="tdd-age" id="tddAge">
+      <span class="mchip-lb">Booking age</span>
+      <button type="button" class="mchip active" data-tdd-age-all aria-pressed="true">All ages</button>
+      <input type="range" id="tddAgeRange" min="1" max="60" step="1" value="30" aria-label="Show bookings older than this many days">
+      <span class="tdd-age-val" id="tddAgeVal"></span>
+      <span class="tdd-age-pre"><button type="button" class="mchip" data-tdd-age="7">7</button><button type="button" class="mchip" data-tdd-age="15">15</button><button type="button" class="mchip" data-tdd-age="30">30</button><button type="button" class="mchip" data-tdd-age="45">45</button><button type="button" class="mchip" data-tdd-age="60">60</button></span>
     </div>
     <div class="tdd-models" id="tddModels" role="group" aria-label="Model"></div>
     <div class="tdd-models tdd-colours" id="tddColours" role="group" aria-label="Colour"></div>
@@ -8311,6 +8327,7 @@ function renderTddCards(rows){
       <div class="bk-top"><b class="bk-name">${esc(r.customer || 'Customer')}</b><span class="bk-when bk-w-${tone}">${esc(when)}</span></div>
       <div class="bk-bike">${esc(`${r.model} · ${r.colour}`.replace(/^ · | · $/g, ''))}${r.tdd && r.priorityClass === 'date' ? ` <span class="bk-date">· TDD ${esc(r.tdd)}</span>` : ''}</div>
       <div class="bk-info"><span class="bk-stock bk-s-${stockTone}">${esc(r.stockText.replace(/^(✅|🟡|❌)\s*/, ''))}</span>
+        ${r.booked ? `<span>Booked ${esc(r.booked)}${r.bookedAgo != null ? ` (${fmtInt(r.bookedAgo)} day${r.bookedAgo === 1 ? '' : 's'})` : ''}</span>` : ''}
         <span>Receipt ${esc(r.slipNo || '—')}</span>${isAdmin && r.exec ? `<span>${esc(canonName(r.exec).replace(/^#+\s*/, ''))}</span>` : ''}
         ${r.carried ? '<span class="carried-tag">carried over</span>' : ''}</div>
       <div class="bk-act"><span class="bk-mob">${maskMobile(r.mobile, r.exec)}</span>
@@ -8320,6 +8337,16 @@ function renderTddCards(rows){
   }).join('') + (rows.length > shown.length ? `<button type="button" class="td-more" data-tdd-all>Show all ${fmtInt(rows.length)}</button>` : '');
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-tdd-all]')) { TDD_CARDS_ALL = true; renderTddTable(TDD_ROWS_CACHE); } });
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-tdd-age-all]'), p = e.target.closest('[data-tdd-age]');
+  if (!a && !p) return;
+  TDD_AGE = a ? 0 : +p.dataset.tddAge; TDD_CARDS_ALL = false; renderTddTable(TDD_ROWS_CACHE);
+});
+{ let ageRaf = 0; document.addEventListener('input', (e) => {
+  if (e.target.id !== 'tddAgeRange') return;
+  TDD_AGE = +e.target.value; TDD_CARDS_ALL = false;
+  cancelAnimationFrame(ageRaf); ageRaf = requestAnimationFrame(() => renderTddTable(TDD_ROWS_CACHE));
+}); }
 
 // One-tap filters above the TDD list: Today, Late, This week (next 7 days), No date.
 let TDD_FILTER = 'all';
@@ -8333,6 +8360,20 @@ function tddFilterOk(r){
 // Model filter: one chip per model (family, e.g. "Classic 350"), with how many open bookings it
 // has; picking a model also offers its colours. Works together with the date chips above.
 let TDD_MODEL = '';    // modelFamilyKey, '' = all models
+// Booking age filter: 0 = all ages; N = only bookings booked N or more days ago (column C).
+let TDD_AGE = 0;
+function tddAgeOk(r){ return !TDD_AGE || (r.bookedAgo != null && r.bookedAgo >= TDD_AGE); }
+function renderTddAge(aged){
+  const box = document.getElementById('tddAge'); if (!box) return;
+  const range = document.getElementById('tddAgeRange'), val = document.getElementById('tddAgeVal');
+  if (TDD_AGE) range.value = TDD_AGE;
+  box.classList.toggle('off', !TDD_AGE);
+  const all = box.querySelector('[data-tdd-age-all]'); all.classList.toggle('active', !TDD_AGE); all.setAttribute('aria-pressed', String(!TDD_AGE));
+  box.querySelectorAll('[data-tdd-age]').forEach(b => b.classList.toggle('active', +b.dataset.tddAge === TDD_AGE));
+  val.innerHTML = TDD_AGE
+    ? `<b>${fmtInt(TDD_AGE)}+ days</b> old: ${fmtInt(aged.length)} booking${aged.length === 1 ? '' : 's'}`
+    : 'Move the slider to see bookings older than 1 to 60 days';
+}
 let TDD_COLOUR = '';   // upper-case colour, '' = all colours
 function tddModelOk(r){
   if (TDD_MODEL && modelFamilyKey(r.model) !== TDD_MODEL) return false;
@@ -8396,8 +8437,10 @@ document.addEventListener('click', (e) => {
 });
 function renderTddTable(allRows){
   TDD_ROWS_CACHE = allRows;
-  try { renderTddModelChips(allRows); } catch (e) { console.error('tdd models', e); }
-  const rows = allRows.filter(tddModelOk);
+  const aged = allRows.filter(tddAgeOk);
+  try { renderTddAge(aged); } catch (e) { console.error('tdd age', e); }
+  try { renderTddModelChips(aged); } catch (e) { console.error('tdd models', e); }
+  const rows = aged.filter(tddModelOk);
   const order = (document.getElementById('tddSortOrder') || {}).value || 'oldToNew';
   const chips = document.getElementById('tddChips');
   if (chips) chips.querySelectorAll('[data-tdd]').forEach(b => {
@@ -8412,6 +8455,9 @@ function renderTddTable(allRows){
     { key:'slipNo', label:'Slip / Receipt No' },
     { key:'customer', label:'Customer Name', raw:true, fmt: (v, row) =>
         esc(v) + (row.carried ? ` <span class="carried-tag" title="Booked ${esc(row.carried)} — carried over from an earlier month">carried over</span>` : '') },
+    { key:'booked', label:'Booking Date', raw:true, fmt: (v, row) => v
+        ? `${esc(v)}${row.bookedAgo != null ? ` <span style="color:var(--text-muted);font-size:11px">(${fmtInt(row.bookedAgo)} day${row.bookedAgo === 1 ? '' : 's'})</span>` : ''}`
+        : '<span style="color:var(--text-muted)">—</span>' },
     { key:'mobile', label:'Mobile No', raw:true, fmt: (v, row) => maskMobile(v, row.exec) +
         ' ' + waBtn(v, row.exec, row.days != null && row.days < 0 ? 'overdue' : 'deliveryReminder',
           { name: row.customer, model: row.model, colour: row.colour, tdd: row.days != null ? row.tdd : '' }) },
@@ -8453,13 +8499,13 @@ function wireTddControls(){
     btn.dataset.wired = '1';
     btn.addEventListener('click', () => {
       const order = (document.getElementById('tddSortOrder') || {}).value || 'oldToNew';
-      const sorted = sortTddRows(TDD_ROWS_CACHE.filter(r => tddModelOk(r) && tddFilterOk(r)), order);
+      const sorted = sortTddRows(TDD_ROWS_CACHE.filter(r => tddAgeOk(r) && tddModelOk(r) && tddFilterOk(r)), order);
       if (!sorted.length) { alert('Nothing to export for the current filter.'); return; }
-      const header = ['Slip/Receipt No', 'Customer', 'Mobile', 'Model', 'Colour', 'Executive', 'TDD', 'Days (negative = overdue)', 'Stock Status', 'Booking Status'];
+      const header = ['Slip/Receipt No', 'Customer', 'Booking Date', 'Mobile', 'Model', 'Colour', 'Executive', 'TDD', 'Days (negative = overdue)', 'Stock Status', 'Booking Status'];
       const csvCell = v => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
       const lines = [header.join(',')];
       sorted.forEach(r => lines.push([
-        r.slipNo, r.customer, maskMobilePlain(r.mobile, r.exec), r.model, r.colour, r.exec, r.tdd,
+        r.slipNo, r.customer, r.booked, maskMobilePlain(r.mobile, r.exec), r.model, r.colour, r.exec, r.tdd,
         (r.days == null ? r.tdd : r.days), r.stockText.replace(/[✅🟡❌]/g, '').trim(), r.status,
       ].map(csvCell).join(',')));
       const stamp = new Date().toISOString().slice(0, 10);
@@ -8707,6 +8753,9 @@ function renderPending(){
       // Marks a booking taken before the month being viewed, so a carried-over one is obvious
       // rather than looking like it was booked this month.
       carried: isCarriedOver(r[2]) ? fmtDate(asDate(r[2])) : '',
+      // Booking date (column C) and how many days ago that was.
+      booked: fmtDate(asDate(r[2])),
+      bookedAgo: (asDate(r[2]) instanceof Date && !isNaN(asDate(r[2]))) ? Math.max(0, Math.round((today - new Date(asDate(r[2]).getFullYear(), asDate(r[2]).getMonth(), asDate(r[2]).getDate())) / 86400000)) : null,
     };
   });
   renderTddTable(tddRows);
@@ -9980,7 +10029,7 @@ function todayDueHtml(){
   const list = rows.slice(0, 8).map(r => {
     const num = canMessage(r[7]) ? waNumber(r[6]) : '';
     return `<div class="td-row"><span class="bd-av td-av">${esc(bdayInitials(r[5]))}</span>
-      <span class="td-who"><b>${esc(str(r[5]) || 'Customer')}</b><small>${esc(`${str(r[3])} · ${str(r[4])}`.replace(/^ · | · $/g, ''))}${isAdmin && str(r[7]) ? ' · ' + esc(canonName(r[7]).replace(/^#+\s*/, '')) : ''}</small></span>
+      <span class="td-who"><b>${esc(str(r[5]) || 'Customer')}</b><small>${esc(`${str(r[3])} · ${str(r[4])}`.replace(/^ · | · $/g, ''))}${isAdmin && str(r[7]) ? ' · ' + esc(canonName(r[7]).replace(/^#+\s*/, '')) : ''}${fmtDate(asDate(r[2])) ? ' · Booked ' + esc(fmtDate(asDate(r[2]))) : ''}</small></span>
       ${num ? `<a class="td-call" href="tel:+${esc(num)}" aria-label="Call ${esc(str(r[5]))}">${callIcon}</a>` : ''}
       ${waBtn(r[6], r[7], 'deliveryReminder', { name: str(r[5]), model: str(r[3]), colour: str(r[4]), tdd: 'today' })}</div>`;
   }).join('');
