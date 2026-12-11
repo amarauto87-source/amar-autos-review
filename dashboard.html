@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202612101930';
+  window.__BUILD = '202612102015';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -2974,6 +2974,12 @@
       <input type="range" id="tddAgeRange" min="1" max="60" step="1" value="30" aria-label="Show bookings older than this many days">
       <span class="tdd-age-val" id="tddAgeVal"></span>
       <span class="tdd-age-pre"><button type="button" class="mchip" data-tdd-age="7">7</button><button type="button" class="mchip" data-tdd-age="15">15</button><button type="button" class="mchip" data-tdd-age="30">30</button><button type="button" class="mchip" data-tdd-age="45">45</button><button type="button" class="mchip" data-tdd-age="60">60</button></span>
+    </div>
+    <div class="tdd-age tdd-hold" id="tddHold" role="group" aria-label="Pending or hold bookings">
+      <span class="mchip-lb">Show</span>
+      <button type="button" class="mchip" data-tdd-hold="hide" aria-pressed="false">Pending</button>
+      <button type="button" class="mchip" data-tdd-hold="only" aria-pressed="false">Hold</button>
+      <button type="button" class="mchip active" data-tdd-hold="show" aria-pressed="true">Both</button>
     </div>
     <div class="tdd-models" id="tddModels" role="group" aria-label="Model"></div>
     <div class="tdd-models tdd-colours" id="tddColours" role="group" aria-label="Colour"></div>
@@ -8342,6 +8348,10 @@ document.addEventListener('click', (e) => {
   if (!a && !p) return;
   TDD_AGE = a ? 0 : +p.dataset.tddAge; TDD_CARDS_ALL = false; renderTddTable(TDD_ROWS_CACHE);
 });
+document.addEventListener('click', (e) => {
+  const h = e.target.closest('[data-tdd-hold]'); if (!h) return;
+  TDD_HOLD = h.dataset.tddHold; TDD_CARDS_ALL = false; renderTddTable(TDD_ROWS_CACHE);
+});
 { let ageRaf = 0; document.addEventListener('input', (e) => {
   if (e.target.id !== 'tddAgeRange') return;
   TDD_AGE = +e.target.value; TDD_CARDS_ALL = false;
@@ -8363,6 +8373,20 @@ let TDD_MODEL = '';    // modelFamilyKey, '' = all models
 // Booking age filter: 0 = all ages; N = only bookings booked N or more days ago (column C).
 let TDD_AGE = 0;
 function tddAgeOk(r){ return !TDD_AGE || (r.bookedAgo != null && r.bookedAgo >= TDD_AGE); }
+// Show filter: 'hide' = Pending (HOLD bookings left out), 'only' = Hold only, 'show' = Both (default).
+let TDD_HOLD = 'show';
+function tddIsHold(r){ return r.priorityClass === 'hold' || /\bHOLD\b/i.test(r.status || ''); }
+function tddHoldOk(r){ return TDD_HOLD === 'show' || (TDD_HOLD === 'hide' ? !tddIsHold(r) : tddIsHold(r)); }
+function renderTddHold(rows){
+  const box = document.getElementById('tddHold'); if (!box) return;
+  const n = rows.filter(tddIsHold).length;
+  box.querySelectorAll('[data-tdd-hold]').forEach(b => {
+    const on = b.dataset.tddHold === TDD_HOLD;
+    b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on));
+    const k = b.dataset.tddHold, cnt = k === 'show' ? rows.length : k === 'hide' ? rows.length - n : n;
+    b.innerHTML = `${k === 'show' ? 'Both' : k === 'hide' ? 'Pending' : 'Hold'} <span class="seg-n">${fmtInt(cnt)}</span>`;
+  });
+}
 function renderTddAge(aged){
   const box = document.getElementById('tddAge'); if (!box) return;
   const range = document.getElementById('tddAgeRange'), val = document.getElementById('tddAgeVal');
@@ -8437,7 +8461,9 @@ document.addEventListener('click', (e) => {
 });
 function renderTddTable(allRows){
   TDD_ROWS_CACHE = allRows;
-  const aged = allRows.filter(tddAgeOk);
+  const agedAll = allRows.filter(tddAgeOk);
+  try { renderTddHold(agedAll); } catch (e) { console.error('tdd hold', e); }
+  const aged = agedAll.filter(tddHoldOk);
   try { renderTddAge(aged); } catch (e) { console.error('tdd age', e); }
   try { renderTddModelChips(aged); } catch (e) { console.error('tdd models', e); }
   const rows = aged.filter(tddModelOk);
@@ -8499,7 +8525,7 @@ function wireTddControls(){
     btn.dataset.wired = '1';
     btn.addEventListener('click', () => {
       const order = (document.getElementById('tddSortOrder') || {}).value || 'oldToNew';
-      const sorted = sortTddRows(TDD_ROWS_CACHE.filter(r => tddAgeOk(r) && tddModelOk(r) && tddFilterOk(r)), order);
+      const sorted = sortTddRows(TDD_ROWS_CACHE.filter(r => tddAgeOk(r) && tddHoldOk(r) && tddModelOk(r) && tddFilterOk(r)), order);
       if (!sorted.length) { alert('Nothing to export for the current filter.'); return; }
       const header = ['Slip/Receipt No', 'Customer', 'Booking Date', 'Mobile', 'Model', 'Colour', 'Executive', 'TDD', 'Days (negative = overdue)', 'Stock Status', 'Booking Status'];
       const csvCell = v => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
