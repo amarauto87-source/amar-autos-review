@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202612102015';
+  window.__BUILD = '202612221945';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -2477,7 +2477,77 @@
   body.rp-open #findBox, body.rp-open #findResult, body.rp-open .mini-bar { display: none !important; }
   body.rp-open .rp-path > :not(.rp-show):not(.rp-path) { display: none !important; }
   body.rp-open .rp-show { display: revert; }
-  .rp-list { max-width: 760px; margin: 0 auto; padding-bottom: 10px; }
+  .rp-list { max-width: 1180px; margin: 0 auto; padding-bottom: 10px; }
+  /* Reports in a numbered series of small groups, in the order of a working day */
+  .rp-find { display: flex; gap: 10px; align-items: center; margin: 4px 0 14px; }
+  .rp-find input { flex: 1; min-width: 0; height: 44px; border-radius: 12px; padding: 0 14px; font-size: 15px; background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); }
+  .rp-series { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .rp-card { border-radius: 14px; overflow: hidden; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--border); }
+  .rp-ch-h { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--gold) 7%, transparent); }
+  .rp-no { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 18px; font-weight: 700; color: #1A1205; background: var(--gold); }
+  .rp-ch-t { flex: 1; min-width: 0; font-size: 16px; font-weight: 800; color: var(--text-primary); }
+  .rp-ch-t small { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
+  .rp-ch-c { font-size: 12.5px; color: var(--text-muted); }
+  .rp-card { scroll-margin-top: 70px; }
+  .rp-todo { border-radius: 16px; overflow: hidden; margin: 0 0 14px; background: var(--surface-1);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 55%, transparent); }
+  .rp-todo-h { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: color-mix(in srgb, var(--gold) 12%, transparent); }
+  .rp-todo-t { flex: 1; min-width: 0; font-size: 18px; font-weight: 800; color: var(--text-primary); }
+  .rp-todo-t small { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
+  .rp-wa { flex: 0 0 auto; height: 36px; padding: 0 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: #0B2E1A !important;
+    background: #3DDC84 !important; border: 0 !important; text-transform: none !important; letter-spacing: 0 !important; }
+  .rp-act { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; margin: 0; border: 0 !important; border-top: 1px solid var(--border) !important;
+    border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--text-primary) !important; font: inherit; text-align: left; cursor: pointer;
+    text-transform: none !important; letter-spacing: 0 !important; }
+  .rp-act:hover { background: color-mix(in srgb, var(--text-primary) 5%, transparent) !important; }
+  .rp-act-ic { flex: 0 0 auto; font-size: 19px; width: 26px; text-align: center; }
+  .rp-act-t { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+  .rp-act.bad .rp-act-t { color: #FF9A90; } .rp-act.good .rp-act-t { color: #6EE7A8; } .rp-act.gold .rp-act-t { color: var(--gold-light); }
+  .rp-act-t small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+  .rp-act-t small.bad { color: #FF7A6E; } .rp-act-t small.good { color: #5BE39A; }
+  .rp-act-go { flex: 0 0 auto; font-size: 13px; font-weight: 700; color: var(--gold-light); white-space: nowrap; }
+  .rp-t small.rp-info { color: color-mix(in srgb, var(--gold-light) 75%, var(--text-muted)); font-size: 12.5px; }
+  .rp-ch-h { width: 100%; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; font: inherit; text-align: left; cursor: pointer;
+    color: var(--text-primary) !important; text-transform: none !important; letter-spacing: 0 !important; }
+  .rp-card.shut .rp-ch-h { border-bottom-color: transparent; }
+  .rp-card.shut .rp-items { display: none; }
+  .rp-tg { flex: 0 0 auto; font-size: 16px; color: var(--text-muted); transition: transform .15s; }
+  .rp-card.shut .rp-tg { transform: rotate(-90deg); }
+  .rp-no.fav { background: transparent; color: var(--gold-light); box-shadow: inset 0 0 0 2px var(--gold); font-size: 16px; }
+  .rp-al { flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: #FF7A6E; padding: 3px 9px; border-radius: 999px;
+    background: color-mix(in srgb, #FF7A6E 14%, transparent); white-space: nowrap; }
+  .rp-li { display: flex; align-items: stretch; border-top: 1px solid var(--border); }
+  .rp-items > .rp-li:first-child { border-top: 0; }
+  .rp-li .rp-row { flex: 1; min-width: 0; border-top: 0 !important; padding: 10px 6px 10px 14px; }
+  .rp-star { flex: 0 0 44px; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+    color: var(--text-muted) !important; font-size: 18px; cursor: pointer; padding: 0; }
+  .rp-star:hover { color: var(--gold-light) !important; }
+  .rp-star.on { color: var(--gold-light) !important; }
+  .rp-all { flex: 0 0 auto; height: 44px; padding: 0 14px; border-radius: 12px; font-size: 13.5px; }
+  .rp-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .rp-jb { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    text-transform: none !important; letter-spacing: 0 !important; }
+  .rp-jb b { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px;
+    background: var(--gold); color: #1A1205; }
+  .rp-dot { width: 8px; height: 8px; border-radius: 50%; background: #FF5A4E; display: inline-block; }
+  .rp-recent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+  .rp-rc { height: 32px; padding: 0 12px; border-radius: 10px; font-size: 13px; text-transform: none !important; letter-spacing: 0 !important; }
+  @media (max-width: 600px) {
+    .rp-jump { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .rp-jb { flex: 0 0 auto; }
+    .rp-all { padding: 0 10px; font-size: 12.5px; }
+    .rp-find { flex-wrap: wrap; } .rp-find input { flex: 1 1 100%; }
+    .rp-todo-h { padding: 12px; } .rp-act { padding: 11px 12px; } .rp-act-go { font-size: 12px; }
+    .rp-recent { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .rp-rc { flex: 0 0 auto; }
+  }
+  .rp-card .rp-row { padding: 10px 6px 10px 14px; }
+  .rp-card .rp-ic { width: 30px; height: 30px; font-size: 15px; }
+  .rp-card .rp-t { font-size: 14.5px; }
+  @media (max-width: 900px) { .rp-series { grid-template-columns: minmax(0, 1fr); } }
   .rp-g { margin: 18px 6px 7px; font-size: 12px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-muted); scroll-margin-top: 70px; }
   .rp-box { border-radius: 14px; overflow: hidden; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--border); }
   .rp-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; margin: 0; border: 0 !important; border-top: 1px solid var(--border) !important;
@@ -14001,6 +14071,10 @@ const RP_BLOCKS = [
   ['walkinCheck', 'walkin', '🔍 Walk-in check', ['#tab-walkin > .wc-wrap']],
 ];
 const RP_SKIP_PANELS = ['reports', 'dashboard', 'moredata'];
+const RP_MERGE = [
+  ['meters', ['monthBars'], 'Month meters & targets', 'Meters and target bars together'],
+  ['bvsTitle', ['bvsSummaryTitle', 'modelFinderTitle'], 'Bookings vs Stock', 'Pick a model, model-wise and colour-wise summary'],
+];
 let RP_LIST = [], RP_OPEN = null, RP_PUSHED = false, RP_LIST_Y = 0;
 function rpGroupOf(panel){ for (const t in TAB_GROUPS) if (t !== 'reports' && TAB_GROUPS[t].indexOf(panel) >= 0) return t; return 'customers'; }
 function rpSplitTitle(t){
@@ -14036,6 +14110,18 @@ function buildReports(){
     const cut = full.indexOf(' — ');
     r.icon = t.icon; r.text = cut > 0 ? full.slice(0, cut) : full; r.sub = cut > 0 ? full.slice(cut + 3) : '';
   });
+  // Reports that show nearly the same thing open together as one report, so the list names each only once.
+  RP_MERGE.forEach(([main, others, text, sub]) => {
+    const m = list.find(r => r.key === main);
+    if (!m) return;
+    const parts = others.map(k => list.find(r => r.key === k)).filter(r => r && r.panel === m.panel);
+    if (!parts.length) return;
+    const withHead = r => (r.h2 ? [r.h2] : []).concat(r.targets);
+    m.targets = [m].concat(parts).reduce((a, r) => a.concat(parts.length && r.h2 ? withHead(r) : r.targets), []);
+    m.h2s = [m].concat(parts).map(r => r.h2).filter(Boolean);
+    m.alias = parts.map(r => r.key); m.text = text; m.sub = sub;
+    parts.forEach(r => list.splice(list.indexOf(r), 1));
+  });
   RP_LIST = list;
   return list;
 }
@@ -14054,7 +14140,193 @@ function rpBadge(r){
   } catch (e) {}
   return null;
 }
+// The Reports tab in a fixed order: each report belongs to one numbered group (matched by its key or title).
+const RP_SERIES = [
+  ['today', 'Today', 'Start the day here', ['todayGlance', 'today at a glance', "today's to-do", 'todayDue', 'coming for delivery today', 'callListTitle', "today's call list", 'atRiskTitle', 'at risk', 'walkinLogTitle', "today's walk-ins", 'sheetCheck', 'sheet check']],
+  ['bookings', 'Bookings', 'Who is waiting for a bike', ['tddTitle', 'pending bookings by delivery date', 'pending delivery plan', 'enquiry not punched', 'booking not punched']],
+  ['targets', 'Targets', 'Where the month stands', ['meters', 'month meters', 'monthBars', 'targets this month', 'target vs actual', 'my target & standing', 'mytarget', 'retail trend', 'incentive']],
+  ['team', 'Team', 'How each sales person is doing', ['team retail', 'executive leaderboard', 'sales person-wise model sales', 'my attach rates', 'google reviews summary', 'sales person analysis', 'executive × channel']],
+  ['delivery', 'Deliveries & payment', 'Bikes billed and how they were paid', ['delivery overview', 'mode of payment', 'enquiry funnel', 'booking funnel']],
+  ['stock', 'Stock', 'Bikes in hand against bookings', ['daily stock', 'model-wise stock', 'aged stock', 'bvsTitle', 'book vs stock', 'booking vs stock', 'model finder', 'festive', 'hold list', 'sell or hold', 'order plan']],
+  ['price', 'Price & specs', 'For the customer at the counter', ['on-road price list', 'price list', 'model specifications']],
+  ['customers', 'Customers & riders', 'Walk-ins, leads and the riders club', ['walk-in check', 'walkin', 'lead follow-up', 'rider registration', 'riders by bike model', 'rider birthdays', 'birthdays', 'customer qr codes', 'qr codes', 'riders']],
+  ['admin', 'Admin', 'Settings and security', ['set monthly targets', 'control panel', 'security review', 'login activity']],
+];
+function rpSeriesOf(r){
+  const key = String(r.key || ''), t = String(r.text || '').toLowerCase();
+  for (const g of RP_SERIES) if (g[3].some(m => m === key || (m === m.toLowerCase() && t.indexOf(m) === 0))) return g[0];
+  for (const g of RP_SERIES) if (g[3].some(m => m === m.toLowerCase() && t.indexOf(m) >= 0)) return g[0];
+  return 'more';
+}
+let RP_Q = '';
+// One plain line per report, shown when "What each report means" is switched on.
+const RP_INFO = {
+  todayDue: 'Customers whose delivery date is today.',
+  todayGlance: "Today's numbers in one place: deliveries, late, calls and walk-ins.",
+  sheetCheck: 'Entries in the Google Sheet that are missing or wrong and need fixing.',
+  meters: 'Retail and bookings this month against target, and where you should be by today.',
+  myTarget: 'Your own target, sales so far and your place in the team.',
+  setTargets: "Set each sales person's target for the month.",
+  walkinCheck: 'Check whether a walk-in customer already has an enquiry or a booking.',
+  'myday-2': "Today's tasks.",
+  callListTitle: 'Customers to call today: bike arrived, delivery overdue, or follow-up due.',
+  'mymonth-4': 'How often insurance, extended warranty, RSA, gear and AMC were sold with your bikes this month.',
+  'mymonth-7': "Each sales person's retail this month against target.",
+  tvaTitle: 'Month target against actual retail, team and person-wise.',
+  ovLeaderboard: 'Sales people ranked by retail this month.',
+  ovReviews: 'Google reviews collected, per sales person.',
+  ovEnqNotPunched: 'Walk-in customers who came but have no enquiry in the CRM.',
+  'analytics-2': 'Retail month by month against target.',
+  'delivery-0': 'Bikes billed this month, model-wise and day-wise.',
+  'delivery-2': 'How bikes were paid for: cash or which bank or financer.',
+  'delivery-4': 'Which sales person sold which model, with share %.',
+  tddTitle: 'All pending bookings with booking date, delivery date and age. Filter by late, model, hold.',
+  'booking-2': "This month's bookings that are not delivered yet.",
+  atRiskTitle: 'Delivery date is close but the bike is not in stock. Arrange the bike or call the customer.',
+  'stock-0': 'Bikes in stock today at KN and VM.',
+  'stock-2': 'Stock count for every model and colour.',
+  'stock-4': 'Bikes standing in stock for 60 days or more.',
+  bvsTitle: 'For each model: bikes in stock and the bookings waiting for them, first come first served.',
+  'riders-0': 'Riders with a birthday in the next 30 days.',
+  'riders-2': 'Register a rider for the riders club.',
+  'riders-4': 'Registered riders counted by the bike they ride.',
+  'specs-0': 'Engine, power and other specs of the current Royal Enfield models.',
+  'leads-0': 'Leads waiting for a follow-up call.',
+  'settings-0': 'Dashboard settings for the admin.',
+  'loginlog-0': 'Unusual sign-ins in the last 60 days.',
+  'loginlog-2': 'Every sign-in, newest first.',
+  'qrcodes-0': 'QR codes for customers to scan at the counter.',
+  'pricelist-0': 'On-road price of every model.',
+  walkinLogTitle: 'Walk-in customers entered today.'
+};
+// "To do today": the few things that need action now, worked out from the data, each opening the right report.
+let RP_ACTS = [];
+function rpTodayActions(byKey){
+  const acts = [], has = k => !!byKey[k];
+  let c = {}, D = {}, atRisk = 0, sheet = null, aged = 0;
+  try { c = todayCounts(); } catch (e) {}
+  try { D = cockpitData(); aged = D.agedFree || 0; } catch (e) {}
+  try { atRisk = document.querySelectorAll('#tblAtRisk tbody tr').length; } catch (e) {}
+  try { sheet = has('sheetCheck') ? (STATE.sheetCheck || computeSheetCheck()) : null; } catch (e) {}
+  const v = { late: c.late || 0, due: c.due || 0, risk: atRisk, calls: c.calls || 0,
+    gap: D.pace ? D.pace - D.billed : 0, sheet: sheet ? sheet.total || 0 : 0, aged: has('stock-4') ? aged : 0 };
+  if (v.late) acts.push({ m: 'late', tone: 'bad', icon: '🔴', text: `${fmtInt(v.late)} booking${v.late === 1 ? ' is' : 's are'} late (delivery date passed)`, go: 'Open list', run: () => { TDD_FILTER = 'late'; TDD_MODEL = ''; try { renderTddTable(TDD_ROWS_CACHE); } catch (e) {} openReport('tddTitle'); } });
+  if (v.risk && has('atRiskTitle')) acts.push({ m: 'risk', tone: 'bad', icon: '⚠️', text: v.risk === 1 ? '1 delivery is due soon but the bike is not in stock' : `${fmtInt(v.risk)} deliveries are due soon but the bikes are not in stock`, go: 'See which', run: () => openReport('atRiskTitle') });
+  if (v.due) acts.push({ m: 'due', tone: 'gold', icon: '🚚', text: `${fmtInt(v.due)} customer${v.due === 1 ? '' : 's'} coming for delivery today`, go: 'See who', run: () => openReport('todayDue') });
+  if (v.calls && has('callListTitle')) acts.push({ m: 'calls', tone: '', icon: '📞', text: `${fmtInt(v.calls)} calls to make today`, go: 'Call list', run: () => openReport('callListTitle') });
+  if (D.target && D.pace) acts.push(v.gap > 0
+    ? { m: 'gap', tone: 'bad', icon: '🎯', text: `${fmtInt(v.gap)} bikes behind today's target pace (${fmtInt(D.billed)}/${fmtInt(D.target)})`, go: 'Target', run: () => openReport(has('meters') ? 'meters' : 'myTarget') }
+    : { m: 'gap', tone: 'good', icon: '🎯', text: `${fmtInt(-v.gap)} bikes ahead of today's target pace (${fmtInt(D.billed)}/${fmtInt(D.target)})`, go: 'Target', run: () => openReport(has('meters') ? 'meters' : 'myTarget') });
+  if (v.sheet) { const top = (sheet.groups || [])[0];
+    acts.push({ m: 'sheet', tone: 'bad', icon: '🧾', text: `${fmtInt(v.sheet)} sheet entr${v.sheet === 1 ? 'y' : 'ies'} to fix${top ? ` (most: ${top.title.toLowerCase()})` : ''}`, go: 'Fix', run: () => openReport('sheetCheck') }); }
+  if (v.aged) acts.push({ m: 'aged', tone: '', icon: '⏳', text: `${fmtInt(v.aged)} free bike${v.aged === 1 ? '' : 's'} in stock for ${AGED_STOCK_DAYS}+ days`, go: 'Aged stock', run: () => openReport('stock-4') });
+  // Change since the last day this device saw the dashboard.
+  const today = fmtYmd(new Date());
+  let snap = rpStore('snap', null), prev = rpStore('snapPrev', null);
+  if (snap && snap.date !== today) { prev = snap; rpRemember('snapPrev', prev); }
+  rpRemember('snap', { date: today, v });
+  acts.forEach(a => {
+    if (!prev || !prev.v || prev.v[a.m] == null) return;
+    const d = v[a.m] - prev.v[a.m];
+    if (!d) return;
+    const worse = a.m === 'due' ? null : d > 0;
+    a.chg = { t: `${d > 0 ? '▲' : '▼'} ${fmtInt(Math.abs(d))} since yesterday`, tone: worse == null ? '' : worse ? 'bad' : 'good' };
+  });
+  return acts.slice(0, 6);
+}
+function rpTodayBoxHtml(byKey){
+  RP_ACTS = rpTodayActions(byKey);
+  const sales = CURRENT_USER && (CURRENT_USER.role === 'Sales' || CURRENT_USER.role === 'CRT');
+  const first = CURRENT_USER && CURRENT_USER.name ? String(CURRENT_USER.name).split(' ')[0].toLowerCase().replace(/^./, ch => ch.toUpperCase()) : '';
+  const title = sales ? `${first ? first + ', your' : 'Your'} work today` : 'To do today';
+  const date = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short' });
+  const rows = RP_ACTS.length ? RP_ACTS.map((a, i) => `<button type="button" class="rp-act${a.tone ? ' ' + a.tone : ''}" data-rp-act="${i}"><span class="rp-act-ic">${a.icon}</span>`
+      + `<span class="rp-act-t">${esc(a.text)}${a.chg ? `<small class="${a.chg.tone}">${esc(a.chg.t)}</small>` : ''}</span><span class="rp-act-go">${esc(a.go)} ›</span></button>`).join('')
+    : `<div class="rp-act good"><span class="rp-act-ic">✅</span><span class="rp-act-t">Nothing pending right now. All clear.</span></div>`;
+  return `<div class="rp-todo"><div class="rp-todo-h"><span class="rp-todo-t">${esc(title)}<small>${esc(date)} · updates by itself</small></span>`
+    + (RP_ACTS.length ? `<button type="button" class="rp-wa" data-rp-wa="1">Send on WhatsApp</button>` : '') + `</div>${rows}</div>`;
+}
+// Small per-user memory on this device: favourite reports, recently opened, closed groups.
+function rpStoreKey(name){ return 'amarRp:' + name + ':' + ((CURRENT_USER && CURRENT_USER.name) || ''); }
+function rpStore(name, dflt){ try { const v = JSON.parse(localStorage.getItem(rpStoreKey(name)) || 'null'); return v == null ? dflt : v; } catch (e) { return dflt; } }
+function rpRemember(name, v){ try { localStorage.setItem(rpStoreKey(name), JSON.stringify(v)); } catch (e) {} }
 function renderReportList(){
+  const el = document.getElementById('rpList');
+  if (!el) return;
+  const list = buildReports();
+  const byKey = {}; list.forEach(r => { byKey[r.key] = r; });
+  const favs = rpStore('fav', []).filter(k => byKey[k]);
+  const recent = rpStore('recent', []).filter(k => byKey[k]);
+  const closed = rpStore('closed', {});
+  const showInfo = !!rpStore('info', false);
+  const badges = {}; list.forEach(r => { badges[r.key] = rpBadge(r); });
+  const row = r => { const b = badges[r.key], on = favs.indexOf(r.key) >= 0;
+    return `<div class="rp-li"><button type="button" class="rp-row" data-rp="${esc(r.key)}"><span class="rp-ic">${esc(r.icon)}</span>
+      <span class="rp-t">${esc(r.text)}${r.sub ? `<small>${esc(r.sub)}</small>` : ''}${showInfo && RP_INFO[r.key] ? `<small class="rp-info">ⓘ ${esc(RP_INFO[r.key])}</small>` : ''}</span>${b && b.v ? `<span class="rp-n${b.t ? ' ' + b.t : ''}">${esc(b.v)}</span>` : ''}<span class="rp-ch" aria-hidden="true">›</span></button>`
+      + `<button type="button" class="rp-star${on ? ' on' : ''}" data-rp-star="${esc(r.key)}" aria-pressed="${on}" title="${on ? 'Remove from My reports' : 'Add to My reports'}" aria-label="${on ? 'Remove from My reports' : 'Add to My reports'}">${on ? '★' : '☆'}</button></div>`; };
+  const q = RP_Q.trim().toLowerCase();
+  const match = r => !q || (r.text + ' ' + r.sub).toLowerCase().indexOf(q) >= 0;
+  const groups = RP_SERIES.concat([['more', 'More', 'Everything else', []]]).map(g => {
+    const rank = r => { const key = String(r.key || ''), t = String(r.text || '').toLowerCase();
+      const i = g[3].findIndex(m => m === key || (m === m.toLowerCase() && t.indexOf(m) >= 0)); return i < 0 ? 999 : i; };
+    const items = list.filter(r => rpSeriesOf(r) === g[0] && match(r))
+      .map((r, i) => [r, rank(r), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0]);
+    // The group's first red figure, worded so it reads on its own ("1 · At Risk", "60/260 · behind pace").
+    const bad = items.find(r => { const x = badges[r.key]; return x && x.v && x.t === 'bad'; });
+    const v = bad ? badges[bad.key].v : '';
+    const alert = !v ? '' : /^[\d,]+$/.test(v) ? v + ' · ' + bad.text : /^[\d,]+\/[\d,]+$/.test(v) ? v + ' · behind pace' : v;
+    return { id: g[0], name: g[1], note: g[2], items, alert };
+  }).filter(g => g.items.length);
+  const favItems = favs.map(k => byKey[k]).filter(match);
+  const card = (g, n) => {
+    const shut = !q && closed[g.id];
+    return `<div class="rp-card${shut ? ' shut' : ''}" id="rpg-${g.id}"><button type="button" class="rp-ch-h" data-rp-toggle="${g.id}" aria-expanded="${!shut}">`
+      + `<span class="rp-no${n === '★' ? ' fav' : ''}">${n}</span><span class="rp-ch-t">${esc(g.name)}<small>${esc(g.note)}</small></span>`
+      + (g.alert ? `<span class="rp-al">${esc(g.alert)}</span>` : '')
+      + `<span class="rp-ch-c">${g.items.length}</span><span class="rp-tg" aria-hidden="true">▾</span></button>`
+      + `<div class="rp-items">${g.items.map(row).join('')}</div></div>`; };
+  const jump = groups.map((g, i) => `<button type="button" class="rp-jb" data-rp-jump="${g.id}"><b>${i + 1}</b>${esc(g.name)}${g.alert ? '<i class="rp-dot" aria-label="needs attention"></i>' : ''}</button>`).join('');
+  const recentRow = !q && recent.length ? `<div class="rp-recent"><span class="mchip-lb">Recently opened</span>${recent.map(k => `<button type="button" class="rp-rc" data-rp="${esc(k)}">${esc(byKey[k].icon)} ${esc(byKey[k].text)}</button>`).join('')}</div>` : '';
+  const anyOpen = groups.some(g => !closed[g.id]);
+  const favCard = favItems.length ? card({ id: 'fav', name: 'My reports', note: 'Reports you starred ☆', items: favItems, alert: '' }, '★') : '';
+  const cards = favCard + groups.map((g, i) => card(g, i + 1)).join('');
+  el.innerHTML = (q ? '' : rpTodayBoxHtml(byKey))
+    + `<div class="rp-find"><input type="search" id="rpFind" placeholder="Find a report" aria-label="Find a report" value="${esc(RP_Q)}">`
+    + `<button type="button" class="rp-all" data-rp-info="1" aria-pressed="${showInfo}">${showInfo ? 'ⓘ Hide meanings' : 'ⓘ What each report means'}</button>`
+    + `<button type="button" class="rp-all" data-rp-all="${anyOpen ? 'close' : 'open'}">${anyOpen ? '▸ Close all' : '▾ Open all'}</button></div>`
+    + (q ? '' : `<div class="rp-jump">${jump}</div>`) + recentRow
+    + (cards ? `<div class="rp-series">${cards}</div>` : `<div class="empty-note">No report matches "${esc(RP_Q)}".</div>`);
+}
+document.addEventListener('click', (e) => {
+  const act = e.target.closest('[data-rp-act]');
+  if (act) { const a = RP_ACTS[+act.dataset.rpAct]; if (a && a.run) a.run(); return; }
+  if (e.target.closest('[data-rp-info]')) { rpRemember('info', !rpStore('info', false)); renderReportList(); return; }
+  if (e.target.closest('[data-rp-wa]')) {
+    // Counts only: no customer names, mobiles, chassis or payment details leave the dashboard.
+    const date = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    const text = `Amar Autos · To do today (${date})\n` + RP_ACTS.map(a => `${a.icon} ${a.text}`).join('\n');
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    return;
+  }
+  const star = e.target.closest('[data-rp-star]');
+  if (star) { const k = star.dataset.rpStar, f = rpStore('fav', []), i = f.indexOf(k);
+    if (i >= 0) f.splice(i, 1); else f.push(k); rpRemember('fav', f); renderReportList(); return; }
+  const tg = e.target.closest('[data-rp-toggle]');
+  if (tg) { const c = rpStore('closed', {}), id = tg.dataset.rpToggle; c[id] = !c[id]; rpRemember('closed', c); renderReportList(); return; }
+  const all = e.target.closest('[data-rp-all]');
+  if (all) { const c = {}; if (all.dataset.rpAll === 'close') RP_SERIES.concat([['more'], ['fav']]).forEach(g => { c[g[0]] = true; }); rpRemember('closed', c); renderReportList(); return; }
+  const jb = e.target.closest('[data-rp-jump]');
+  if (jb) { const id = jb.dataset.rpJump, c = rpStore('closed', {});
+    if (c[id]) { c[id] = false; rpRemember('closed', c); renderReportList(); }
+    const card = document.getElementById('rpg-' + id); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'rpFind') return;
+  RP_Q = e.target.value; const pos = e.target.selectionStart;
+  renderReportList();
+  const f = document.getElementById('rpFind'); if (f) { f.focus(); try { f.setSelectionRange(pos, pos); } catch (er) {} }
+});
+function renderReportListOld(){
   const el = document.getElementById('rpList');
   if (!el) return;
   const list = buildReports();
@@ -14080,7 +14352,7 @@ function rpShow(panel, r, title){
   document.querySelectorAll('.tabpanel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + panel));
   const sec = document.getElementById('tab-' + panel);
   if (r && sec) {
-    if (r.h2) try { setSectionOpen(r.h2, true); } catch (e) {}
+    (r.h2s || (r.h2 ? [r.h2] : [])).forEach(h => { try { setSectionOpen(h, true); } catch (e) {} });
     r.targets.forEach(t => {
       t.classList.add('rp-show');
       for (let a = t.parentElement; a && a !== sec.parentElement; a = a.parentElement) { a.classList.add('rp-path'); if (a === sec) break; }
@@ -14098,8 +14370,10 @@ function rpShow(panel, r, title){
   window.scrollTo(0, 0);
 }
 function openReport(key, scrollToId){
-  const r = (RP_LIST.length ? RP_LIST : buildReports()).find(x => x.key === key) || buildReports().find(x => x.key === key);
+  const hit = x => x.key === key || (x.alias || []).indexOf(key) >= 0;
+  const r = (RP_LIST.length ? RP_LIST : buildReports()).find(hit) || buildReports().find(hit);
   if (!r) return false;
+  rpRemember('recent', [r.key].concat(rpStore('recent', []).filter(k => k !== r.key)).slice(0, 5));
   rpShow(r.panel, r, r.text);
   if (scrollToId) setTimeout(() => { const el = document.getElementById(scrollToId); if (el && !el.closest('.rp-show') !== true) el.scrollIntoView({ block: 'start' }); }, 60);
   return true;
