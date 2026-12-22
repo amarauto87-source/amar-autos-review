@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202612221945';
+  window.__BUILD = '202612222030';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -2492,6 +2492,49 @@
   .rp-ch-t small { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
   .rp-ch-c { font-size: 12.5px; color: var(--text-muted); }
   .rp-card { scroll-margin-top: 70px; }
+  /* Numr report */
+  #tab-numr { --nm-g: #5BE39A; --nm-a: #F5B94A; --nm-r: #FF7A6E; }
+  .nm-src { color: var(--text-muted); font-size: 13px; margin: 4px 0 12px; }
+  .nm-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+  .nm-k { background: var(--surface-1); border-radius: 14px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--border); }
+  .nm-k b { display: block; font: 700 30px/1.1 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; color: var(--text-primary); }
+  .nm-k span { color: var(--text-muted); font-size: 12.5px; }
+  .nm-k.good b { color: var(--nm-g); } .nm-k.bad b { color: var(--nm-r); } .nm-k.mid b { color: var(--nm-a); } .nm-k.gold b { color: var(--gold-light); }
+  .nm-mix { display: flex; height: 10px; border-radius: 6px; overflow: hidden; margin-top: 8px; } .nm-mix i, .nm-mini i { display: block; }
+  .nm-mini { display: flex; width: 120px; height: 8px; border-radius: 5px; overflow: hidden; margin-left: auto; }
+  .nm-card { background: var(--surface-1); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; margin: 0 0 16px; }
+  .nm-ch { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: color-mix(in srgb, var(--gold) 8%, transparent); border-bottom: 1px solid var(--border); }
+  .nm-no { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #1A1205; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .nm-t { flex: 1; min-width: 0; font-weight: 800; font-size: 16px; color: var(--text-primary); }
+  .nm-t small { display: block; color: var(--text-muted); font-weight: 500; font-size: 12.5px; }
+  .nm-seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nm-seg button { border: 1px solid var(--border); background: transparent; color: var(--text-primary); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600;
+    text-transform: none; letter-spacing: 0; cursor: pointer; }
+  .nm-seg button.on { background: var(--gold); color: #1A1205; border-color: var(--gold); }
+  .nm-scroll { overflow-x: auto; }
+  table.nm-tb { width: 100%; border-collapse: collapse; margin: 0; }
+  .nm-tb th, .nm-tb td { padding: 10px 12px; text-align: right; white-space: nowrap; }
+  .nm-tb th { font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-light); background: color-mix(in srgb, var(--text-primary) 5%, transparent); font-weight: 700; }
+  .nm-tb td { border-top: 1px solid var(--border); color: var(--text-primary); }
+  .nm-tb th:first-child, .nm-tb td:first-child { text-align: left; }
+  .nm-tb td small { color: var(--text-muted); margin-left: 4px; }
+  .nm-tb tr.nm-tot td { font-weight: 800; background: color-mix(in srgb, var(--gold) 6%, transparent); }
+  .nm-tb tr.nm-me td { background: color-mix(in srgb, var(--gold) 10%, transparent); }
+  .nm-tb td.nm-none { color: var(--text-muted); opacity: .5; } .nm-tb td.nm-bad { color: var(--nm-r); }
+  .nm-rk { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; margin-right: 8px;
+    background: color-mix(in srgb, var(--text-primary) 8%, transparent); color: var(--text-muted); }
+  .nm-rk.r1 { background: #E9C46A; color: #1A1205; } .nm-rk.r2 { background: #C9CED6; color: #1A1205; } .nm-rk.r3 { background: #C98A55; color: #1A1205; }
+  .nm-pill { display: inline-block; min-width: 50px; padding: 3px 8px; border-radius: 999px; font-weight: 800; text-align: center; }
+  .nm-pill.good { background: color-mix(in srgb, var(--nm-g) 16%, transparent); color: var(--nm-g); }
+  .nm-pill.mid { background: color-mix(in srgb, var(--nm-a) 16%, transparent); color: var(--nm-a); }
+  .nm-pill.bad { background: color-mix(in srgb, var(--nm-r) 16%, transparent); color: var(--nm-r); }
+  .nm-lg { display: flex; gap: 14px; flex-wrap: wrap; color: var(--text-muted); font-size: 12.5px; padding: 10px 14px; border-top: 1px solid var(--border); }
+  .nm-lg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .nm-note { color: var(--text-muted); font-size: 12.5px; padding: 10px 14px; border-top: 1px solid var(--border); }
+  @media (max-width: 700px) {
+    .nm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nm-kpis .nm-k:first-child { grid-column: 1 / -1; }
+    .nm-tb th, .nm-tb td { padding: 9px 8px; font-size: 13.5px; } .nm-hs { display: none; } .nm-ch { flex-wrap: wrap; }
+  }
   .rp-todo { border-radius: 16px; overflow: hidden; margin: 0 0 14px; background: var(--surface-1);
     box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 55%, transparent); }
   .rp-todo-h { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: color-mix(in srgb, var(--gold) 12%, transparent); }
@@ -2972,6 +3015,13 @@
     <h2 class="section-title" id="anHeatmap" style="margin-top:30px;">🔥 Executive × Channel Performance Map</h2>
     <p class="empty-note" style="text-align:left;padding:0 0 10px;">Bookings won per executive per channel — darker gold is more. Light cells show where someone isn't converting.</p>
     <div id="perfHeatmap"></div>
+  </section>
+
+  <!-- Numr customer survey (RNPS): a report Claude makes from the Numr file Deepak sends, saved as numr.json
+       next to this page. Counts and ratings only: no customer names or mobiles are ever in that file. -->
+  <section class="tabpanel" id="tab-numr">
+    <h2 class="section-title" id="numrTitle">⭐ Numr / RNPS — Customer rating</h2>
+    <div id="numrReport"></div>
   </section>
 
   <section class="tabpanel" id="tab-delivery">
@@ -13885,7 +13935,7 @@ function exportCsv(filename, headers, rows, maskOpt){
 const TAB_GROUPS = {
   reports:   ['reports'],                                         // the list of every report
   home:      ['home', 'myday'],                                   // Today: what needs doing
-  month:     ['mymonth', 'overview', 'analytics', 'delivery'],    // how the month is going
+  month:     ['mymonth', 'overview', 'analytics', 'delivery', 'numr'], // how the month is going
   bookings:  ['booking'],                                         // what is still pending
   bikes:     ['stock', 'festive', 'pending', 'pricelist', 'specs'],// what we have, at what price
   customers: ['walkin', 'walkinlog', 'leads', 'riders', 'qrcodes'],// tools for the customer
@@ -13894,7 +13944,8 @@ const TAB_GROUPS = {
 const SUBTABS = {
   month:     [{ id: 'me', label: 'My month', panels: ['mymonth'] },
               { id: 'team', label: 'Team', panels: ['overview', 'analytics'] },
-              { id: 'deliveries', label: 'Deliveries', panels: ['delivery'] }],
+              { id: 'deliveries', label: 'Deliveries', panels: ['delivery'] },
+              { id: 'numr', label: 'Numr rating', panels: ['numr'] }],
   bikes:     [{ id: 'stock', label: 'Stock', panels: ['stock', 'festive', 'pending'] },
               { id: 'price', label: 'Price list', panels: ['pricelist'] },
               { id: 'specs', label: 'Specs', panels: ['specs'] }],
@@ -13909,9 +13960,11 @@ const TAB_ALIASES = { myday: 'home', overview: 'month', sales: 'bookings', stock
 // Some logins are limited to part of a group. The walk-in desk, for instance, gets the check
 // tool and today's log but not the rest of the Customers tab.
 let ALLOWED_PANELS = null;      // null = no restriction
+let NUMR_DATA = null;           // the Numr report (numr.json), or null when none has been added
 let HIDDEN_PANELS = new Set();  // panels this login may not see (set in applyRoleRestrictions)
 const SUBTAB_PICK = {};         // tab -> sub-tab id last opened
 function panelAllowed(p){
+  if (p === 'numr' && !NUMR_DATA) return false;   // shown only once a Numr report has been added
   if (HIDDEN_PANELS.has(p)) return false;
   return !ALLOWED_PANELS || ALLOWED_PANELS.has(p);
 }
@@ -14129,6 +14182,7 @@ function buildReports(){
 function rpBadge(r){
   try {
     const k = r.key;
+    if (k === 'numrTitle') { const t = numrTotals(); return t ? { v: 'NPS ' + t.nps, t: t.nps >= 60 ? 'good' : t.nps >= 30 ? 'gold' : 'bad' } : null; }
     if (k === 'tddTitle') { const n = allPendingRowsFor(null).length, l = todayCounts().late; return { v: fmtInt(n) + (l ? ` · ${fmtInt(l)} late` : ''), t: l ? 'bad' : '' }; }
     if (k === 'todayDue' || k === 'todayGlance') { const c = todayCounts(); return k === 'todayDue' ? { v: fmtInt(c.due), t: c.due ? 'gold' : '' } : { v: c.late ? fmtInt(c.late) + ' late' : '', t: c.late ? 'bad' : '' }; }
     if (k === 'callListTitle') return { v: fmtInt(todayCounts().calls), t: '' };
@@ -14146,6 +14200,7 @@ const RP_SERIES = [
   ['bookings', 'Bookings', 'Who is waiting for a bike', ['tddTitle', 'pending bookings by delivery date', 'pending delivery plan', 'enquiry not punched', 'booking not punched']],
   ['targets', 'Targets', 'Where the month stands', ['meters', 'month meters', 'monthBars', 'targets this month', 'target vs actual', 'my target & standing', 'mytarget', 'retail trend', 'incentive']],
   ['team', 'Team', 'How each sales person is doing', ['team retail', 'executive leaderboard', 'sales person-wise model sales', 'my attach rates', 'google reviews summary', 'sales person analysis', 'executive × channel']],
+  ['numr', 'Customer rating (Numr)', 'Numr survey: rating and NPS for everyone', ['numrTitle', 'numr']],
   ['delivery', 'Deliveries & payment', 'Bikes billed and how they were paid', ['delivery overview', 'mode of payment', 'enquiry funnel', 'booking funnel']],
   ['stock', 'Stock', 'Bikes in hand against bookings', ['daily stock', 'model-wise stock', 'aged stock', 'bvsTitle', 'book vs stock', 'booking vs stock', 'model finder', 'festive', 'hold list', 'sell or hold', 'order plan']],
   ['price', 'Price & specs', 'For the customer at the counter', ['on-road price list', 'price list', 'model specifications']],
@@ -14158,6 +14213,83 @@ function rpSeriesOf(r){
   for (const g of RP_SERIES) if (g[3].some(m => m === m.toLowerCase() && t.indexOf(m) >= 0)) return g[0];
   return 'more';
 }
+// ── Numr report ──
+// Each cell is one sales person × one source: n surveys, pr promoters (9–10), pa passives (7–8),
+// de detractors (0–6) and sum of the scores. Every table is added up from these cells.
+let NUMR_VIEW = 'avg';
+function numrStat(cells){
+  const t = cells.reduce((a, c) => ({ n: a.n + (+c.n || 0), pr: a.pr + (+c.pr || 0), pa: a.pa + (+c.pa || 0), de: a.de + (+c.de || 0), sum: a.sum + (+c.sum || 0) }), { n: 0, pr: 0, pa: 0, de: 0, sum: 0 });
+  if (!t.n) return null;
+  t.avg = t.sum / t.n; t.nps = Math.round((t.pr - t.de) / t.n * 100);
+  return t;
+}
+// A sales login's own name as it appears in the Numr report, or '' for everyone else.
+function numrMine(){
+  if (!NUMR_DATA || !CURRENT_USER || !(CURRENT_USER.role === 'Sales' || CURRENT_USER.role === 'CRT')) return '';
+  const me = [up(CURRENT_USER.name), up(CURRENT_USER.execKey || '')].filter(Boolean);
+  const hit = (NUMR_DATA.cells || []).find(c => me.indexOf(up(c.p)) >= 0 || me.some(m => up(c.p).split(' ')[0] === m.split(' ')[0]));
+  return hit ? hit.p : '';
+}
+function numrTotals(person){
+  if (!NUMR_DATA) return null;
+  return numrStat((NUMR_DATA.cells || []).filter(c => !person || c.p === person));
+}
+function renderNumr(){
+  const el = document.getElementById('numrReport');
+  if (!el || !NUMR_DATA) { if (el) el.innerHTML = ''; return; }
+  const cells = NUMR_DATA.cells || [];
+  const all = numrStat(cells);
+  if (!all) { el.innerHTML = '<p class="empty-note">No Numr surveys in this report.</p>'; return; }
+  const people = Array.from(new Set(cells.map(c => c.p)));
+  const sources = (NUMR_DATA.sources && NUMR_DATA.sources.length ? NUMR_DATA.sources : Array.from(new Set(cells.map(c => c.s))));
+  const mine = numrMine();
+  const ntone = v => v >= 60 ? 'good' : v >= 30 ? 'mid' : 'bad', atone = v => v >= 8.5 ? 'good' : v >= 7 ? 'mid' : 'bad';
+  const mix = (t, cls) => `<span class="${cls || 'nm-mini'}"><i style="width:${t.pr / t.n * 100}%;background:var(--nm-g)"></i><i style="width:${t.pa / t.n * 100}%;background:var(--nm-a)"></i><i style="width:${t.de / t.n * 100}%;background:var(--nm-r)"></i></span>`;
+  const head = first => `<tr><th>${first}</th><th>Surveys</th><th>Avg rating</th><th>NPS</th><th class="nm-hs">Promoter</th><th class="nm-hs">Passive</th><th class="nm-hs">Detractor</th><th class="nm-hs">Mix</th></tr>`;
+  const line = (name, t, rank, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${rank ? `<span class="nm-rk${rank <= 3 ? ' r' + rank : ''}">${rank}</span>` : ''}${name}</td><td>${fmtInt(t.n)}</td>`
+    + `<td><span class="nm-pill ${atone(t.avg)}">${t.avg.toFixed(1)}</span></td><td><span class="nm-pill ${ntone(t.nps)}">${t.nps}</span></td>`
+    + `<td class="nm-hs">${fmtInt(t.pr)}</td><td class="nm-hs">${fmtInt(t.pa)}</td><td class="nm-hs${t.de ? ' nm-bad' : ''}">${fmtInt(t.de)}</td><td class="nm-hs">${mix(t)}</td></tr>`;
+  const ps = people.map(p => [p, numrStat(cells.filter(c => c.p === p))]).filter(x => x[1]).sort((a, b) => b[1].nps - a[1].nps || b[1].avg - a[1].avg || b[1].n - a[1].n);
+  const ss = sources.map(s => [s, numrStat(cells.filter(c => c.s === s))]).filter(x => x[1]).sort((a, b) => b[1].n - a[1].n);
+  const total = line('<b>Total</b>', all, 0, 'nm-tot');
+  const cellHtml = t => !t ? '<td class="nm-none">—</td>'
+    : NUMR_VIEW === 'nps' ? `<td><span class="nm-pill ${ntone(t.nps)}">${t.nps}</span><small>(${t.n})</small></td>`
+    : NUMR_VIEW === 'n' ? `<td><b>${fmtInt(t.n)}</b></td>`
+    : `<td><span class="nm-pill ${atone(t.avg)}">${t.avg.toFixed(1)}</span><small>(${t.n})</small></td>`;
+  const allCell = t => NUMR_VIEW === 'nps' ? t.nps : NUMR_VIEW === 'n' ? fmtInt(t.n) : t.avg.toFixed(1);
+  const seg = [['avg', 'Avg rating'], ['nps', 'NPS'], ['n', 'Surveys']].map(([k, l]) => `<button type="button" class="${NUMR_VIEW === k ? 'on' : ''}" data-numr-view="${k}" aria-pressed="${NUMR_VIEW === k}">${l}</button>`).join('');
+  const card = (no, title, note, body, extra) => `<div class="nm-card"><div class="nm-ch"><span class="nm-no">${no}</span><span class="nm-t">${title}<small>${note}</small></span>${extra || ''}</div><div class="nm-scroll"><table class="nm-tb">${body}</table></div>`;
+  el.innerHTML = `<p class="nm-src">${esc(NUMR_DATA.month || '')}${NUMR_DATA.updated ? ` · from the Numr file of ${esc(fmtDate(asDate(NUMR_DATA.updated)) || NUMR_DATA.updated)}` : ''} · updated when a new Numr file is added</p>`
+    + `<div class="nm-kpis"><div class="nm-k gold"><b>${fmtInt(all.n)}</b><span>Surveys</span>${mix(all, 'nm-mix')}</div>`
+    + `<div class="nm-k ${atone(all.avg)}"><b>${all.avg.toFixed(1)}</b><span>Average rating (out of 10)</span></div>`
+    + `<div class="nm-k ${ntone(all.nps)}"><b>${all.nps}</b><span>NPS</span></div>`
+    + `<div class="nm-k good"><b>${Math.round(all.pr / all.n * 100)}%</b><span>Promoters (9–10)</span></div>`
+    + `<div class="nm-k bad"><b>${fmtInt(all.de)}</b><span>Low ratings (0–6)</span></div></div>`
+    + card(1, 'Sales person-wise', 'Ranked by NPS · everyone sees everyone', head('Sales person') + ps.map((x, i) => line(esc(x[0]), x[1], i + 1, x[0] === mine ? 'nm-me' : '')).join('') + total)
+    + `<div class="nm-lg"><span><i style="background:var(--nm-g)"></i>Promoter 9–10</span><span><i style="background:var(--nm-a)"></i>Passive 7–8</span><span><i style="background:var(--nm-r)"></i>Detractor 0–6</span><span>NPS = Promoter % − Detractor %</span></div></div>`
+    + card(2, 'Source-wise', 'Which survey the rating came from', head('Source') + ss.map(x => line(esc(x[0]), x[1])).join('') + total) + '</div>'
+    + card(3, 'Sales person × source', NUMR_VIEW === 'n' ? 'Number of surveys' : NUMR_VIEW === 'nps' ? 'NPS (number of surveys)' : 'Average rating (number of surveys)',
+        `<tr><th>Sales person</th>${ss.map(x => `<th>${esc(x[0])}</th>`).join('')}<th>All</th></tr>`
+        + ps.map(([p, t]) => `<tr${p === mine ? ' class="nm-me"' : ''}><td>${esc(p)}</td>${ss.map(([s]) => cellHtml(numrStat(cells.filter(c => c.p === p && c.s === s)))).join('')}<td><b>${allCell(t)}</b></td></tr>`).join(''),
+        `<div class="nm-seg" role="group" aria-label="Show in the table">${seg}</div>`)
+    + `<div class="nm-note">🔒 Customer names and mobiles are not in this report.</div></div>`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-numr-view]');
+  if (b) { NUMR_VIEW = b.dataset.numrView; renderNumr(); }
+});
+function loadNumr(){
+  return fetch('numr.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      NUMR_DATA = d && Array.isArray(d.cells) && d.cells.length ? d : null;
+      renderNumr();
+      try { if (tabHolding(CURRENT_TAB) === 'reports' && !RP_OPEN) renderReportList(); } catch (e) {}
+    })
+    .catch(() => { NUMR_DATA = null; });
+}
+loadNumr();
+
 let RP_Q = '';
 // One plain line per report, shown when "What each report means" is switched on.
 const RP_INFO = {
@@ -14197,7 +14329,8 @@ const RP_INFO = {
   'loginlog-2': 'Every sign-in, newest first.',
   'qrcodes-0': 'QR codes for customers to scan at the counter.',
   'pricelist-0': 'On-road price of every model.',
-  walkinLogTitle: 'Walk-in customers entered today.'
+  walkinLogTitle: 'Walk-in customers entered today.',
+  numrTitle: 'Numr survey ratings this month: sales person-wise, source-wise and both together.'
 };
 // "To do today": the few things that need action now, worked out from the data, each opening the right report.
 let RP_ACTS = [];
@@ -14209,7 +14342,8 @@ function rpTodayActions(byKey){
   try { atRisk = document.querySelectorAll('#tblAtRisk tbody tr').length; } catch (e) {}
   try { sheet = has('sheetCheck') ? (STATE.sheetCheck || computeSheetCheck()) : null; } catch (e) {}
   const v = { late: c.late || 0, due: c.due || 0, risk: atRisk, calls: c.calls || 0,
-    gap: D.pace ? D.pace - D.billed : 0, sheet: sheet ? sheet.total || 0 : 0, aged: has('stock-4') ? aged : 0 };
+    gap: D.pace ? D.pace - D.billed : 0, sheet: sheet ? sheet.total || 0 : 0, aged: has('stock-4') ? aged : 0, numr: 0 };
+  try { const nt = numrTotals(numrMine()); v.numr = nt ? nt.de : 0; } catch (e) {}
   if (v.late) acts.push({ m: 'late', tone: 'bad', icon: '🔴', text: `${fmtInt(v.late)} booking${v.late === 1 ? ' is' : 's are'} late (delivery date passed)`, go: 'Open list', run: () => { TDD_FILTER = 'late'; TDD_MODEL = ''; try { renderTddTable(TDD_ROWS_CACHE); } catch (e) {} openReport('tddTitle'); } });
   if (v.risk && has('atRiskTitle')) acts.push({ m: 'risk', tone: 'bad', icon: '⚠️', text: v.risk === 1 ? '1 delivery is due soon but the bike is not in stock' : `${fmtInt(v.risk)} deliveries are due soon but the bikes are not in stock`, go: 'See which', run: () => openReport('atRiskTitle') });
   if (v.due) acts.push({ m: 'due', tone: 'gold', icon: '🚚', text: `${fmtInt(v.due)} customer${v.due === 1 ? '' : 's'} coming for delivery today`, go: 'See who', run: () => openReport('todayDue') });
@@ -14219,6 +14353,7 @@ function rpTodayActions(byKey){
     : { m: 'gap', tone: 'good', icon: '🎯', text: `${fmtInt(-v.gap)} bikes ahead of today's target pace (${fmtInt(D.billed)}/${fmtInt(D.target)})`, go: 'Target', run: () => openReport(has('meters') ? 'meters' : 'myTarget') });
   if (v.sheet) { const top = (sheet.groups || [])[0];
     acts.push({ m: 'sheet', tone: 'bad', icon: '🧾', text: `${fmtInt(v.sheet)} sheet entr${v.sheet === 1 ? 'y' : 'ies'} to fix${top ? ` (most: ${top.title.toLowerCase()})` : ''}`, go: 'Fix', run: () => openReport('sheetCheck') }); }
+  if (v.numr) acts.push({ m: 'numr', tone: 'bad', icon: '⭐', text: `${fmtInt(v.numr)} low Numr rating${v.numr === 1 ? '' : 's'} (0–6) this month${numrMine() ? ' for you' : ''}`, go: 'Numr report', run: () => openReport('numrTitle') });
   if (v.aged) acts.push({ m: 'aged', tone: '', icon: '⏳', text: `${fmtInt(v.aged)} free bike${v.aged === 1 ? '' : 's'} in stock for ${AGED_STOCK_DAYS}+ days`, go: 'Aged stock', run: () => openReport('stock-4') });
   // Change since the last day this device saw the dashboard.
   const today = fmtYmd(new Date());
@@ -14232,7 +14367,7 @@ function rpTodayActions(byKey){
     const worse = a.m === 'due' ? null : d > 0;
     a.chg = { t: `${d > 0 ? '▲' : '▼'} ${fmtInt(Math.abs(d))} since yesterday`, tone: worse == null ? '' : worse ? 'bad' : 'good' };
   });
-  return acts.slice(0, 6);
+  return acts.slice(0, 8);
 }
 function rpTodayBoxHtml(byKey){
   RP_ACTS = rpTodayActions(byKey);
