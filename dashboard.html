@@ -989,8 +989,13 @@
   }
   .barrow .fill { height: 100%; border-radius: 5px; }
   .barrow .val {
-    width: 70px; text-align: right; font-variant-numeric: tabular-nums; flex-shrink: 0;
+    min-width: 70px; text-align: right; font-variant-numeric: tabular-nums; flex-shrink: 0;
     font-family: var(--font-head); font-weight: 700; font-size: 17px; color: var(--text-primary);
+  }
+  /* Rupee total shown under a bar's count (used by the Gear row, where the sheet holds money) */
+  .barrow .barrow-amt {
+    display: block; font-family: var(--font-body, inherit); font-weight: 600;
+    font-size: 12px; color: var(--good); letter-spacing: .2px; margin-top: 1px;
   }
 
   /* ── Login ─────────────────────────────────────────────────────────────── */
@@ -1136,7 +1141,8 @@
     .toolbar { gap: 6px; }
     .toolbar input[type="text"] { min-width: 0; flex: 1 1 140px; }
     .barrow .lbl { width: 92px; font-size: 11.5px; }
-    .barrow .val { width: 54px; font-size: 14px; }
+    .barrow .val { min-width: 54px; font-size: 14px; }
+    .barrow .barrow-amt { font-size: 11px; }
     .chat-panel { padding: 13px 14px; }
     .chat-greeting { font-size: 13px; }
     .chat-item { font-size: 12.5px; }
@@ -2614,6 +2620,165 @@
     nav.tabs .tab-lb { font-size: 10.5px !important; letter-spacing: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     nav.tabs .tab-ic { width: 48px !important; }
   }
+
+  /* ═══════════ Booking status change + owner approval ═══════════ */
+  .bsr-btn {
+    border: 1px solid var(--gold-dim, rgba(211,162,79,.4)); background: transparent;
+    color: var(--gold, #d3a24f); font-family: var(--font-head); font-size: 10.5px;
+    letter-spacing: .6px; text-transform: uppercase; padding: 5px 10px; border-radius: 7px;
+    cursor: pointer; white-space: nowrap;
+  }
+  .bsr-btn:hover { border-color: var(--gold, #d3a24f); background: rgba(211,162,79,.1); }
+  .bsr-wait { color: var(--warning); font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .bsr-lock { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
+  .bsr-rej  { color: var(--critical); font-size: 11px; font-weight: 600; display: block; margin-top: 3px; }
+
+  .bsr-panel { border: 1px solid var(--border); border-left: 3px solid var(--warning);
+    border-radius: 12px; background: var(--surface-1); padding: 14px 16px; margin: 0 0 18px; }
+  .bsr-panel.clear { border-left-color: var(--good); }
+  .bsr-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .bsr-head h3 { margin: 0; font-family: var(--font-head); font-size: 14px; letter-spacing: .7px;
+    text-transform: uppercase; color: var(--text-primary); }
+  .bsr-count { background: var(--critical); color: #fff; border-radius: 999px; padding: 1px 8px;
+    font-size: 11px; font-weight: 700; }
+  .bsr-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 12px; }
+  .bsr-stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 10px; text-align: center; }
+  .bsr-stat .k { font-family: var(--font-head); font-size: 9px; letter-spacing: .7px;
+    text-transform: uppercase; color: var(--text-muted); }
+  .bsr-stat .v { font-family: var(--font-head); font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .bsr-filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .bsr-f { font-family: var(--font-head); font-size: 10px; letter-spacing: .6px; text-transform: uppercase;
+    padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: transparent;
+    color: var(--text-muted); cursor: pointer; }
+  .bsr-f.on { color: var(--gold, #d3a24f); border-color: var(--gold, #d3a24f); background: rgba(211,162,79,.1); }
+  .bsr-bulk { margin-left: auto; }
+
+  .bsr-req { border: 1px solid var(--border); border-left: 3px solid var(--warning);
+    border-radius: 10px; background: var(--surface-2); padding: 12px 14px; margin-bottom: 9px; }
+  .bsr-req.old { border-left-color: var(--critical); }
+  .bsr-req.sel { background: rgba(211,162,79,.07); }
+  .bsr-rtop { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 8px; }
+  .bsr-chk { width: 18px; height: 18px; accent-color: var(--gold, #d3a24f); flex-shrink: 0; cursor: pointer; }
+  .bsr-tag { font-family: var(--font-head); font-size: 10px; letter-spacing: .6px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 6px; border: 1px solid currentColor; flex-shrink: 0; }
+  .bsr-tag.billed { color: var(--good); } .bsr-tag.cancel { color: var(--critical); }
+  .bsr-tag.extend { color: var(--warning); } .bsr-tag.rejected { color: var(--critical); }
+  .bsr-tag.approved { color: var(--good); }
+  .bsr-who { flex: 1; min-width: 150px; font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+  .bsr-who b { display: block; color: var(--text-primary); font-size: 13.5px; margin-bottom: 1px; }
+  .bsr-age { font-size: 11px; font-weight: 700; color: var(--warning); white-space: nowrap; margin-left: auto; }
+  .bsr-age.old { color: var(--critical); }
+  .bsr-body { background: var(--surface-1); border-radius: 8px; padding: 9px 11px;
+    font-size: 12.5px; line-height: 1.75; color: var(--text-secondary); }
+  .bsr-body .k { display: inline-block; min-width: 108px; color: var(--gold, #d3a24f);
+    font-family: var(--font-head); font-size: 10px; letter-spacing: .5px; text-transform: uppercase; }
+  .bsr-body .v { color: var(--text-primary); font-weight: 600; }
+  .bsr-body .was { color: var(--text-muted); font-weight: 400; }
+  .bsr-acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .bsr-acts button { flex: 1; min-width: 120px; padding: 10px 11px; border-radius: 8px; cursor: pointer;
+    font-size: 12.5px; background: transparent; border: 1px solid var(--border); color: var(--text-primary); }
+  .bsr-ok { color: var(--good) !important; border-color: rgba(23,201,100,.45) !important; }
+  .bsr-ok:hover { background: rgba(23,201,100,.1); }
+  .bsr-no { color: var(--critical) !important; border-color: rgba(230,103,103,.45) !important; }
+  .bsr-no:hover { background: rgba(230,103,103,.1); }
+  .bsr-edit { color: var(--gold, #d3a24f) !important; border-color: rgba(211,162,79,.45) !important; }
+  .bsr-editbox { margin-top: 9px; display: none; }
+  .bsr-editbox.on { display: block; }
+  .bsr-editbox label { display: block; font-size: 11.5px; color: var(--text-secondary);
+    font-weight: 600; margin-bottom: 5px; }
+  .bsr-editbox input { width: 100%; background: var(--surface-1); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: 7px; padding: 9px 10px; font: inherit; font-size: 13px; }
+  .bsr-empty { border: 1px dashed var(--border); border-radius: 10px; padding: 20px 14px;
+    text-align: center; color: var(--text-muted); font-size: 12.5px; }
+  .bsr-done-toggle { background: none; border: none; color: var(--text-muted); font-size: 12px;
+    cursor: pointer; padding: 8px 0 0; text-decoration: underline; }
+
+  /* modal */
+  .bsr-back { position: fixed; inset: 0; z-index: 900; display: none; align-items: center;
+    justify-content: center; padding: 16px; background: rgba(0,0,0,.72);
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .bsr-back.on { display: flex; }
+  .bsr-card { background: var(--field-bg); border: 1px solid var(--border);
+    border-top: 3px solid var(--gold, #d3a24f); border-radius: 13px; width: 100%; max-width: 520px;
+    max-height: 90vh; overflow: auto; box-shadow: 0 30px 80px -20px rgba(0,0,0,.75); }
+  .bsr-chead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    padding: 13px 16px; border-bottom: 1px solid var(--border); }
+  .bsr-chead h3 { margin: 0; font-family: var(--font-head); font-size: 13.5px;
+    letter-spacing: .7px; text-transform: uppercase; }
+  .bsr-chead .who { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+  .bsr-x { border: none; background: none; color: var(--text-muted); font-size: 19px; cursor: pointer; padding: 0 4px; }
+  .bsr-cbody { padding: 14px 16px; }
+  .bsr-cfoot { display: flex; gap: 9px; justify-content: flex-end; padding: 12px 16px;
+    border-top: 1px solid var(--border); }
+  .bsr-cfoot button { padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    background: transparent; border: 1px solid var(--border); color: var(--text-primary); }
+  .bsr-save { background: var(--gold, #d3a24f) !important; color: #241505 !important;
+    border-color: transparent !important; font-weight: 700; }
+  .bsr-save:disabled { background: var(--surface-2) !important; color: var(--text-muted) !important;
+    border-color: var(--border) !important; cursor: not-allowed; }
+  .bsr-lbl { font-family: var(--font-head); font-size: 10.5px; letter-spacing: .8px;
+    text-transform: uppercase; color: var(--gold, #d3a24f); margin: 0 0 9px; }
+  .bsr-picks { display: grid; gap: 8px; }
+  .bsr-pick { display: flex; align-items: center; gap: 11px; padding: 11px 12px;
+    border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2);
+    box-shadow: inset 0 0 0 100vmax var(--field-bg);
+    text-align: left; width: 100%; cursor: pointer; }
+  .bsr-pick:hover { border-color: var(--gold, #d3a24f); }
+  .bsr-pick.on { border-color: var(--gold, #d3a24f); background: rgba(211,162,79,.11); }
+  .bsr-pick .ic { font-size: 17px; flex-shrink: 0; }
+  .bsr-pick .t { display: block; font-weight: 700; font-size: 13px; color: var(--text-primary); }
+  .bsr-pick .d { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+  .bsr-fast { display: inline-block; margin-left: 7px; font-size: 9px; font-family: var(--font-head);
+    letter-spacing: .5px; text-transform: uppercase; color: var(--good); border: 1px solid currentColor;
+    border-radius: 5px; padding: 1px 5px; vertical-align: 1px; }
+  .bsr-fields { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--border); display: none; }
+  .bsr-fields.on { display: block; }
+  .bsr-f-row { margin-bottom: 12px; }
+  .bsr-f-row label { display: block; font-size: 11.5px; color: var(--text-secondary);
+    font-weight: 600; margin-bottom: 6px; }
+  .bsr-f-row .star { color: var(--critical); margin-left: 3px; }
+  .bsr-f-row input, .bsr-f-row textarea { width: 100%; background: var(--field-bg);
+    color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 10px; font: inherit; font-size: 13px; }
+  .bsr-f-row textarea { min-height: 56px; resize: vertical; }
+  .bsr-hint { font-size: 10.5px; color: var(--text-muted); margin-top: 5px; line-height: 1.45; }
+  .bsr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .bsr-chip { font-size: 11.5px; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+    color: var(--text-secondary); border: 1px solid var(--border); background: var(--field-bg); }
+  .bsr-chip.on { color: var(--gold, #d3a24f); border-color: var(--gold, #d3a24f);
+    background: rgba(211,162,79,.12); font-weight: 600; }
+  .bsr-err { color: var(--critical); font-size: 11.5px; margin-top: 5px; display: none; }
+  .bsr-err.on { display: block; }
+  .bsr-note { margin-top: 12px; border: 1px dashed var(--border); border-radius: 8px;
+    padding: 9px 11px; font-size: 11.5px; color: var(--text-secondary); line-height: 1.6; display: none; }
+  .bsr-note.on { display: block; }
+  .bsr-note b { display: block; color: var(--gold, #d3a24f); font-family: var(--font-head);
+    letter-spacing: .5px; font-size: 10px; text-transform: uppercase; margin-bottom: 4px; }
+  .bsr-note.fast { border-color: rgba(23,201,100,.45); }
+  .bsr-note.fast b { color: var(--good); }
+
+  .bsr-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(120px);
+    background: var(--field-bg); border: 1px solid var(--good); border-left: 4px solid var(--good);
+    border-radius: 10px; padding: 11px 15px; font-size: 12.5px; z-index: 950; transition: .3s;
+    box-shadow: 0 14px 40px -12px rgba(0,0,0,.75); max-width: 94vw; display: flex;
+    align-items: center; gap: 12px; color: var(--text-primary); }
+  .bsr-toast.on { transform: translateX(-50%) translateY(0); }
+  .bsr-toast button { padding: 6px 12px; font-size: 11.5px; white-space: nowrap; cursor: pointer;
+    border-radius: 7px; border: 1px solid var(--border); background: transparent; color: var(--text-primary); }
+
+  @media (max-width: 760px) {
+    .bsr-stats { gap: 6px; }
+    .bsr-stat .v { font-size: 17px; }
+    .bsr-acts button { flex: 1 1 100%; min-width: 0; }
+    .bsr-body .k { display: block; min-width: 0; }
+    .bsr-who { flex: 1 1 100%; order: 3; margin-top: 2px; }
+    .bsr-bulk { margin-left: 0; flex: 1 1 100%; }
+    .bsr-back { align-items: flex-start; padding: 10px 10px 86px; }
+    .bsr-card { max-height: calc(100vh - 96px); }
+    .bsr-toast { bottom: 76px; }
+  }
+
 </style>
 </head>
 <body>
@@ -2765,6 +2930,7 @@
   </section>
   <section class="tabpanel active" id="tab-home">
     <div id="homeGreet"></div>
+    <div id="bsrApprovals"></div>
     <div id="homeSheetCheck"></div>
     <div id="homeBirthdays"></div>
     <div id="todayTiles"></div>
@@ -5225,7 +5391,8 @@ function printFestiveHoldList(){
     <style>body{font-family:system-ui,Arial,sans-serif;margin:24px;color:#111}h1{font-size:18px;margin:0 0 4px}
     p{margin:0 0 14px;color:#555;font-size:12px}table{border-collapse:collapse;width:100%;font-size:12px}
     th,td{border:1px solid #bbb;padding:6px 8px;text-align:left}th{background:#f1ece2}
-    tr.none td:first-child{color:#b00020;font-weight:700}</style></head><body>
+    tr.none td:first-child{color:#b00020;font-weight:700}
+</style></head><body>
     <h1>Amar Autos — Festive Hold List</h1><p>${esc(today)} · Tag each bike with the customer's name. Do not sell a held bike to a walk-in.</p>
     <table><thead><tr><th>Bike held (chassis)</th><th>Customer</th><th>Sales person</th><th>Model &amp; colour</th><th>TDD</th><th>Receipt no.</th></tr></thead><tbody>
     ${rows.map(r => `<tr class="${r.state === 0 ? 'none' : ''}"><td>${esc(r.bike)}</td><td>${esc(r.customer)}</td><td>${esc(r.exec)}</td><td>${esc(r.model)}</td><td>${esc(r.tdd)}</td><td>${esc(r.slip)}</td></tr>`).join('')}
@@ -5480,6 +5647,8 @@ function applyData(res, silent, meta){
   };
   const pick = (name) => Array.isArray(D[name]) ? D[name].map(r => r.map(reviveCell)) : [[]];
   const booking       = pick('ACTUL BOOKING');
+  // Status-change requests waiting for, or already decided by, the owner (see the approval block)
+  STATE.statusReq = pick('STATUS REQUESTS').slice(1).filter(r => str(r[0]));
   const delivery      = pick('DELIVERY SHEET');
   const enquiry       = pick('enquiry');
   const review        = pick('Google Review');
@@ -5976,7 +6145,7 @@ function ownerInFilter(owner){
 // is drawn on its own. With split, only the screens someone sees first (Home, My Day) are drawn
 // straight away; the rest follow in small batches a moment later, so the phone shows something
 // immediately instead of freezing until all thirty panels are built.
-const RENDER_FIRST = [renderHome, renderFindBox, renderMyDay, renderMyAttach, renderCallList, renderTodayPriorities, renderPersonalTarget];
+const RENDER_FIRST = [renderHome, renderFindBox, renderMyDay, renderMyAttach, renderCallList, renderTodayPriorities, renderPersonalTarget, renderBsrApprovals];
 const RENDER_REST = [renderFestiveShield, renderRiderBirthdays, renderStorePerformance, renderSalesConsole, renderFunnelSteps, renderSpotlight, renderPipeline, renderChampions, renderEmployeeTable, renderFunnel, renderReviews, renderWalkinChecks, renderDelivery, renderPending, renderStock, renderRiders, renderModelSpecs, renderAnalytics, renderWalkinLog, renderPaymentMode, renderPriceList, renderTargetVsActual];
 let _renderGen = 0;
 function runRenderers(list){
@@ -6632,17 +6801,17 @@ function renderDashPipeline(){
 // the Sales Console below, but should ALSO always be able to see how the whole store (both
 // branches) is doing, so they have context without needing admin access.
 function computeStoreWideAgg(){
-  let retail=0, ew=0, rsa=0, gma=0, gear=0;
+  let retail=0, ew=0, rsa=0, gma=0, gear=0, gearAmt=0;
   for (const r of STATE.delivery) {
     if (!billedOk(r[9])) continue;
     if (!dateInFilter(r[2])) continue;
     retail++;
     if (num(r[11]) > 0) ew++;
     if (num(r[12]) > 0) rsa++;
-    if (str(r[14]) && up(r[14]) !== 'NIL') gear++;
+    if (str(r[14]) && up(r[14]) !== 'NIL') { gear++; gearAmt += num(r[14]); }
     gma += num(r[13]);
   }
-  return { retail, ew, rsa, gma, gear };
+  return { retail, ew, rsa, gma, gear, gearAmt };
 }
 function renderStorePerformance(){
   // When no single executive is selected, Sales Console below is ALREADY showing whole-store
@@ -6676,7 +6845,7 @@ function renderStorePerformance(){
 
 /* ---------------- Sales Console ---------------- */
 function computeDeliveryAgg(execFilterName){
-  let retail=0, ew=0, rsa=0, gma=0, gear=0;
+  let retail=0, ew=0, rsa=0, gma=0, gear=0, gearAmt=0;
   for (const r of STATE.delivery) {
     if (!billedOk(r[9])) continue;
     if (!dateInFilter(r[2])) continue;
@@ -6686,10 +6855,10 @@ function computeDeliveryAgg(execFilterName){
     retail++;
     if (num(r[11]) > 0) ew++;
     if (num(r[12]) > 0) rsa++;
-    if (str(r[14]) && up(r[14]) !== 'NIL') gear++;
+    if (str(r[14]) && up(r[14]) !== 'NIL') { gear++; gearAmt += num(r[14]); }
     gma += num(r[13]);
   }
-  return { retail, ew, rsa, gma, gear };
+  return { retail, ew, rsa, gma, gear, gearAmt };
 }
 // Read an admin-set value from the MONTHLY TARGETS sheet for the selected month (or current month
 // when the filter is ALL). col: 1=Retail 2=Booking 3=EW% 4=RSA% 5=GMA/bike 6=Gear/exec 7=Rider.
@@ -6952,16 +7121,20 @@ function renderSalesConsole(){
     paceEl.innerHTML = '';
   }
 
-  const setAttach = (unitsId, pctId, barId, units, p, threshold) => {
-    document.getElementById(unitsId).textContent = fmtInt(units);
+  const setAttach = (unitsId, pctId, barId, units, p, threshold, sideText) => {
+    const uEl = document.getElementById(unitsId);
+    if (uEl) uEl.textContent = fmtInt(units);
     const pctEl = document.getElementById(pctId);
-    pctEl.textContent = fmtPct(p) + ' of retail';
-    pctEl.style.color = (threshold != null && agg.retail && p < threshold) ? 'var(--critical)' : '';
-    document.getElementById(barId).style.width = Math.min(100, p * 100) + '%';
+    if (pctEl) {
+      pctEl.textContent = sideText != null ? sideText : fmtPct(p) + ' of retail';
+      pctEl.style.color = (threshold != null && agg.retail && p < threshold) ? 'var(--critical)' : '';
+    }
+    const bEl = document.getElementById(barId);
+    if (bEl) bEl.style.width = Math.min(100, p * 100) + '%';
   };
   setAttach('ewUnits', 'ewPct', 'ewBar', agg.ew, ewPct, PERF_THRESHOLDS.ewPct);
   setAttach('rsaUnits', 'rsaPct', 'rsaBar', agg.rsa, rsaPct, PERF_THRESHOLDS.rsaPct);
-  setAttach('gearUnits', 'gearPct', 'gearBar', agg.gear, gearPct, null);
+  setAttach('gearUnits', 'gearPct', 'gearBar', agg.gear, gearPct, null, fmtMoney(agg.gearAmt) + ' sold');
 
   setText('gmaRev', fmtMoney(agg.gma));
   const perBikeEl = document.getElementById('gmaPerBike');
@@ -7131,7 +7304,7 @@ function renderEmployeeTable(){
       } },
     { key:'ewPct', label:'EW %', num:true, raw:true, fmt: (v,row) => flagIf(row.retail && v < PERF_THRESHOLDS.ewPct, fmtPct(v)) },
     { key:'rsaPct', label:'RSA %', num:true, raw:true, fmt: (v,row) => flagIf(row.retail && v < PERF_THRESHOLDS.rsaPct, fmtPct(v)) },
-    { key:'gearPct', label:'Gear %', num:true, fmt: fmtPct },
+    { key:'gearAmt', label:'Gear ₹', num:true, fmt: fmtMoney },
     { key:'gma', label:'GMA', num:true, fmt: fmtMoney },
     { key:'gmaPerBike', label:'GMA/Bike', num:true, raw:true, fmt: (v,row) => flagIf(row.retail && v < PERF_THRESHOLDS.gmaPerBike, fmtMoney(v)) },
     // Clickable: opens a popup listing that executive's own overdue bookings in full
@@ -7175,7 +7348,7 @@ function renderEmployeeTable(){
     const sum = k => rows.reduce((a, r) => a + r[k], 0);
     const tRetail = sum('retail'), tTarget = sum('target'), tGma = sum('gma');
     const tAchv = tTarget ? tRetail / tTarget : 0;
-    const tEw = sum('ew'), tRsa = sum('rsa'), tGear = sum('gear');
+    const tEw = sum('ew'), tRsa = sum('rsa'), tGearAmt = sum('gearAmt');
     const cell = (v, num) => `<td class="${num ? 'num' : ''}">${v}</td>`;
     tbl.insertAdjacentHTML('beforeend', `<tfoot><tr>
       ${cell('')}
@@ -7185,7 +7358,7 @@ function renderEmployeeTable(){
       ${cell(fmtPct(tAchv), true)}
       ${cell(tRetail ? fmtPct(tEw / tRetail) : '—', true)}
       ${cell(tRetail ? fmtPct(tRsa / tRetail) : '—', true)}
-      ${cell(tRetail ? fmtPct(tGear / tRetail) : '—', true)}
+      ${cell(fmtMoney(tGearAmt), true)}
       ${cell(fmtMoney(tGma), true)}
       ${cell(tRetail ? fmtMoney(tGma / tRetail) : '—', true)}
       ${cell(fmtInt(sum('overdue')), true)}
@@ -8308,14 +8481,14 @@ function renderExecModelMatrix(rows){
 
 function renderDelivery(){
   const filtered = STATE.delivery.filter(r => billedOk(r[9]) && dateInFilter(r[2]) && execInFilter(r[18]));
-  let cash=0, fin=0, insCount=0, ewCount=0, rsaCount=0, gearCount=0, amcCount=0, discountSum=0, discountCount=0, gma=0;
+  let cash=0, fin=0, insCount=0, ewCount=0, rsaCount=0, gearCount=0, amcCount=0, discountSum=0, discountCount=0, gma=0, gearAmt=0;
   for (const r of filtered) {
     const cf = up(r[8]);
     if (cf === 'CASH') cash++; else if (cf) fin++;
     if (up(r[10]) && up(r[10]) !== 'NIL') insCount++;
     if (num(r[11]) > 0) ewCount++;
     if (num(r[12]) > 0) rsaCount++;
-    if (str(r[14]) && up(r[14]) !== 'NIL') gearCount++;
+    if (str(r[14]) && up(r[14]) !== 'NIL') { gearCount++; gearAmt += num(r[14]); }
     if (str(r[15])) amcCount++;
     const disc = num(r[17]);
     if (disc > 0) { discountSum += disc; discountCount++; }
@@ -8327,13 +8500,15 @@ function renderDelivery(){
     kpiCard('Cash Sales', fmtInt(cash), n ? fmtPct(cash/n) : ''),
     kpiCard('Finance Sales', fmtInt(fin), n ? fmtPct(fin/n) : ''),
     kpiCard('Total GMA', fmtMoney(gma)),
+    kpiCard('Total Gear Sale', fmtMoney(gearAmt), gearCount ? `on ${fmtInt(gearCount)} bike${gearCount===1?'':'s'} · ${fmtMoney(gearAmt/gearCount)} avg` : 'no gear sold'),
     kpiCard('Total Discount', fmtMoney(discountSum), `on ${discountCount} deliveries`),
     kpiCard('Avg Discount', fmtMoney(discountCount ? discountSum/discountCount : 0), 'per discounted unit'),
   ].join('');
 
-  function barRow(label, val, total, color){
+  function barRow(label, val, total, color, note){
     const pct = total ? (val/total*100) : 0;
-    return `<div class="barrow"><div class="lbl">${esc(label)}</div><div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div><div class="val">${fmtInt(val)} (${pct.toFixed(0)}%)</div></div>`;
+    const tail = note ? ` <span class="barrow-amt">${esc(note)}</span>` : '';
+    return `<div class="barrow"><div class="lbl">${esc(label)}</div><div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div><div class="val">${fmtInt(val)} (${pct.toFixed(0)}%)${tail}</div></div>`;
   }
   document.getElementById('deliveryCashFin').innerHTML =
     barRow('Cash', cash, n, 'var(--s1)') + barRow('Finance', fin, n, 'var(--s2)');
@@ -8341,7 +8516,7 @@ function renderDelivery(){
     barRow('INS', insCount, n, 'var(--s3)') +
     barRow('EW', ewCount, n, 'var(--s4)') +
     barRow('RSA', rsaCount, n, 'var(--s5)') +
-    barRow('Gear', gearCount, n, 'var(--s6)') +
+    barRow('Gear', gearCount, n, 'var(--s6)', fmtMoney(gearAmt)) +
     barRow('AMC', amcCount, n, 'var(--s7)');
 
   renderExecModelMatrix(filtered);
@@ -8458,7 +8633,8 @@ function renderTddCards(rows){
         ${r.carried ? '<span class="carried-tag">carried over</span>' : ''}</div>
       <div class="bk-act"><span class="bk-mob">${maskMobile(r.mobile, r.exec)}</span>
         ${num ? `<a class="td-call" href="tel:+${esc(num)}" aria-label="Call ${esc(r.customer)}">${callIcon}</a>` : ''}
-        ${waBtn(r.mobile, r.exec, r.days != null && r.days < 0 ? 'overdue' : 'deliveryReminder', { name: r.customer, model: r.model, colour: r.colour, tdd: r.days != null ? r.tdd : '' })}</div>
+        ${waBtn(r.mobile, r.exec, r.days != null && r.days < 0 ? 'overdue' : 'deliveryReminder', { name: r.customer, model: r.model, colour: r.colour, tdd: r.days != null ? r.tdd : '' })}
+        ${bsrCardButton(r)}</div>
     </div>`;
   }).join('') + (rows.length > shown.length ? `<button type="button" class="td-more" data-tdd-all>Show all ${fmtInt(rows.length)}</button>` : '');
 }
@@ -8598,6 +8774,7 @@ function renderTddTable(allRows){
   const sorted = sortTddRows(rows.filter(tddFilterOk), order);
   try { renderTddCards(sorted); } catch (e) { console.error('tdd cards', e); }
   renderStaticTable('tblTdd', [
+    { key:'slipNo', label:'Change', raw:true, fmt: (v, row) => bsrCardButton(row, true) },
     { key:'slipNo', label:'Slip / Receipt No' },
     { key:'customer', label:'Customer Name', raw:true, fmt: (v, row) =>
         esc(v) + (row.carried ? ` <span class="carried-tag" title="Booked ${esc(row.carried)} — carried over from an earlier month">carried over</span>` : '') },
@@ -14597,6 +14774,527 @@ if (moreDataSelect) {
 
 /* ---------------- boot ----------------
    loadAll() now only starts after a successful login — see attemptLogin() above. */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Booking status change, with the owner's approval
+   ───────────────────────────────────────────────────────────────────────────
+   A sales person can ask for one of three changes on a booking: BILLED, CANCEL,
+   or push the delivery date. Nothing reaches the booking sheet on its own — the
+   request is parked in the STATUS REQUESTS sheet and waits for the owner, who
+   approves or rejects it from the top of his Home tab. BILLED can be let
+   through without approval (the switch in the approval panel), because a
+   payment receipt number verifies it on its own.
+
+   STATUS REQUESTS columns:
+     A ID | B RCPT NO | C REQUESTED BY | D ACTION | E PAYMENT RCPT | F NEW TDD
+     G REASON | H NOTE | I REQUESTED AT | J STATE | K DECIDED BY | L DECIDED AT
+     M DECISION REMARK
+   One row with ID "__CONFIG__" holds settings rather than a request; ACTION
+   names the setting and REASON holds its value.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const BSR_I = { id:0, rcpt:1, by:2, act:3, payRcpt:4, newTdd:5, reason:6, note:7,
+                at:8, state:9, decBy:10, decAt:11, decRem:12 };
+
+// Ready-made reasons. Tapping one beats typing on a phone, and it turns the
+// remark into something countable at month end.
+const BSR_REASONS = {
+  CANCEL: ['Bought from another dealer','Finance rejected','Budget / price issue','Plan postponed',
+           'Model or colour not available','Personal reason','Duplicate booking'],
+  EXTEND: ['Stock not received','Colour not available','Customer asked to delay','Finance pending',
+           'Documents pending','RTO / registration delay'],
+  REJECT: ['Wrong receipt number','Check with the customer again','Not approved — keep the booking','Need more detail'],
+};
+const BSR_ACT_LABEL = { BILLED:'BILLED', CANCEL:'CANCEL', EXTEND:'DATE PUSH' };
+
+let BSR_MODAL = null;        // { rcpt, booking }
+let BSR_ACT = null;          // BILLED | CANCEL | EXTEND
+let BSR_REASON = '';
+let BSR_REJ_ID = null;
+let BSR_REJ_REASON = '';
+let BSR_FILTER = 'ALL';
+let BSR_SEL = new Set();
+let BSR_SHOW_DONE = false;
+let BSR_UNDO = null;         // ids that the last approval covered
+let BSR_BUSY = false;
+
+function bsrIsAdmin(){ return !CURRENT_USER || CURRENT_USER.role === 'Admin'; }
+function bsrMe(){ return (CURRENT_USER && CURRENT_USER.name) || 'UNKNOWN'; }
+function bsrRows(){ return (STATE.statusReq || []).filter(r => str(r[BSR_I.id]) !== '__CONFIG__'); }
+function bsrConfig(key){
+  const row = (STATE.statusReq || []).find(r => str(r[BSR_I.id]) === '__CONFIG__' && up(r[BSR_I.act]) === up(key));
+  return row ? up(row[BSR_I.reason]) : '';
+}
+// BILLED straight through unless the sheet says otherwise. A payment receipt
+// number verifies a billing on its own, so queueing it only delays the numbers.
+function bsrAutoBilled(){ return bsrConfig('AUTO_BILLED') !== 'NO'; }
+
+function bsrPending(){ return bsrRows().filter(r => up(r[BSR_I.state]) === 'PENDING'); }
+function bsrDecided(){ return bsrRows().filter(r => up(r[BSR_I.state]) !== 'PENDING'); }
+function bsrPendingFor(rcpt){
+  const k = str(rcpt);
+  return bsrPending().find(r => str(r[BSR_I.rcpt]) === k) || null;
+}
+function bsrLastRejectFor(rcpt){
+  const k = str(rcpt);
+  const hits = bsrRows().filter(r => str(r[BSR_I.rcpt]) === k && up(r[BSR_I.state]) === 'REJECTED');
+  return hits.length ? hits[hits.length - 1] : null;
+}
+function bsrById(id){ return bsrRows().find(r => str(r[BSR_I.id]) === str(id)) || null; }
+
+function bsrAgeHours(v){
+  const d = (v instanceof Date) ? v : new Date(str(v));
+  if (isNaN(d)) return 0;
+  return Math.max(0, Math.floor((Date.now() - d.getTime()) / 36e5));
+}
+function bsrAgeText(v){
+  const h = bsrAgeHours(v);
+  if (h < 1) return 'just now';
+  if (h < 24) return h + 'h waiting';
+  const d = Math.floor(h / 24);
+  return d + ' day' + (d === 1 ? '' : 's') + ' waiting';
+}
+
+/* ── what shows in place of the Update button on a booking row ─────────────── */
+function bsrCardButton(row, compact){
+  const rcpt = str(row.slipNo || row.rcpt || '');
+  if (!rcpt) return '';
+  const pend = bsrPendingFor(rcpt);
+  if (pend) {
+    return `<span class="bsr-wait">⏳ Waiting approval` +
+      (compact ? '' : `<br><span style="font-weight:400;color:var(--text-muted);font-size:10.5px">${esc(BSR_ACT_LABEL[up(pend[BSR_I.act])] || '')} · ${esc(bsrAgeText(pend[BSR_I.at]))}</span>`) +
+      `</span>`;
+  }
+  // The pending-booking rows carry no status of their own, so fall back to the sheet.
+  let st = up(row.status || '');
+  if (!st) { const bk = bsrBooking(rcpt); st = bk ? bk.status : ''; }
+  if (st === 'BILLED' || st === 'CANCEL') return '<span class="bsr-lock">🔒 ' + esc(st) + '</span>';
+  const rej = bsrLastRejectFor(rcpt);
+  const rejHtml = rej ? `<span class="bsr-rej">✖ ${esc(str(rej[BSR_I.decRem]) || 'Rejected')}</span>` : '';
+  return `<button type="button" class="bsr-btn" data-bsr-open="${esc(rcpt)}">Update</button>${rejHtml}`;
+}
+
+/* ── the booking behind a receipt number, from the booking sheet ───────────── */
+function bsrBooking(rcpt){
+  const k = str(rcpt);
+  const r = (STATE.booking || []).find(x => str(x[1]) === k);
+  if (!r) return null;
+  return { rcpt:k, model:str(r[3]), colour:str(r[4]), customer:str(r[5]),
+           mobile:str(r[6]), exec:str(r[7]), tdd:fmtDate(r[8]) || str(r[8]), status:up(r[9]) };
+}
+
+/* ── sales side: ask for a change ──────────────────────────────────────────── */
+function bsrOpen(rcpt){
+  const b = bsrBooking(rcpt);
+  if (!b) { bsrToast('That booking is not in the sheet any more.', 'var(--warning)'); return; }
+  BSR_MODAL = { rcpt: str(rcpt), booking: b };
+  BSR_ACT = null; BSR_REASON = '';
+  const back = document.getElementById('bsrBack');
+  document.getElementById('bsrWho').textContent =
+    `${b.rcpt} · ${b.customer} · ${b.model}${b.colour ? ' ' + b.colour : ''}`;
+  document.querySelectorAll('#bsrBack .bsr-pick').forEach(p => p.classList.remove('on'));
+  document.getElementById('bsrFields').classList.remove('on');
+  ['bsrPayRcpt','bsrNewDate','bsrNote'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+  document.getElementById('bsrErr').classList.remove('on');
+  document.getElementById('bsrNoteBox').classList.remove('on');
+  document.getElementById('bsrSave').disabled = true;
+  const fast = document.getElementById('bsrFastTag');
+  if (fast) fast.style.display = bsrAutoBilled() ? '' : 'none';
+  back.classList.add('on');
+}
+function bsrClose(){ const b = document.getElementById('bsrBack'); if (b) b.classList.remove('on'); }
+
+function bsrPick(act){
+  BSR_ACT = act; BSR_REASON = '';
+  document.querySelectorAll('#bsrBack .bsr-pick').forEach(p => p.classList.toggle('on', p.dataset.bsrAct === act));
+  document.getElementById('bsrFields').classList.add('on');
+  document.getElementById('bsrRowRcpt').style.display = act === 'BILLED' ? '' : 'none';
+  document.getElementById('bsrRowDate').style.display = act === 'EXTEND' ? '' : 'none';
+  document.getElementById('bsrRowReason').style.display = act === 'BILLED' ? 'none' : '';
+  document.getElementById('bsrReasonLbl').innerHTML =
+    (act === 'CANCEL' ? 'Why cancelled?' : 'Why pushing the date?') + ' <span class="star">*</span>';
+  if (act !== 'BILLED') {
+    document.getElementById('bsrChips').innerHTML = BSR_REASONS[act]
+      .map(x => `<button type="button" class="bsr-chip" data-bsr-reason="${esc(x)}">${esc(x)}</button>`).join('');
+  }
+  const b = BSR_MODAL && BSR_MODAL.booking;
+  const hint = document.getElementById('bsrDateHint');
+  if (hint) hint.innerHTML = b && b.tdd
+    ? `The date promised now is <b>${esc(b.tdd)}</b>. It stays on record, so a booking that keeps moving is visible.`
+    : 'The first promised date stays on record, so a booking that keeps moving is visible.';
+  bsrCheck();
+}
+function bsrSetReason(v){
+  BSR_REASON = v;
+  document.querySelectorAll('#bsrChips .bsr-chip').forEach(c => c.classList.toggle('on', c.dataset.bsrReason === v));
+  bsrCheck();
+}
+function bsrCheck(){
+  const rc = str(document.getElementById('bsrPayRcpt').value).trim();
+  const dt = str(document.getElementById('bsrNewDate').value);
+  let ok = false;
+  if (BSR_ACT === 'BILLED') ok = !!rc;
+  if (BSR_ACT === 'CANCEL') ok = !!BSR_REASON;
+  if (BSR_ACT === 'EXTEND') ok = !!dt && !!BSR_REASON;
+  const save = document.getElementById('bsrSave');
+  save.disabled = !ok || BSR_BUSY;
+
+  const err = document.getElementById('bsrErr');
+  let msg = '';
+  if (BSR_ACT === 'BILLED' && !rc) msg = 'Payment receipt number is required.';
+  else if (BSR_ACT === 'CANCEL' && !BSR_REASON) msg = 'Pick a reason.';
+  else if (BSR_ACT === 'EXTEND' && (!dt || !BSR_REASON)) msg = 'Pick a new date and a reason.';
+  err.textContent = msg; err.classList.toggle('on', !!msg);
+
+  const fast = BSR_ACT === 'BILLED' && bsrAutoBilled();
+  save.textContent = fast ? 'Save' : 'Send for approval';
+  const note = document.getElementById('bsrNoteBox');
+  if (BSR_ACT) {
+    note.className = 'bsr-note on' + (fast ? ' fast' : '');
+    note.innerHTML = fast
+      ? '<b>Goes straight to the sheet</b>Billing does not wait for approval, so this is written to the booking sheet right away.'
+      : '<b>What happens next</b>This goes to the owner. The booking sheet does not change until he approves it. Until then the booking shows "Waiting approval" and cannot be changed again.';
+  } else {
+    note.classList.remove('on');
+  }
+}
+function bsrSubmit(){
+  if (BSR_BUSY || !BSR_MODAL || !BSR_ACT) return;
+  const rc = str(document.getElementById('bsrPayRcpt').value).trim();
+  const dtRaw = str(document.getElementById('bsrNewDate').value);
+  const note = str(document.getElementById('bsrNote').value).trim();
+  const save = document.getElementById('bsrSave');
+  BSR_BUSY = true; save.disabled = true; save.textContent = 'Saving…';
+  apiCall({
+    token: AUTH.token, action: 'bookingStatusRequest',
+    rcpt: BSR_MODAL.rcpt, act: BSR_ACT,
+    payRcpt: rc, newTdd: dtRaw, reason: BSR_REASON, note,
+    by: bsrMe(),
+  }, (res) => {
+    BSR_BUSY = false;
+    if (res && res.ok) {
+      bsrClose();
+      bsrToast(res.applied
+        ? `Saved — booking ${BSR_MODAL.rcpt} is now BILLED in the sheet.`
+        : `Sent to the owner — booking ${BSR_MODAL.rcpt} is waiting for approval.`,
+        res.applied ? 'var(--good)' : 'var(--warning)');
+      bsrReload();
+    } else {
+      const e = (res && (res.error || res.message)) || 'no answer from the server';
+      save.disabled = false; bsrCheck();
+      bsrToast('Could not save — ' + e, 'var(--critical)');
+    }
+  }, 25000);
+}
+
+/* ── owner side: the approval queue ────────────────────────────────────────── */
+function renderBsrApprovals(){
+  const el = document.getElementById('bsrApprovals');
+  if (!el) return;
+  if (!bsrIsAdmin()) { el.innerHTML = ''; return; }
+
+  const pend = bsrPending();
+  const shown = pend.filter(r => BSR_FILTER === 'ALL' || up(r[BSR_I.act]) === BSR_FILTER);
+  const oldest = pend.length
+    ? pend.reduce((a, b) => bsrAgeHours(a[BSR_I.at]) >= bsrAgeHours(b[BSR_I.at]) ? a : b) : null;
+  const oldH = oldest ? bsrAgeHours(oldest[BSR_I.at]) : 0;
+  const decided = bsrDecided();
+
+  const stat = (k, v, cls) =>
+    `<div class="bsr-stat"><div class="k">${esc(k)}</div><div class="v"${cls ? ` style="color:${cls}"` : ''}>${v}</div></div>`;
+
+  const filters = [['ALL','All'],['CANCEL','Cancel'],['EXTEND','Date push'],['BILLED','Billed']]
+    .map(([k, l]) => `<button type="button" class="bsr-f${BSR_FILTER === k ? ' on' : ''}" data-bsr-filter="${k}">${l}</button>`).join('');
+
+  const cards = shown.length ? shown.map(r => bsrReqCard(r)).join('')
+    : `<div class="bsr-empty">${pend.length ? 'Nothing in this filter.' : '✅ Nothing waiting — all caught up.'}</div>`;
+
+  const doneHtml = !BSR_SHOW_DONE ? '' :
+    (decided.length ? decided.slice(-12).reverse().map(r => {
+      const b = bsrBooking(r[BSR_I.rcpt]) || { customer:'', model:'' };
+      const okd = up(r[BSR_I.state]) === 'APPROVED';
+      return `<div class="bsr-req" style="border-left-color:${okd ? 'var(--good)' : 'var(--critical)'}">
+        <div class="bsr-rtop"><span class="bsr-tag ${okd ? 'approved' : 'rejected'}">${esc(up(r[BSR_I.state]))}</span>
+        <span class="bsr-who"><b>${esc(str(r[BSR_I.rcpt]))} · ${esc(b.customer)}</b>${esc(BSR_ACT_LABEL[up(r[BSR_I.act])] || '')} by ${esc(str(r[BSR_I.by]))}${str(r[BSR_I.decRem]) ? ` — you said: "${esc(str(r[BSR_I.decRem]))}"` : ''}</span></div>
+      </div>`;
+    }).join('') : '<div class="bsr-empty">Nothing decided yet.</div>');
+
+  el.innerHTML = `<div class="bsr-panel${pend.length ? '' : ' clear'}">
+    <div class="bsr-head">
+      <h3>🛡️ Booking changes waiting for you</h3>
+      ${pend.length ? `<span class="bsr-count">${fmtInt(pend.length)}</span>` : ''}
+      <label style="margin-left:auto;display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-secondary);cursor:pointer">
+        <input type="checkbox" id="bsrAutoBilled" ${bsrAutoBilled() ? 'checked' : ''}
+          style="width:16px;height:16px;accent-color:var(--gold,#d3a24f);cursor:pointer">
+        Let BILLED through without me
+      </label>
+    </div>
+    <div class="bsr-stats">
+      ${stat('Waiting', fmtInt(pend.length))}
+      ${stat('Oldest', oldest ? bsrAgeText(oldest[BSR_I.at]).replace(' waiting','') : '—', oldH >= 48 ? 'var(--critical)' : 'var(--warning)')}
+      ${stat('Decided', fmtInt(decided.length))}
+    </div>
+    ${pend.length ? `<div class="bsr-filters">${filters}
+      <button type="button" class="bsr-f bsr-bulk bsr-ok" id="bsrBulk" style="display:${BSR_SEL.size ? '' : 'none'}">✓ Approve ${BSR_SEL.size} selected</button></div>` : ''}
+    ${cards}
+    <button type="button" class="bsr-done-toggle" id="bsrDoneToggle">${BSR_SHOW_DONE ? 'Hide' : 'Show'} what was already decided (${fmtInt(decided.length)})</button>
+    ${doneHtml}
+  </div>`;
+}
+
+function bsrReqCard(r){
+  const id = str(r[BSR_I.id]);
+  const act = up(r[BSR_I.act]);
+  const b = bsrBooking(r[BSR_I.rcpt]) || { customer:'(not in the booking sheet)', model:'', colour:'', tdd:'' };
+  const old = bsrAgeHours(r[BSR_I.at]) >= 48;
+  const note = str(r[BSR_I.note]);
+  let detail = '';
+  if (act === 'BILLED') detail =
+    `<div><span class="k">Status →</span> <span class="v">BILLED</span></div>
+     <div><span class="k">Payment rcpt →</span> <span class="v">${esc(str(r[BSR_I.payRcpt]))}</span></div>`;
+  if (act === 'CANCEL') detail =
+    `<div><span class="k">Status →</span> <span class="v">CANCEL</span></div>
+     <div><span class="k">Reason →</span> <span class="v">${esc(str(r[BSR_I.reason]))}</span></div>`;
+  if (act === 'EXTEND') detail =
+    `<div><span class="k">New TDD →</span> <span class="v">${esc(str(r[BSR_I.newTdd]))}</span> <span class="was">(now ${esc(b.tdd || '—')})</span></div>
+     <div><span class="k">Reason →</span> <span class="v">${esc(str(r[BSR_I.reason]))}</span></div>`;
+  if (note) detail += `<div><span class="k">Note →</span> ${esc(note)}</div>`;
+
+  const editable = act === 'BILLED' || act === 'EXTEND';
+  const editRow = !editable ? '' :
+    `<div class="bsr-editbox" id="bsrEdit_${esc(id)}">
+       <label>${act === 'BILLED' ? 'Correct the payment receipt number' : 'Correct the new delivery date'}</label>
+       ${act === 'BILLED'
+         ? `<input type="text" id="bsrEditVal_${esc(id)}" value="${esc(str(r[BSR_I.payRcpt]))}" inputmode="numeric">`
+         : `<input type="date" id="bsrEditVal_${esc(id)}">`}
+       <div class="bsr-hint">What you leave here is what gets written to the booking sheet.</div>
+     </div>`;
+
+  return `<div class="bsr-req${old ? ' old' : ''}${BSR_SEL.has(id) ? ' sel' : ''}">
+    <div class="bsr-rtop">
+      <input type="checkbox" class="bsr-chk" data-bsr-sel="${esc(id)}"${BSR_SEL.has(id) ? ' checked' : ''} aria-label="Select this request">
+      <span class="bsr-tag ${act.toLowerCase()}">${esc(BSR_ACT_LABEL[act] || act)}</span>
+      <span class="bsr-who"><b>${esc(str(r[BSR_I.rcpt]))} · ${esc(b.customer)}</b>${esc(`${b.model} ${b.colour}`.trim())} — by ${esc(str(r[BSR_I.by]))}</span>
+      <span class="bsr-age${old ? ' old' : ''}">${esc(bsrAgeText(r[BSR_I.at]))}</span>
+    </div>
+    <div class="bsr-body">${detail}</div>
+    ${editRow}
+    <div class="bsr-acts">
+      <button type="button" class="bsr-ok" data-bsr-approve="${esc(id)}">✓ Approve &amp; update sheet</button>
+      ${editable ? `<button type="button" class="bsr-edit" data-bsr-editbtn="${esc(id)}">✎ Fix the value</button>` : ''}
+      <button type="button" class="bsr-no" data-bsr-reject="${esc(id)}">✖ Reject</button>
+    </div>
+  </div>`;
+}
+
+function bsrDecide(ids, decision, remark, override){
+  if (BSR_BUSY || !ids.length) return;
+  BSR_BUSY = true;
+  apiCall({
+    token: AUTH.token, action: 'bookingStatusDecide',
+    ids: ids.join(','), decision, remark: remark || '',
+    override: override ? JSON.stringify(override) : '',
+    by: bsrMe(),
+  }, (res) => {
+    BSR_BUSY = false;
+    if (res && res.ok) {
+      if (decision === 'APPROVED') {
+        BSR_UNDO = ids.slice();
+        bsrToast(ids.length === 1
+          ? 'Approved — written to your booking sheet.'
+          : `${ids.length} approved — all written to your booking sheet.`, 'var(--good)', true);
+      } else {
+        BSR_UNDO = null;
+        bsrToast('Rejected — nothing changed. The sales person will see your reason.', 'var(--critical)');
+      }
+      BSR_SEL.clear();
+      bsrReload();
+    } else {
+      const e = (res && (res.error || res.message)) || 'no answer from the server';
+      bsrToast('Could not save — ' + e, 'var(--critical)');
+    }
+  }, 25000);
+}
+function bsrUndo(){
+  if (!BSR_UNDO || !BSR_UNDO.length) return;
+  const ids = BSR_UNDO; BSR_UNDO = null;
+  bsrHideToast();
+  BSR_BUSY = true;
+  apiCall({ token: AUTH.token, action: 'bookingStatusUndo', ids: ids.join(','), by: bsrMe() }, (res) => {
+    BSR_BUSY = false;
+    if (res && res.ok) { bsrToast('Undone — the booking is back as it was.', 'var(--warning)'); bsrReload(); }
+    else bsrToast('Could not undo — ' + ((res && (res.error || res.message)) || 'no answer'), 'var(--critical)');
+  }, 25000);
+}
+
+/* ── reject, with a ready-made reason ──────────────────────────────────────── */
+function bsrOpenReject(id){
+  BSR_REJ_ID = id; BSR_REJ_REASON = '';
+  const r = bsrById(id); if (!r) return;
+  const b = bsrBooking(r[BSR_I.rcpt]) || { customer:'' };
+  document.getElementById('bsrRejWho').textContent =
+    `${str(r[BSR_I.rcpt])} · ${b.customer} — ${BSR_ACT_LABEL[up(r[BSR_I.act])] || ''} by ${str(r[BSR_I.by])}`;
+  document.getElementById('bsrRejChips').innerHTML = BSR_REASONS.REJECT
+    .map(x => `<button type="button" class="bsr-chip" data-bsr-rejreason="${esc(x)}">${esc(x)}</button>`).join('');
+  document.getElementById('bsrRejNote').value = '';
+  document.getElementById('bsrRejSave').disabled = true;
+  document.getElementById('bsrRejBack').classList.add('on');
+}
+function bsrCloseReject(){ document.getElementById('bsrRejBack').classList.remove('on'); }
+function bsrDoReject(){
+  if (!BSR_REJ_ID || !BSR_REJ_REASON) return;
+  const extra = str(document.getElementById('bsrRejNote').value).trim();
+  bsrCloseReject();
+  bsrDecide([BSR_REJ_ID], 'REJECTED', BSR_REJ_REASON + (extra ? ' — ' + extra : ''));
+}
+
+/* ── toast ─────────────────────────────────────────────────────────────────── */
+let _bsrToastTimer = null;
+function bsrToast(msg, colour, withUndo){
+  const t = document.getElementById('bsrToast'); if (!t) return;
+  document.getElementById('bsrToastMsg').textContent = msg;
+  t.style.borderColor = colour; t.style.borderLeftColor = colour;
+  document.getElementById('bsrToastUndo').style.display = withUndo ? '' : 'none';
+  t.classList.add('on');
+  clearTimeout(_bsrToastTimer);
+  _bsrToastTimer = setTimeout(bsrHideToast, withUndo ? 9000 : 3600);
+}
+function bsrHideToast(){ const t = document.getElementById('bsrToast'); if (t) t.classList.remove('on'); }
+
+/* ── pull the sheets again after a change, so every view agrees ────────────── */
+function bsrReload(){
+  if (typeof loadAll === 'function') { try { loadAll({ silent:true }); return; } catch (e) {} }
+  renderAll();
+}
+
+/* ── one click handler for everything above ────────────────────────────────── */
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-bsr-open],[data-bsr-act],[data-bsr-reason],[data-bsr-filter],' +
+    '[data-bsr-approve],[data-bsr-reject],[data-bsr-editbtn],[data-bsr-rejreason],#bsrBulk,#bsrDoneToggle');
+  if (!t) return;
+  if (t.dataset.bsrOpen != null)   { bsrOpen(t.dataset.bsrOpen); return; }
+  if (t.dataset.bsrAct)            { bsrPick(t.dataset.bsrAct); return; }
+  if (t.dataset.bsrReason)         { bsrSetReason(t.dataset.bsrReason); return; }
+  if (t.dataset.bsrRejreason)      {
+    BSR_REJ_REASON = t.dataset.bsrRejreason;
+    document.querySelectorAll('#bsrRejChips .bsr-chip').forEach(c => c.classList.toggle('on', c === t));
+    document.getElementById('bsrRejSave').disabled = false; return;
+  }
+  if (t.dataset.bsrFilter)         { BSR_FILTER = t.dataset.bsrFilter; BSR_SEL.clear(); renderBsrApprovals(); return; }
+  if (t.dataset.bsrEditbtn)        {
+    const box = document.getElementById('bsrEdit_' + t.dataset.bsrEditbtn);
+    if (box) box.classList.toggle('on'); return;
+  }
+  if (t.dataset.bsrApprove)        {
+    const id = t.dataset.bsrApprove;
+    const valEl = document.getElementById('bsrEditVal_' + id);
+    const box = document.getElementById('bsrEdit_' + id);
+    const override = (box && box.classList.contains('on') && valEl && str(valEl.value).trim())
+      ? { [id]: str(valEl.value).trim() } : null;
+    bsrDecide([id], 'APPROVED', '', override); return;
+  }
+  if (t.dataset.bsrReject)         { bsrOpenReject(t.dataset.bsrReject); return; }
+  if (t.id === 'bsrBulk')          { bsrDecide([...BSR_SEL], 'APPROVED', ''); return; }
+  if (t.id === 'bsrDoneToggle')    { BSR_SHOW_DONE = !BSR_SHOW_DONE; renderBsrApprovals(); return; }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t && t.dataset && t.dataset.bsrSel != null) {
+    const id = t.dataset.bsrSel;
+    if (BSR_SEL.has(id)) BSR_SEL.delete(id); else BSR_SEL.add(id);
+    renderBsrApprovals(); return;
+  }
+  if (t && t.id === 'bsrAutoBilled') {
+    const want = t.checked ? 'YES' : 'NO';
+    apiCall({ token: AUTH.token, action: 'bookingStatusConfig', key:'AUTO_BILLED', value: want, by: bsrMe() }, (res) => {
+      if (res && res.ok) {
+        bsrToast(want === 'YES'
+          ? 'Billing will now go straight to the sheet.'
+          : 'Billing will now wait for your approval too.', 'var(--good)');
+        bsrReload();
+      } else {
+        t.checked = !t.checked;
+        bsrToast('Could not change that setting — ' + ((res && (res.error || res.message)) || 'no answer'), 'var(--critical)');
+      }
+    }, 20000);
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { bsrClose(); bsrCloseReject(); }
+});
+
 </script>
+
+<!-- ══ Booking status change: the sales person's request form ══ -->
+<div class="bsr-back" id="bsrBack">
+  <div class="bsr-card">
+    <div class="bsr-chead">
+      <div><h3>Update booking status</h3><div class="who" id="bsrWho"></div></div>
+      <button type="button" class="bsr-x" onclick="bsrClose()" aria-label="Close">✕</button>
+    </div>
+    <div class="bsr-cbody">
+      <p class="bsr-lbl">What happened?</p>
+      <div class="bsr-picks">
+        <button type="button" class="bsr-pick" data-bsr-act="BILLED"><span class="ic">✅</span>
+          <span><span class="t">Billed<span class="bsr-fast" id="bsrFastTag">No approval needed</span></span>
+          <span class="d">Bike sold and invoiced — payment receipt number needed</span></span></button>
+        <button type="button" class="bsr-pick" data-bsr-act="CANCEL"><span class="ic">❌</span>
+          <span><span class="t">Cancel</span><span class="d">Booking cancelled — reason needed</span></span></button>
+        <button type="button" class="bsr-pick" data-bsr-act="EXTEND"><span class="ic">📅</span>
+          <span><span class="t">Push delivery date</span><span class="d">New delivery date and reason needed</span></span></button>
+      </div>
+      <div class="bsr-fields" id="bsrFields">
+        <div class="bsr-f-row" id="bsrRowRcpt" style="display:none">
+          <label>Payment receipt no <span class="star">*</span></label>
+          <input type="text" id="bsrPayRcpt" placeholder="e.g. 4471" inputmode="numeric" autocomplete="off" oninput="bsrCheck()">
+        </div>
+        <div class="bsr-f-row" id="bsrRowDate" style="display:none">
+          <label>New delivery date <span class="star">*</span></label>
+          <input type="date" id="bsrNewDate" oninput="bsrCheck()">
+          <div class="bsr-hint" id="bsrDateHint"></div>
+        </div>
+        <div class="bsr-f-row" id="bsrRowReason" style="display:none">
+          <label id="bsrReasonLbl">Reason <span class="star">*</span></label>
+          <div class="bsr-chips" id="bsrChips"></div>
+          <textarea id="bsrNote" placeholder="Anything extra (optional once a reason is picked)…"></textarea>
+        </div>
+        <div class="bsr-err" id="bsrErr"></div>
+        <div class="bsr-note" id="bsrNoteBox"></div>
+      </div>
+    </div>
+    <div class="bsr-cfoot">
+      <button type="button" onclick="bsrClose()">Cancel</button>
+      <button type="button" class="bsr-save" id="bsrSave" disabled onclick="bsrSubmit()">Send for approval</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Booking status change: the owner's reject box ══ -->
+<div class="bsr-back" id="bsrRejBack">
+  <div class="bsr-card" style="max-width:430px;border-top-color:var(--critical)">
+    <div class="bsr-chead">
+      <div><h3>Reject this request</h3><div class="who" id="bsrRejWho"></div></div>
+      <button type="button" class="bsr-x" onclick="bsrCloseReject()" aria-label="Close">✕</button>
+    </div>
+    <div class="bsr-cbody">
+      <div class="bsr-f-row">
+        <label>Why are you rejecting it? <span class="star">*</span></label>
+        <div class="bsr-chips" id="bsrRejChips"></div>
+        <textarea id="bsrRejNote" placeholder="Anything extra…"></textarea>
+        <div class="bsr-hint">The sales person sees this on the booking, so they know what to fix.</div>
+      </div>
+    </div>
+    <div class="bsr-cfoot">
+      <button type="button" onclick="bsrCloseReject()">Back</button>
+      <button type="button" class="bsr-save" id="bsrRejSave" disabled onclick="bsrDoReject()">Reject</button>
+    </div>
+  </div>
+</div>
+
+<div class="bsr-toast" id="bsrToast">
+  <span id="bsrToastMsg"></span>
+  <button type="button" id="bsrToastUndo" style="display:none" onclick="bsrUndo()">Undo</button>
+</div>
+
 </body>
 </html>
