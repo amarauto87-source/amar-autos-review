@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202612222030';
+  window.__BUILD = '202612260215';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -99,7 +99,7 @@
     --page: #F2EDE3;
     --text-primary: #1A1510;
     --text-secondary: #57503F;
-    --text-muted: #8A8073;
+    --text-muted: #6A6257;   /* 5.1:1 on the page, readable in showroom light */
     --grid: #E4DACA;
     --baseline: #C6BAA4;
     --border: rgba(26,21,16,0.13);
@@ -144,7 +144,7 @@
     --page: #0B0909;
     --text-primary: #EEF1F6;
     --text-secondary: rgba(238,241,246,0.66);
-    --text-muted: rgba(238,241,246,0.44);
+    --text-muted: rgba(238,241,246,0.58);   /* about 6:1 on the page and on cards */
     --grid: rgba(255,255,255,0.09);
     --baseline: rgba(255,255,255,0.20);
     --border: rgba(255,255,255,0.12);
@@ -1800,7 +1800,7 @@
     --solid-2: #F7F7F6;
     --text-primary: #171717;
     --text-secondary: #4D4D4D;
-    --text-muted: #808080;
+    --text-muted: #686868;   /* 5:1 on the page */
     --grid: #E8E8E6;
     --baseline: #CCCCC8;
     --border: #E2E2DF;
