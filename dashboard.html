@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202612271430';
+  window.__BUILD = '202612271930';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -2497,6 +2497,57 @@
   .rp-ch-t { flex: 1; min-width: 0; font-size: 16px; font-weight: 800; color: var(--text-primary); }
   .rp-ch-t small { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
   .rp-ch-c { font-size: 12.5px; color: var(--text-muted); }
+  /* Walk-in follow-ups */
+  .wfu-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bil-k.red b { color: #FF7A6E; } .bil-k.blue b { color: #7CB8FF; }
+  .wfu-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+  .wfu-card { border-radius: 14px; padding: 12px 14px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--border); }
+  .wfu-r1 { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .wfu-n { font-weight: 800; font-size: 16px; color: var(--text-primary); }
+  .wfu-d { color: var(--text-muted); font-size: 13.5px; margin-top: 3px; }
+  .wfu-alt { color: var(--gold-light); }
+  .wfu-last { margin-top: 8px; padding: 8px 10px; border-radius: 10px; font-size: 13.5px; color: var(--text-primary);
+    background: color-mix(in srgb, var(--text-primary) 5%, transparent); }
+  .wfu-last b { color: var(--gold-light); }
+  .wfu-fb { margin-top: 6px; font-size: 12.5px; color: #C9A6FF; }
+  .wfu-acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .wfu-acts .bil-btn { flex: 1 1 auto; text-align: center; text-decoration: none; padding: 10px 12px; }
+  .bil-btn.wa { background: #25D366; color: #052e16; }
+  .wfu-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 12px; white-space: nowrap;
+    background: color-mix(in srgb, var(--text-primary) 8%, transparent); color: var(--text-muted); }
+  .wfu-pill.red { background: color-mix(in srgb, #FF7A6E 16%, transparent); color: #FF7A6E; }
+  .wfu-pill.amber { background: color-mix(in srgb, #F5B94A 16%, transparent); color: #F5B94A; }
+  .wfu-pill.blue { background: color-mix(in srgb, #7CB8FF 16%, transparent); color: #9CCBFF; }
+  .wfu-pill.green { background: color-mix(in srgb, #5BE39A 16%, transparent); color: #5BE39A; }
+  .wfu-pill.hot { background: #FF5A4E22; color: #FF8A80; } .wfu-pill.warm { background: #F5B94A22; color: #F5B94A; } .wfu-pill.cold { background: #7CB8FF22; color: #9CCBFF; }
+  .wfu-team { margin: 0 0 12px; } .wfu-team td, .wfu-team th { text-align: right; } .wfu-team td:first-child, .wfu-team th:first-child { text-align: left; }
+  .wfu-team tr.on td { background: color-mix(in srgb, var(--gold) 10%, transparent); }
+  .wfu-bad { color: #FF7A6E !important; } .wfu-blue { color: #9CCBFF !important; }
+  .wfu-bar { display: inline-block; height: 8px; border-radius: 4px; background: #5BE39A; vertical-align: middle; }
+  .wfu-sub { color: var(--text-muted); font-size: 13px; margin: -4px 0 12px; }
+  #wfuFind { flex: 1; min-width: 200px; height: 42px; border-radius: 12px; border: 1px solid var(--border); background: var(--field-bg, var(--surface-1));
+    color: var(--text-primary); padding: 0 14px; font-size: 15px; }
+  .wfu-modal { align-items: flex-end; }
+  .wfu-mc { max-width: 480px; max-height: 92vh; overflow: auto; border-radius: 18px 18px 0 0; }
+  .wfu-lb { font-size: 13px; color: var(--text-muted); margin: 12px 0 6px; font-weight: 600; }
+  .wfu-req { color: #FF9A90; font-size: 12px; font-weight: 700; margin-left: 6px; } .wfu-opt { color: var(--text-muted); font-size: 12px; margin-left: 6px; font-weight: 500; }
+  .wfu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wfu-chips button { border: 1px solid var(--border); border-radius: 999px; padding: 8px 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+    background: transparent; color: var(--text-primary); text-transform: none; letter-spacing: 0; }
+  .wfu-chips button.on { background: var(--gold); color: #1A1205; border-color: var(--gold); }
+  .wfu-chips.int button.on.hot { background: #FF6B5E; border-color: #FF6B5E; color: #2a0805; }
+  .wfu-chips.int button.on.warm { background: #F5B94A; border-color: #F5B94A; color: #2a1a00; }
+  .wfu-chips.int button.on.cold { background: #7CB8FF; border-color: #7CB8FF; color: #04203d; }
+  .wfu-mc input, .wfu-mc textarea { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: var(--page, #12100d); color: var(--text-primary);
+    padding: 10px 12px; font-size: 15px; font-family: inherit; }
+  .wfu-mc input { height: 44px; } .wfu-mc textarea { resize: vertical; min-height: 60px; }
+  .wfu-quick { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .wfu-quick button { font-size: 12.5px; color: var(--gold-light); border: 1px dashed var(--border); border-radius: 8px; padding: 4px 8px; background: transparent;
+    cursor: pointer; text-transform: none; letter-spacing: 0; }
+  .wfu-hist { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 6px; }
+  .wfu-h { font-size: 13px; color: var(--text-muted); padding: 6px 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+  .wfu-h b { color: var(--text-primary); }
+  @media (max-width: 760px) { .wfu-list { grid-template-columns: minmax(0, 1fr); } .wfu-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* Billing page */
   body.billing-only #tabs, body.billing-only #menuToggle, body.billing-only #controlsPanel, body.billing-only #controlsBackdrop,
   body.billing-only #statusLine, body.billing-only #dataHealthBanner, body.billing-only #errorBox, body.billing-only #findBox,
@@ -3579,6 +3630,13 @@
   <!-- ══ Meta lead follow-up. The export only carries name, phone and a status; what was said,
        when to call next and who last touched it are written back into the same sheet. Shown to
        Admin and to whoever is named in the control panel. ══ -->
+  <!-- Walk-in follow-ups: each sales person's walk-ins from the financer app's walk-in register,
+       followed up here. Saved to the WALKIN FOLLOWUP tab; the financer's feedback calls are not shown to sales. -->
+  <section class="tabpanel" id="tab-wfu">
+    <h2 class="section-title" id="wfuTitle">🚶 Walk-in follow-ups</h2>
+    <div id="wfuApp"></div>
+  </section>
+
   <section class="tabpanel" id="tab-leads">
     <h2 class="section-title">📲 Lead Follow-up</h2>
 
@@ -4600,6 +4658,7 @@ function enterDashboard(){
   if (lo) lo.style.display = 'none';
   document.getElementById('appShell').style.display = 'block';
   if (CURRENT_USER && CURRENT_USER.role === 'Billing') { enterBillingMode(); return; }
+  wfuStart();
   applyRoleRestrictions();
   // Something useful on screen at once: the copy of the data saved on this phone last time, or —
   // on the very first open — the Home tiles with a spinner. The fresh data, already on its way
@@ -14226,7 +14285,7 @@ const TAB_GROUPS = {
   month:     ['mymonth', 'overview', 'analytics', 'delivery', 'numr', 'billing'], // how the month is going
   bookings:  ['booking'],                                         // what is still pending
   bikes:     ['stock', 'festive', 'pending', 'pricelist', 'specs'],// what we have, at what price
-  customers: ['walkin', 'walkinlog', 'leads', 'riders', 'qrcodes'],// tools for the customer
+  customers: ['walkin', 'walkinlog', 'wfu', 'leads', 'riders', 'qrcodes'],// tools for the customer
   control:   ['settings', 'loginlog'],                            // Admin — opened from the menu
 };
 const SUBTABS = {
@@ -14239,6 +14298,7 @@ const SUBTABS = {
               { id: 'price', label: 'Price list', panels: ['pricelist'] },
               { id: 'specs', label: 'Specs', panels: ['specs'] }],
   customers: [{ id: 'walkin', label: 'Walk-in', panels: ['walkin', 'walkinlog'] },
+              { id: 'wfu', label: 'Walk-in follow-up', panels: ['wfu'] },
               { id: 'leads', label: 'Follow-up', panels: ['leads'] },
               { id: 'riders', label: 'Riders', panels: ['riders'] },
               { id: 'qr', label: 'QR codes', panels: ['qrcodes'] }],
@@ -14255,6 +14315,7 @@ const SUBTAB_PICK = {};         // tab -> sub-tab id last opened
 function panelAllowed(p){
   if (p === 'numr' && !NUMR_DATA) return false;   // shown only once a Numr report has been added
   if (p === 'billing' && !(CURRENT_USER && CURRENT_USER.role === 'Admin')) return false;   // the billing login has its own screen
+  if (p === 'wfu' && !(CURRENT_USER && ['Admin', 'Sales', 'CRT', 'DP'].indexOf(CURRENT_USER.role) >= 0)) return false;
   if (HIDDEN_PANELS.has(p)) return false;
   return !ALLOWED_PANELS || ALLOWED_PANELS.has(p);
 }
@@ -14472,6 +14533,7 @@ function buildReports(){
 function rpBadge(r){
   try {
     const k = r.key;
+    if (k === 'wfuTitle') { const c = wfuCounts(); return c ? { v: c.toCall ? fmtInt(c.toCall) + ' to call' : '✓', t: c.over ? 'bad' : c.toCall ? 'gold' : 'good' } : null; }
     if (k === 'numrTitle') { const t = numrTotals(); return t ? { v: 'NPS ' + t.nps, t: t.nps >= 60 ? 'good' : t.nps >= 30 ? 'gold' : 'bad' } : null; }
     if (k === 'tddTitle') { const n = allPendingRowsFor(null).length, l = todayCounts().late; return { v: fmtInt(n) + (l ? ` · ${fmtInt(l)} late` : ''), t: l ? 'bad' : '' }; }
     if (k === 'todayDue' || k === 'todayGlance') { const c = todayCounts(); return k === 'todayDue' ? { v: fmtInt(c.due), t: c.due ? 'gold' : '' } : { v: c.late ? fmtInt(c.late) + ' late' : '', t: c.late ? 'bad' : '' }; }
@@ -14486,7 +14548,7 @@ function rpBadge(r){
 }
 // The Reports tab in a fixed order: each report belongs to one numbered group (matched by its key or title).
 const RP_SERIES = [
-  ['today', 'Today', 'Start the day here', ['todayGlance', 'today at a glance', "today's to-do", 'todayDue', 'coming for delivery today', 'callListTitle', "today's call list", 'atRiskTitle', 'at risk', 'walkinLogTitle', "today's walk-ins", 'sheetCheck', 'sheet check']],
+  ['today', 'Today', 'Start the day here', ['todayGlance', 'today at a glance', "today's to-do", 'todayDue', 'coming for delivery today', 'callListTitle', "today's call list", 'wfuTitle', 'walk-in follow-ups', 'atRiskTitle', 'at risk', 'walkinLogTitle', "today's walk-ins", 'sheetCheck', 'sheet check']],
   ['bookings', 'Bookings', 'Who is waiting for a bike', ['tddTitle', 'pending bookings by delivery date', 'pending delivery plan', 'enquiry not punched', 'booking not punched']],
   ['targets', 'Targets', 'Where the month stands', ['meters', 'month meters', 'monthBars', 'targets this month', 'target vs actual', 'my target & standing', 'mytarget', 'retail trend', 'incentive']],
   ['team', 'Team', 'How each sales person is doing', ['team retail', 'executive leaderboard', 'sales person-wise model sales', 'my attach rates', 'google reviews summary', 'sales person analysis', 'executive × channel']],
@@ -14778,6 +14840,238 @@ function enterBillingMode(){
   setInterval(() => { if (!document.hidden && !BIL.edit) billingLoad(); }, 120000);
 }
 
+// ── Walk-in follow-ups ──
+// Server actions (Apps Script add-on): walkinList (this login's walk-ins of the last 60 days, their
+// follow-ups and any booking by the same mobile) and walkinFollowup (save one follow-up).
+// A sales login gets only its own walk-ins and never the financer's feedback.
+const WFU_RESULTS = [['Talked', '📞'], ['Not answered', '🔕'], ['Switched off', '📴'], ['Visit planned', '🏍️'], ['Test ride done', '🛞'], ['Booked', '✅'], ['Not interested', '✖']];
+const WFU_REACHED = ['Talked', 'Visit planned', 'Test ride done'];
+const WFU_CLOSING = ['Booked', 'Not interested'];
+const WFU_INTEREST = [['Hot', '🔥'], ['Warm', '🙂'], ['Cold', '❄️']];
+const WFU_REMARKS = ['Price issue', 'Waiting for loan', 'Wants another colour', 'Will visit', 'Comparing other brand', 'Family to decide'];
+const WFU = { walkins: [], fus: [], booked: [], loaded: 0, busy: false, err: '', view: 'today', person: '', q: '', edit: null, seesAll: false, feedback: false };
+function wfuAllowed(){ return !!(CURRENT_USER && ['Admin', 'Sales', 'CRT', 'DP'].indexOf(CURRENT_USER.role) >= 0); }
+function wfuStart(){
+  if (!wfuAllowed() || WFU.started) return;
+  WFU.started = true;
+  setTimeout(wfuLoad, 1500);
+  setInterval(() => { if (!document.hidden && !WFU.edit) wfuLoad(); }, 180000);
+}
+async function wfuLoad(){
+  if (WFU.busy || !wfuAllowed()) return;
+  WFU.busy = true; renderWfu();
+  const res = await api({ action: 'walkinList', token: AUTH.token }, 30000);
+  WFU.busy = false;
+  if (res && res.ok) {
+    WFU.walkins = res.walkins || []; WFU.fus = res.followups || []; WFU.booked = res.booked || [];
+    WFU.seesAll = !!res.seesAll; WFU.feedback = !!res.feedback; WFU.loaded = Date.now(); WFU.err = '';
+  } else {
+    WFU.err = /unknown action/i.test(String(res && (res.message || res.error) || '')) ? 'The walk-in follow-up add-on is not on the server yet.'
+      : (res && (res.message || res.error)) || 'Could not load the walk-ins.';
+  }
+  renderWfu();
+  try { if (tabHolding(CURRENT_TAB) === 'reports' && !RP_OPEN) renderReportList(); } catch (e) {}
+}
+function wfuNice(d){ const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); const x = m ? new Date(+m[1], +m[2] - 1, +m[3]) : asDate(d); return x ? x.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) : ''; }
+function wfuDaysBetween(a, b){ return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
+// One row per walk-in with its follow-up state worked out.
+function wfuRows(){
+  const today = fmtYmd(new Date());
+  const hist = {};
+  WFU.fus.slice().sort((a, b) => String(a.t).localeCompare(String(b.t))).forEach(f => { (hist[f.wid] = hist[f.wid] || []).push(f); });
+  return WFU.walkins.map(w => {
+    const h = hist[w.id] || [], last = h[h.length - 1] || null;
+    let alt = ''; for (let i = h.length - 1; i >= 0; i--) if (h[i].alt) { alt = h[i].alt === 'REMOVED' ? '' : h[i].alt; break; }
+    let interest = ''; for (let i = h.length - 1; i >= 0; i--) if (h[i].interest) { interest = h[i].interest; break; }
+    const mobs = [w.mob, alt].filter(Boolean);
+    const bk = WFU.booked.filter(b => mobs.indexOf(b.mob) >= 0 && b.date && w.date && wfuDaysBetween(w.date, b.date) >= -1)
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)))[0] || null;
+    const closed = bk ? 'booked' : last && last.result === 'Booked' ? 'booked' : last && last.result === 'Not interested' ? 'lost' : '';
+    const next = last ? last.next : '';
+    const state = closed || (!h.length ? 'new' : !next || next < today ? 'over' : next === today ? 'due' : 'later');
+    return { w, h, last, alt, interest, bk, closed, next, state, reachedBefore: h.some(x => WFU_REACHED.indexOf(x.result) >= 0 && x.interest) };
+  });
+}
+function wfuCounts(){
+  if (!WFU.loaded || !wfuAllowed()) return null;
+  const rows = wfuRows().filter(r => !WFU.seesAll || !WFU.person || r.w.exec.toUpperCase() === WFU.person);
+  const c = { over: 0, due: 0, fresh: 0, booked: 0, lost: 0, open: 0, total: rows.length };
+  rows.forEach(r => { if (r.state === 'over') c.over++; else if (r.state === 'due') c.due++; else if (r.state === 'new') c.fresh++;
+    else if (r.state === 'booked') c.booked++; else if (r.state === 'lost') c.lost++; if (!r.closed) c.open++; });
+  c.toCall = c.over + c.due + c.fresh;
+  return c;
+}
+function wfuTel(m){ const d = String(m || '').replace(/\D/g, '').slice(-10); return d ? 'tel:+91' + d : ''; }
+function wfuWa(m){ const d = String(m || '').replace(/\D/g, '').slice(-10); return d ? 'https://wa.me/91' + d : ''; }
+function wfuFmtMob(m){ const d = String(m || '').replace(/\D/g, '').slice(-10); return d.length === 10 ? d.slice(0, 5) + ' ' + d.slice(5) : String(m || ''); }
+function renderWfu(){
+  const el = document.getElementById('wfuApp');
+  if (!el) return;
+  if (!WFU.loaded) {
+    el.innerHTML = WFU.err ? `<div class="bil-err">⚠️ ${esc(WFU.err)} <button type="button" class="bil-btn ghost" data-wfu-reload="1">Try again</button></div>`
+      : '<div class="bil-empty">Loading your walk-ins…</div>';
+    return;
+  }
+  const today = fmtYmd(new Date()), ym = today.slice(0, 7);
+  let rows = wfuRows();
+  const people = WFU.seesAll ? Array.from(new Set(rows.map(r => r.w.exec.toUpperCase()).filter(Boolean))).sort() : [];
+  if (WFU.seesAll && WFU.person) rows = rows.filter(r => r.w.exec.toUpperCase() === WFU.person);
+  const c = wfuCounts();
+  const q = WFU.q.trim().toUpperCase();
+  const match = r => !q || [r.w.cust, r.w.mob, r.alt, r.w.model, r.w.fin, r.w.exec].join(' ').toUpperCase().indexOf(q) >= 0;
+  const order = { over: 0, due: 1, new: 2, later: 3, booked: 4, lost: 5 };
+  const views = {
+    today: r => ['over', 'due', 'new'].indexOf(r.state) >= 0,
+    open: r => !r.closed,
+    closed: r => !!r.closed,
+    month: r => String(r.w.date).slice(0, 7) === ym
+  };
+  const list = rows.filter(views[WFU.view] || views.today).filter(match)
+    .sort((a, b) => order[a.state] - order[b.state] || String(a.next || a.w.date).localeCompare(String(b.next || b.w.date)));
+  const tag = r => r.state === 'over' ? `<span class="wfu-pill red">Overdue${r.next ? ' · ' + esc(wfuNice(r.next)) : ''}</span>`
+    : r.state === 'due' ? '<span class="wfu-pill amber">Due today</span>'
+    : r.state === 'new' ? '<span class="wfu-pill blue">New · not called</span>'
+    : r.state === 'later' ? `<span class="wfu-pill">Next ${esc(wfuNice(r.next))}</span>`
+    : r.state === 'booked' ? `<span class="wfu-pill green">Booked ✓${r.bk ? ' · ' + esc(r.bk.rcpt) : ''}</span>` : '<span class="wfu-pill grey">Not interested</span>';
+  const intPill = r => r.interest ? `<span class="wfu-pill ${r.interest.toLowerCase()}">${(WFU_INTEREST.find(x => x[0] === r.interest) || ['', ''])[1]} ${esc(r.interest)}</span>` : '';
+  const card = r => {
+    const w = r.w, L = r.last;
+    const lastLine = L ? `<b>Last:</b> ${esc(wfuNice(L.t))} · ${esc(L.result)}${L.interest ? ' · ' + esc(L.interest) : ''}${L.remark ? ` · "${esc(L.remark)}"` : ''}` : '';
+    const nextLine = r.closed ? (r.bk ? `<b>Booking:</b> receipt ${esc(r.bk.rcpt)} on ${esc(wfuNice(r.bk.date))}` : '')
+      : `<b>Next:</b> ${r.state === 'new' ? 'Call today' : esc(wfuNice(r.next)) + (r.state === 'over' ? ` (${wfuDaysBetween(r.next, today)} day${wfuDaysBetween(r.next, today) === 1 ? '' : 's'} late)` : '')} · ${r.h.length} follow-up${r.h.length === 1 ? '' : 's'}`;
+    const fb = WFU.feedback && (w.fbStatus || w.fbRating || w.fbRemark)
+      ? `<div class="wfu-fb">Financer feedback: ${esc(w.fbStatus || '')}${w.fbRating ? ' · ' + esc(w.fbRating) + '★' : ''}${w.fbRemark ? ` · "${esc(w.fbRemark)}"` : ''}</div>` : '';
+    return `<div class="wfu-card"><div class="wfu-r1"><span class="wfu-n">${esc(w.cust)}</span>${tag(r)}</div>
+      <div class="wfu-d">${esc(w.model)} · ${esc(w.fin || '—')} · Walk-in ${esc(wfuNice(w.date))}${WFU.seesAll ? ' · ' + esc(w.exec) : ''} ${intPill(r)}</div>
+      <div class="wfu-d">📞 ${esc(wfuFmtMob(w.mob))}${r.alt ? ` · <span class="wfu-alt">Alt: ${esc(wfuFmtMob(r.alt))}</span>` : ''}</div>
+      ${lastLine || nextLine ? `<div class="wfu-last">${lastLine}${lastLine && nextLine ? '<br>' : ''}${nextLine}</div>` : ''}${fb}
+      ${r.closed ? '' : `<div class="wfu-acts">${w.mob ? `<a class="bil-btn ghost" href="${wfuTel(w.mob)}">📞 Call</a>` : ''}${r.alt ? `<a class="bil-btn ghost" href="${wfuTel(r.alt)}">📞 Alt</a>` : ''}`
+        + `${w.mob ? `<a class="bil-btn wa" href="${wfuWa(w.mob)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}`
+        + `<button type="button" class="bil-btn" data-wfu-fu="${esc(w.id)}">${r.h.length ? '+ Follow-up' : '1st call'}</button></div>`}</div>`;
+  };
+  let team = '';
+  if (WFU.seesAll) {
+    const all = wfuRows();
+    const per = {};
+    all.forEach(r => { const k = r.w.exec.toUpperCase() || '—'; const x = per[k] = per[k] || { n: 0, fu: 0, over: 0, fresh: 0, booked: 0 };
+      x.n++; if (r.h.length) x.fu++; if (r.state === 'over') x.over++; if (r.state === 'new') x.fresh++; if (r.state === 'booked') x.booked++; });
+    const keys = Object.keys(per).sort((a, b) => per[b].n - per[a].n);
+    team = `<div class="bil-table wfu-team"><table><tr><th>Sales person</th><th>Walk-ins</th><th>Followed up</th><th>Overdue</th><th>Never called</th><th>Booked</th><th>Conversion</th></tr>`
+      + keys.map(k => { const x = per[k]; const pct = x.n ? Math.round(x.booked / x.n * 100) : 0;
+        return `<tr class="${WFU.person === k ? 'on' : ''}"><td><button type="button" class="bil-link" data-wfu-person="${esc(k)}">${esc(k)}</button></td><td>${x.n}</td><td>${x.fu}</td>`
+          + `<td class="${x.over ? 'wfu-bad' : ''}">${x.over}</td><td class="${x.fresh ? 'wfu-blue' : ''}">${x.fresh}</td><td>${x.booked}</td><td><span class="wfu-bar" style="width:${Math.max(2, pct * 0.8)}px"></span> ${pct}%</td></tr>`; }).join('')
+      + `</table></div>${WFU.person ? `<p class="wfu-sub">Showing ${esc(WFU.person)} · <button type="button" class="bil-link" data-wfu-person="">Show everyone</button></p>` : ''}`;
+  }
+  const seg = [['today', `To call today (${c.toCall})`], ['open', `All open (${c.open})`], ['closed', `Booked / Lost (${c.booked + c.lost})`], ['month', 'This month']]
+    .map(([k, l]) => `<button type="button" class="${WFU.view === k ? 'on' : ''}" data-wfu-view="${k}">${l}</button>`).join('');
+  el.innerHTML = `<div class="bil-top"><p class="bil-sub">${WFU.seesAll ? 'Every walk-in of the last 60 days' : 'Your walk-ins of the last 60 days'} from the walk-in register${WFU.feedback ? '' : ' · financer feedback calls are not shown here'}</p>
+      <div class="bil-acts"><button type="button" class="bil-btn ghost" data-wfu-reload="1">${WFU.busy ? 'Loading…' : '↻ Refresh'}</button></div></div>`
+    + (WFU.err ? `<div class="bil-err">⚠️ ${esc(WFU.err)}</div>` : '')
+    + `<div class="bil-kpis wfu-kpis"><div class="bil-k red"><b>${c.over}</b><span>Overdue</span></div><div class="bil-k amber"><b>${c.due}</b><span>Due today</span></div>`
+    + `<div class="bil-k blue"><b>${c.fresh}</b><span>New · not called yet</span></div><div class="bil-k green"><b>${c.booked}</b><span>Booked</span></div></div>`
+    + team
+    + `<div class="bil-bar"><div class="bil-seg" role="group" aria-label="Show">${seg}</div>`
+    + `<input type="search" id="wfuFind" placeholder="Search name, mobile, model" aria-label="Search walk-ins" value="${esc(WFU.q)}"></div>`
+    + (list.length ? `<div class="wfu-list">${list.map(card).join('')}</div>`
+      : `<div class="bil-empty">${WFU.q ? `No walk-in matches "${esc(WFU.q)}".` : WFU.view === 'today' ? '✅ Nothing to call today. Every walk-in has a next date ahead.' : 'Nothing here yet.'}</div>`);
+}
+function wfuOpen(wid){
+  const r = wfuRows().find(x => x.w.id === wid); if (!r) return;
+  WFU.edit = { r, result: '', interest: '', next: '', remark: '', alt: r.alt || '' };
+  let m = document.getElementById('wfuModal');
+  if (!m) { m = document.createElement('div'); m.id = 'wfuModal'; m.className = 'bil-modal wfu-modal'; document.body.appendChild(m); }
+  wfuPaint(); m.style.display = 'flex';
+}
+function wfuPaint(){
+  const e = WFU.edit, m = document.getElementById('wfuModal'); if (!e || !m) return;
+  const r = e.r, w = r.w, first = !r.h.length;
+  const needInt = WFU_REACHED.indexOf(e.result) >= 0 && !r.reachedBefore && !r.interest;
+  const closing = WFU_CLOSING.indexOf(e.result) >= 0;
+  const today = fmtYmd(new Date()), max = (() => { const d = new Date(); d.setDate(d.getDate() + 60); return fmtYmd(d); })();
+  const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return fmtYmd(d); };
+  const hist = r.h.slice().reverse().map(h => `<div class="wfu-h"><b>${esc(wfuNice(h.t))} ${esc(String(h.t).slice(11, 16))}</b> · ${esc(h.result)}${h.interest ? ' · ' + esc(h.interest) : ''}${h.remark ? ` · "${esc(h.remark)}"` : ''}${h.next ? ' · next ' + esc(wfuNice(h.next)) : ''}${WFU.seesAll && h.by ? ' · ' + esc(h.by) : ''}</div>`).join('');
+  m.innerHTML = `<div class="bil-mc wfu-mc" role="dialog" aria-modal="true" aria-labelledby="wfuMt">
+    <h3 id="wfuMt">${first ? '1st call' : 'Follow-up'} · ${esc(w.cust)}</h3>
+    <p class="bil-md">${esc(w.model)} · ${esc(w.fin || '—')} · Walk-in ${esc(wfuNice(w.date))} · 📞 ${esc(wfuFmtMob(w.mob))}</p>
+    <div class="wfu-lb">What happened?</div>
+    <div class="wfu-chips">${WFU_RESULTS.map(([k, ic]) => `<button type="button" class="${e.result === k ? 'on' : ''}" data-wfu-res="${esc(k)}">${ic} ${esc(k)}</button>`).join('')}</div>
+    <div class="wfu-lb">How interested? ${needInt ? '<span class="wfu-req">required — first talk with the customer</span>' : r.interest ? `<span class="wfu-opt">now ${esc(r.interest)} · change if it moved</span>` : '<span class="wfu-opt">optional</span>'}</div>
+    <div class="wfu-chips int">${WFU_INTEREST.map(([k, ic]) => `<button type="button" class="${e.interest === k ? 'on ' + k.toLowerCase() : ''}" data-wfu-int="${esc(k)}">${ic} ${esc(k)}</button>`).join('')}</div>
+    <div class="wfu-lb">Alternate number <span class="wfu-opt">optional</span></div>
+    <input type="tel" inputmode="numeric" id="wfuAlt" maxlength="14" placeholder="10-digit mobile" value="${esc(e.alt ? wfuFmtMob(e.alt) : '')}">
+    <p class="bil-hint" id="wfuAltHint"></p>
+    ${closing ? `<p class="bil-hint good">${e.result === 'Booked' ? '✅ Follow-up ends here — marked booked.' : '✖ Follow-up ends here.'}</p>` : `<div class="wfu-lb">Next follow-up</div>
+    <input type="date" id="wfuNext" min="${today}" max="${max}" value="${esc(e.next)}">
+    <div class="wfu-quick">${[['Tomorrow', 1], ['+2 days', 2], ['+3 days', 3], ['+1 week', 7]].map(([l, n]) => `<button type="button" data-wfu-next="${plus(n)}">${l}</button>`).join('')}</div>`}
+    <div class="wfu-lb">Remark</div>
+    <textarea id="wfuRemark" maxlength="300" rows="2" placeholder="What did the customer say?">${esc(e.remark)}</textarea>
+    <div class="wfu-quick">${WFU_REMARKS.map(t => `<button type="button" data-wfu-rmk="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+    <div class="bil-warn" id="wfuWarn" hidden></div>
+    <div class="bil-row"><button type="button" class="bil-btn ghost" data-wfu-close="1">Cancel</button><button type="button" class="bil-btn" id="wfuSave">✓ Save follow-up</button></div>
+    <div class="wfu-hist"><div class="wfu-lb">Earlier follow-ups</div>${hist || '<div class="wfu-h">None yet — this is the first call.</div>'}</div></div>`;
+  wfuValidate();
+}
+function wfuAltDigits(v){ let d = String(v || '').replace(/\D/g, ''); if (d.length > 10 && /^(91|0)/.test(d)) d = d.slice(-10); return d; }
+function wfuValidate(){
+  const e = WFU.edit; if (!e) return;
+  const r = e.r;
+  const altEl = document.getElementById('wfuAlt'), hint = document.getElementById('wfuAltHint');
+  const alt = wfuAltDigits(altEl && altEl.value);
+  const altOk = !alt || /^[6-9]\d{9}$/.test(alt);
+  if (hint) { hint.textContent = !alt ? '' : altOk ? (alt === r.alt ? '✓ Saved with this customer' : '✓ Will be saved with this customer · shows on the card with its own Call button') : 'Alternate number must be a 10-digit mobile number.';
+    hint.className = 'bil-hint' + (alt ? (altOk ? ' good' : ' bad') : ''); }
+  const needInt = WFU_REACHED.indexOf(e.result) >= 0 && !r.reachedBefore && !r.interest;
+  const closing = WFU_CLOSING.indexOf(e.result) >= 0;
+  const n = document.getElementById('wfuNext'); if (n) e.next = n.value;
+  const today = fmtYmd(new Date());
+  const ok = !!e.result && (!needInt || !!e.interest) && altOk && (closing || (e.next && e.next >= today));
+  const save = document.getElementById('wfuSave'); if (save) save.disabled = !ok;
+}
+async function wfuSave(){
+  const e = WFU.edit; if (!e) return;
+  const save = document.getElementById('wfuSave'); if (save) { save.disabled = true; save.textContent = 'Saving…'; }
+  const alt = wfuAltDigits(document.getElementById('wfuAlt').value);
+  const params = { action: 'walkinFollowup', token: AUTH.token, wid: e.r.w.id, result: e.result, interest: e.interest,
+    next: WFU_CLOSING.indexOf(e.result) >= 0 ? '' : e.next, remark: (document.getElementById('wfuRemark').value || '').trim() };
+  if (alt && alt !== e.r.alt) params.alt = alt;
+  if (!alt && e.r.alt) params.altClear = '1';
+  const res = await api(params, 30000);
+  if (res && res.ok) {
+    if (res.fu) WFU.fus.push(res.fu);
+    wfuClose(); renderWfu();
+    try { bilToast(`✓ Follow-up saved · ${e.r.w.cust}`, ''); } catch (er) {}
+    try { if (tabHolding(CURRENT_TAB) === 'reports' && !RP_OPEN) renderReportList(); } catch (er) {}
+    return;
+  }
+  const warn = document.getElementById('wfuWarn');
+  if (warn) { warn.hidden = false; warn.textContent = '⚠️ ' + ((res && (res.message || res.error)) || 'Could not save. Check the internet and try again.'); }
+  if (save) { save.disabled = false; save.textContent = '✓ Save follow-up'; }
+}
+function wfuClose(){ const m = document.getElementById('wfuModal'); if (m) m.style.display = 'none'; WFU.edit = null; }
+document.addEventListener('click', (ev) => {
+  const t = ev.target;
+  const fu = t.closest('[data-wfu-fu]'); if (fu) { wfuOpen(fu.dataset.wfuFu); return; }
+  const v = t.closest('[data-wfu-view]'); if (v) { WFU.view = v.dataset.wfuView; renderWfu(); return; }
+  const pe = t.closest('[data-wfu-person]'); if (pe) { WFU.person = pe.dataset.wfuPerson; renderWfu(); return; }
+  if (t.closest('[data-wfu-reload]')) { wfuLoad(); return; }
+  if (!WFU.edit) return;
+  const keep = () => { const a = document.getElementById('wfuAlt'), rm = document.getElementById('wfuRemark'), n = document.getElementById('wfuNext');
+    if (a) WFU.edit.alt = wfuAltDigits(a.value); if (rm) WFU.edit.remark = rm.value; if (n) WFU.edit.next = n.value; };
+  const rs = t.closest('[data-wfu-res]'); if (rs) { keep(); WFU.edit.result = rs.dataset.wfuRes; wfuPaint(); return; }
+  const it = t.closest('[data-wfu-int]'); if (it) { keep(); WFU.edit.interest = WFU.edit.interest === it.dataset.wfuInt ? '' : it.dataset.wfuInt; wfuPaint(); return; }
+  const nx = t.closest('[data-wfu-next]'); if (nx) { const n = document.getElementById('wfuNext'); if (n) { n.value = nx.dataset.wfuNext; WFU.edit.next = n.value; } wfuValidate(); return; }
+  const rk = t.closest('[data-wfu-rmk]'); if (rk) { const ta = document.getElementById('wfuRemark'); if (ta) { ta.value = (ta.value.trim() ? ta.value.trim() + ', ' : '') + rk.dataset.wfuRmk; WFU.edit.remark = ta.value; } return; }
+  if (t.closest('[data-wfu-close]') || t.id === 'wfuModal') { wfuClose(); return; }
+  if (t.id === 'wfuSave') { wfuSave(); return; }
+});
+document.addEventListener('input', (ev) => {
+  if (ev.target.id === 'wfuFind') {
+    WFU.q = ev.target.value; const pos = ev.target.selectionStart; renderWfu();
+    const f = document.getElementById('wfuFind'); if (f) { f.focus(); try { f.setSelectionRange(pos, pos); } catch (er) {} }
+  } else if (WFU.edit && ['wfuAlt', 'wfuNext', 'wfuRemark'].indexOf(ev.target.id) >= 0) wfuValidate();
+});
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && WFU.edit) wfuClose(); });
+
 let RP_Q = '';
 // One plain line per report, shown when "What each report means" is switched on.
 const RP_INFO = {
@@ -14819,6 +15113,7 @@ const RP_INFO = {
   'pricelist-0': 'On-road price of every model.',
   walkinLogTitle: 'Walk-in customers entered today.',
   numrTitle: 'Numr survey ratings this month: sales person-wise, source-wise and both together.',
+  wfuTitle: 'Your walk-ins from the walk-in register: who to call today, with every follow-up and the next date.',
   billingTitle: 'Paid but not billed (P DONE) — mark BILLED with bill date and chassis no. Same page the billing login uses.'
 };
 // "To do today": the few things that need action now, worked out from the data, each opening the right report.
@@ -14831,7 +15126,8 @@ function rpTodayActions(byKey){
   try { atRisk = document.querySelectorAll('#tblAtRisk tbody tr').length; } catch (e) {}
   try { sheet = has('sheetCheck') ? (STATE.sheetCheck || computeSheetCheck()) : null; } catch (e) {}
   const v = { late: c.late || 0, due: c.due || 0, risk: atRisk, calls: c.calls || 0,
-    gap: D.pace ? D.pace - D.billed : 0, sheet: sheet ? sheet.total || 0 : 0, aged: has('stock-4') ? aged : 0, numr: 0 };
+    gap: D.pace ? D.pace - D.billed : 0, sheet: sheet ? sheet.total || 0 : 0, aged: has('stock-4') ? aged : 0, numr: 0, wfu: 0, wfuOver: 0 };
+  try { const wc = wfuCounts(); if (wc) { v.wfu = wc.toCall; v.wfuOver = wc.over; } } catch (e) {}
   try { const nt = numrTotals(numrMine()); v.numr = nt ? nt.de : 0; } catch (e) {}
   if (v.late) acts.push({ m: 'late', tone: 'bad', icon: '🔴', text: `${fmtInt(v.late)} booking${v.late === 1 ? ' is' : 's are'} late (delivery date passed)`, go: 'Open list', run: () => { TDD_FILTER = 'late'; TDD_MODEL = ''; try { renderTddTable(TDD_ROWS_CACHE); } catch (e) {} openReport('tddTitle'); } });
   if (v.risk && has('atRiskTitle')) acts.push({ m: 'risk', tone: 'bad', icon: '⚠️', text: v.risk === 1 ? '1 delivery is due soon but the bike is not in stock' : `${fmtInt(v.risk)} deliveries are due soon but the bikes are not in stock`, go: 'See which', run: () => openReport('atRiskTitle') });
@@ -14842,6 +15138,7 @@ function rpTodayActions(byKey){
     : { m: 'gap', tone: 'good', icon: '🎯', text: `${fmtInt(-v.gap)} bikes ahead of today's target pace (${fmtInt(D.billed)}/${fmtInt(D.target)})`, go: 'Target', run: () => openReport(has('meters') ? 'meters' : 'myTarget') });
   if (v.sheet) { const top = (sheet.groups || [])[0];
     acts.push({ m: 'sheet', tone: 'bad', icon: '🧾', text: `${fmtInt(v.sheet)} sheet entr${v.sheet === 1 ? 'y' : 'ies'} to fix${top ? ` (most: ${top.title.toLowerCase()})` : ''}`, go: 'Fix', run: () => openReport('sheetCheck') }); }
+  if (v.wfu) acts.push({ m: 'wfu', tone: v.wfuOver ? 'bad' : 'gold', icon: '🚶', text: `${fmtInt(v.wfu)} walk-in follow-up${v.wfu === 1 ? '' : 's'} to call today${v.wfuOver ? ` (${fmtInt(v.wfuOver)} overdue)` : ''}`, go: 'Call list', run: () => { WFU.view = 'today'; openReport('wfuTitle'); } });
   if (v.numr) acts.push({ m: 'numr', tone: 'bad', icon: '⭐', text: `${fmtInt(v.numr)} low Numr rating${v.numr === 1 ? '' : 's'} (0–6) this month${numrMine() ? ' for you' : ''}`, go: 'Numr report', run: () => openReport('numrTitle') });
   if (v.aged) acts.push({ m: 'aged', tone: '', icon: '⏳', text: `${fmtInt(v.aged)} free bike${v.aged === 1 ? '' : 's'} in stock for ${AGED_STOCK_DAYS}+ days`, go: 'Aged stock', run: () => openReport('stock-4') });
   // Change since the last day this device saw the dashboard.
