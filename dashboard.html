@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202612271930';
+  window.__BUILD = '202612272045';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -14648,12 +14648,17 @@ loadNumr();
 // and the server checks it. Admin can open the same page from anywhere.
 const BIL = { rows: [], loaded: 0, view: 'p', q: '', busy: false, err: '', errCode: '', at: '', billedToday: 0, edit: null, undo: null, timer: null };
 function bilMode(){ return document.body.classList.contains('billing-only'); }
-function bilGeo(){
-  if (!bilMode() || !navigator.geolocation) return Promise.resolve({});
-  return new Promise(resolve => navigator.geolocation.getCurrentPosition(
-    pos => resolve({ lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6), acc: Math.round(pos.coords.accuracy) }),
-    err => resolve({ denied: err.code === 1 }),
-    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }));
+// Same two tries as the login: a precise fix first, then the network-based position a laptop
+// without GPS can give. If both fail, the position taken at sign-in is used (the server still
+// checks the distance to the showroom).
+async function bilGeo(){
+  if (!bilMode() || !navigator.geolocation) return {};
+  const pick = r => r && r.ok ? { lat: r.pos.coords.latitude.toFixed(6), lng: r.pos.coords.longitude.toFixed(6), acc: Math.round(r.pos.coords.accuracy) } : null;
+  let r = await geoOnce({ enableHighAccuracy: true, timeout: 6000, maximumAge: 120000 });
+  let g = pick(r);
+  if (!g && !(r && r.code === 1)) g = pick(await geoOnce({ enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }));
+  if (!g && GEO && GEO.lat) g = { lat: GEO.lat, lng: GEO.lng, acc: GEO.acc };
+  return g || { denied: !!(r && r.code === 1) };
 }
 async function bilCall(params){
   const g = await bilGeo();
