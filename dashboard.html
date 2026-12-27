@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202612260215';
+  window.__BUILD = '202612271300';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -5626,7 +5626,10 @@ function applyData(res, silent, meta){
   // The server tells us when a month filter matched nothing because it couldn't read the dates.
   // That used to show up as a silently blank dashboard; now it says so, with an example of the
   // date it choked on, so the sheet can be fixed rather than guessed at.
-  DATE_WARNINGS = (res && res.dateWarnings) || {};
+  DATE_WARNINGS = Object.assign({}, (res && res.dateWarnings) || {});
+  // "Date column had moved" means the server found the real date column itself and read the month
+  // correctly, so the data is right. Only real problems (no readable date at all) go in the banner.
+  Object.keys(DATE_WARNINGS).forEach(k => { if (/^date column had moved/i.test(String(DATE_WARNINGS[k]))) delete DATE_WARNINGS[k]; });
   STATE.settings = res.settings || STATE.settings || {};
   STATE.recentSales = res.recentSales || null;
   STATE.teamBirthdays = Array.isArray(res.teamBirthdays) ? res.teamBirthdays : (STATE.teamBirthdays || []);   // server 5.5+      // bikes billed in the last 30 days, by model||colour (server 5.3+)
@@ -5748,7 +5751,24 @@ function applyData(res, silent, meta){
   // Mobile. Row 0 is the header. Keep only rows that actually have a customer + mobile, since the
   // walk-in-vs-enquiry match is done on the mobile number. Used ONLY by the two new Overview
   // tables (renderWalkinChecks) — nowhere else in the dashboard.
-  STATE.walkin = walkin.slice(1).filter(r => str(r[2]) || str(r[3]));
+  // Since 24 Dec 2026 the "walkin report" tab is filled by the Finance Cases app, with a new layout:
+  //   A Walk-in ID | B Date | C Customer Name | D Mobile | E Financer | F Model | G Sales Executive |
+  //   H Feedback Status | I Rating (1-5) | J Customer Remark | K Feedback By | L Feedback At | M Call Attempts | N Case ID
+  // Every report below reads the old layout (Date | Sales Person | Customer | Mobile | … | J lookup),
+  // so rows in the new layout are rearranged into it once, here. Index 9 stays empty: the new tab has
+  // no enquiry-lookup formula, so the "Enquiry not punched" check hides itself instead of misreading
+  // the customer's remark.
+  {
+    const wHead = (walkin[0] || []).map(c => up(str(c)));
+    STATE.walkinNew = wHead[0] === 'WALK-IN ID' || wHead.indexOf('SALES EXECUTIVE') >= 0;
+    const at = (name, dflt) => { const i = wHead.indexOf(name); return i >= 0 ? i : dflt; };
+    const W = { date: at('DATE', 1), cust: at('CUSTOMER NAME', 2), mob: at('MOBILE', 3), fin: at('FINANCER', 4), model: at('MODEL', 5),
+      exec: at('SALES EXECUTIVE', 6), fb: at('FEEDBACK STATUS', 7), rating: at('RATING (1-5)', 8), remark: at('CUSTOMER REMARK', 9), id: at('WALK-IN ID', 0) };
+    const rows = walkin.slice(1);
+    STATE.walkin = (STATE.walkinNew
+      ? rows.map(r => [r[W.date], r[W.exec], r[W.cust], r[W.mob], r[W.fin], r[W.model], r[W.fb], r[W.rating], r[W.remark], '', r[W.id]])
+      : rows).filter(r => str(r[2]) || str(r[3]));
+  }
   // Walk-in Check tool data (Ajeet's login). ENQUIRY STATMENT VIEW = RE portal view with the
   // Owner (sales person) column, used to detect repeat customers. TURN = daily roster. WALKIN
   // ENTRY = entries Ajeet saves through the tool (read back so sales/admin can see them).
@@ -10307,6 +10327,17 @@ function monthBarsHtml(){
 
 // ═══════════════ Today ═══════════════
 // The four numbers of the day, the month in one line, and who is coming for delivery today.
+// Today's walk-ins in the desk-register shape (r[1] date, r[2] mobile, r[3] customer, r[4] sales person,
+// r[5] type, r[6] financer, r[8] model). The desk register (WALKIN ENTRY) comes first; when it is empty,
+// today's rows of the Finance Cases "walkin report" tab are used, so the count is not stuck at 0.
+function walkinTodayRows(){
+  const todayStr = fmtYmd(new Date());
+  const desk = (STATE.walkinEntry || []).filter(r => str(r[1]) === todayStr);
+  if (desk.length || !STATE.walkinNew) return { rows: desk, fromReport: false };
+  const rows = (STATE.walkin || []).filter(r => { const d = asDate(r[0]); return d && fmtYmd(d) === todayStr; })
+    .map(r => ['', todayStr, str(r[3]), str(r[2]), str(r[1]), '', str(r[4]), '', str(r[5])]);
+  return { rows, fromReport: true };
+}
 function todayCounts(){
   const today = todayMidnight();
   const open = allPendingRowsFor(null);
@@ -10318,8 +10349,8 @@ function todayCounts(){
   const role = CURRENT_USER ? CURRENT_USER.role : '';
   const me = CURRENT_USER ? up(CURRENT_USER.name) : '';
   const todayStr = fmtYmd(new Date());
-  let walk = (STATE.walkinEntry || []).filter(r => str(r[1]) === todayStr);
-  if (role === 'Sales' || role === 'CRT') walk = walk.filter(r => up(str(r[4])) === me);
+  let walk = walkinTodayRows().rows;
+  if (role === 'Sales' || role === 'CRT') walk = walk.filter(r => up(str(r[4])) === me || execMatches(r[4], me));
   return { due, late, calls, walk: walk.length };
 }
 function todayTilesHtml(){
@@ -10811,7 +10842,7 @@ function findWalkinRows(c){
   const out = [];
   if ((STATE.walkin || []).length) {
     STATE.walkin.forEach(r => { if (c.inPer(r[0]) && c.execOk(r[1]))
-      out.push({ date: asDate(r[0]), exec: str(r[1]), customer: str(r[2]), mobile: str(r[3]), model: '', type: '' }); });
+      out.push({ date: asDate(r[0]), exec: str(r[1]), customer: str(r[2]), mobile: str(r[3]), model: STATE.walkinNew ? str(r[5]) : '', type: '' }); });
   } else {
     (STATE.walkinEntry || []).forEach(r => { if (c.inPer(r[1]) && c.execOk(r[4]))
       out.push({ date: asDate(r[1]), exec: str(r[4]), customer: str(r[3]), mobile: str(r[2]), model: str(r[8]), type: str(r[5]) }); });
@@ -12932,9 +12963,10 @@ function renderWalkinLog(){
   const role = CURRENT_USER ? CURRENT_USER.role : '';
   const me = CURRENT_USER ? up(CURRENT_USER.name) : '';
   const todayStr = fmtYmd(new Date());
-  let rows = (STATE.walkinEntry || []).filter(r => str(r[1]) === todayStr);
+  const wt = walkinTodayRows();
+  let rows = wt.rows;
   const isSales = role === 'Sales' || role === 'CRT';
-  if (isSales) rows = rows.filter(r => up(str(r[4])) === me);
+  if (isSales) rows = rows.filter(r => up(str(r[4])) === me || execMatches(r[4], me));
 
   if (note) note.textContent = isSales
     ? 'Customers assigned to you today — FRESH = new, FOLLOW-UP = visited before. Create their enquiries tonight.'
@@ -12945,7 +12977,7 @@ function renderWalkinLog(){
   out.innerHTML = rows.map(r => {
     const mobile=str(r[2]), cust=str(r[3]), who=str(r[4]), type=up(str(r[5])), fin=str(r[6]), model=str(r[8]);
     const isFollow = type.includes('FOLLOW');
-    const canEditFin = role === 'Walkin' || role === 'Admin';
+    const canEditFin = (role === 'Walkin' || role === 'Admin') && !wt.fromReport;   // report rows are edited in the Finance Cases app
     // Ajeet (Walkin) and Admin manage the desk, so they see the FULL number/name/model — no mask.
     // A sales login sees their own customers, so full too (it's their own). Only cross-person masking
     // would apply, but this list is already scoped per role, so show everything unblurred.
