@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202612271300';
+  window.__BUILD = '202612271430';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -2497,6 +2497,74 @@
   .rp-ch-t { flex: 1; min-width: 0; font-size: 16px; font-weight: 800; color: var(--text-primary); }
   .rp-ch-t small { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
   .rp-ch-c { font-size: 12.5px; color: var(--text-muted); }
+  /* Billing page */
+  body.billing-only #tabs, body.billing-only #menuToggle, body.billing-only #controlsPanel, body.billing-only #controlsBackdrop,
+  body.billing-only #statusLine, body.billing-only #dataHealthBanner, body.billing-only #errorBox, body.billing-only #findBox,
+  body.billing-only #findResult, body.billing-only #subTabs, body.billing-only #rpBar, body.billing-only #festivalBanner,
+  body.billing-only #mainFooter, body.billing-only .mini-bar, body.billing-only #quickSearchBtn { display: none !important; }
+  body.billing-only section.tabpanel { display: none !important; }
+  body.billing-only section#tab-billing { display: block !important; }
+  body.billing-only { padding-bottom: 0 !important; }
+  .bil-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 12px; }
+  .bil-sub { flex: 1; min-width: 200px; margin: 0; color: var(--text-muted); font-size: 13px; }
+  .bil-acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .bil-who { color: var(--text-muted); font-size: 13px; }
+  .bil-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
+  .bil-k { border-radius: 14px; padding: 12px 14px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--border); }
+  .bil-k b { display: block; font: 700 30px/1.1 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif; }
+  .bil-k span { color: var(--text-muted); font-size: 12.5px; }
+  .bil-k.amber b { color: #F5B94A; } .bil-k.green b { color: #5BE39A; } .bil-k.gold b { color: var(--gold-light); }
+  .bil-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+  .bil-seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .bil-seg button { border: 1px solid var(--border); background: transparent; color: var(--text-primary); border-radius: 999px; padding: 8px 14px;
+    font-size: 14px; font-weight: 700; cursor: pointer; text-transform: none; letter-spacing: 0; }
+  .bil-seg button.on { background: var(--gold); color: #1A1205; border-color: var(--gold); }
+  #bilFind { flex: 1; min-width: 200px; height: 42px; border-radius: 12px; border: 1px solid var(--border); background: var(--field-bg, var(--surface-1));
+    color: var(--text-primary); padding: 0 14px; font-size: 15px; }
+  .bil-table { overflow-x: auto; border-radius: 14px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--border); }
+  .bil-table table { width: 100%; border-collapse: collapse; margin: 0; }
+  .bil-table th, .bil-table td { padding: 11px 10px; text-align: left; white-space: nowrap; color: var(--text-primary); }
+  .bil-table th { font-size: 11.5px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--gold-light); background: color-mix(in srgb, var(--text-primary) 5%, transparent); }
+  .bil-table td { border-top: 1px solid var(--border); }
+  .bil-table td small { display: block; color: var(--text-muted); font-size: 12.5px; }
+  .bil-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 12.5px; }
+  .bil-pill.p { background: color-mix(in srgb, #F5B94A 16%, transparent); color: #F5B94A; }
+  .bil-pill.b { background: color-mix(in srgb, #5BE39A 16%, transparent); color: #5BE39A; }
+  .bil-btn { border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 800; font-size: 14px; background: var(--gold); color: #1A1205; cursor: pointer;
+    text-transform: none; letter-spacing: 0; }
+  .bil-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .bil-btn.ghost { background: transparent; color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border); }
+  .bil-btn.wide { width: 100%; margin-top: 10px; padding: 11px; }
+  .bil-link { border: 0; background: transparent; color: var(--gold-light); font-weight: 800; font-size: 13px; padding: 2px 4px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+  .bil-mono { font-family: ui-monospace, Consolas, 'Courier New', monospace; letter-spacing: .5px; }
+  .bil-miss { color: #F5B94A; font-weight: 700; }
+  .bil-cards { display: none; }
+  .bil-card { border-radius: 14px; padding: 12px 14px; margin: 0 0 10px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--border); }
+  .bil-c1 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .bil-n { font-weight: 800; font-size: 16px; color: var(--text-primary); }
+  .bil-d { color: var(--text-muted); font-size: 13.5px; margin-top: 4px; }
+  .bil-empty, .bil-err { padding: 18px 14px; border-radius: 14px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); }
+  .bil-err { color: #FF9A90; margin: 0 0 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .bil-lock { color: var(--text-muted); font-size: 12.5px; margin: 12px 0 0; }
+  .bil-modal { position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,.62); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .bil-mc { width: 100%; max-width: 430px; border-radius: 16px; padding: 18px; background: var(--field-bg, #1C1814); box-shadow: inset 0 0 0 1px var(--border), 0 12px 40px rgba(0,0,0,.5);
+    color: var(--text-primary); }
+  .bil-mc h3 { margin: 0 0 4px; font-size: 18px; }
+  .bil-md { color: var(--text-muted); font-size: 13.5px; margin: 0 0 14px; }
+  .bil-mc label { display: block; font-size: 13px; color: var(--text-muted); margin: 12px 0 6px; }
+  .bil-mc input { width: 100%; height: 44px; border-radius: 10px; border: 1px solid var(--gold); background: var(--page, #12100d); color: var(--text-primary); padding: 0 12px; font-size: 16px; }
+  .bil-hint { color: var(--text-muted); font-size: 12.5px; margin: 6px 0 0; } .bil-hint.bad { color: #FF9A90; } .bil-hint.good { color: #5BE39A; }
+  .bil-warn { margin-top: 10px; padding: 9px 11px; border-radius: 10px; font-size: 13px; color: #F5B94A; background: color-mix(in srgb, #F5B94A 12%, transparent); }
+  .bil-row { display: flex; gap: 10px; margin-top: 16px; } .bil-row .bil-btn { flex: 1; padding: 12px; }
+  .bil-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 9100; display: none; gap: 14px; align-items: center;
+    max-width: calc(100% - 24px); padding: 12px 16px; border-radius: 12px; background: #20301f; color: #CFF5D9; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  .bil-toast button { border: 0; background: transparent; color: var(--gold-light); font-weight: 800; text-decoration: underline; cursor: pointer; text-transform: none; letter-spacing: 0; }
+  @media (max-width: 760px) {
+    .bil-table { display: none; } .bil-cards { display: block; }
+    .bil-kpis { gap: 8px; } .bil-k { padding: 10px; } .bil-k b { font-size: 24px; }
+    .bil-toast { bottom: 84px; }
+    body.billing-only .bil-toast { bottom: 22px; }
+  }
   .rp-card { scroll-margin-top: 70px; }
   /* Numr report */
   #tab-numr { --nm-g: #5BE39A; --nm-a: #F5B94A; --nm-r: #FF7A6E; }
@@ -3185,6 +3253,13 @@
 
   <!-- Numr customer survey (RNPS): a report Claude makes from the Numr file Deepak sends, saved as numr.json
        next to this page. Counts and ratings only: no customer names or mobiles are ever in that file. -->
+  <!-- Billing page: DELIVERY SHEET rows paid but not billed (P DONE) and this month's BILLED rows.
+       The billing login sees only this; Admin finds it under Month → Billing and in Reports. -->
+  <section class="tabpanel" id="tab-billing">
+    <h2 class="section-title" id="billingTitle">🧾 Billing — paid, bill pending</h2>
+    <div id="billingApp"></div>
+  </section>
+
   <section class="tabpanel" id="tab-numr">
     <h2 class="section-title" id="numrTitle">⭐ Numr / RNPS — Customer rating</h2>
     <div id="numrReport"></div>
@@ -4005,7 +4080,8 @@ function normalizeUser(u){
   if (!u) return u;
   const r = String(u.role || '').replace(/[^A-Za-z]/g, '').toLowerCase();
   const hit = KNOWN_ROLES.find(k => k.toLowerCase() === r) ||
-    (r.indexOf('walk') === 0 ? 'Walkin' : r.indexOf('sales') === 0 ? 'Sales' : r.indexOf('admin') === 0 ? 'Admin' : '');
+    (r.indexOf('walk') === 0 ? 'Walkin' : r.indexOf('sales') === 0 ? 'Sales' : r.indexOf('admin') === 0 ? 'Admin' :
+     r.indexOf('billing') === 0 ? 'Billing' : '');
   if (hit) u.role = hit;
   if (u.execKeyRaw === undefined) u.execKeyRaw = String(u.execKey || '');
   return u;
@@ -4510,6 +4586,8 @@ document.getElementById('quickSearchBtn').addEventListener('click', () => openFi
 // pressed the dashboard is usually already built.
 let PREFETCH = null;
 function prefetchData(){
+  // The billing login gets only its own list from the server, never the full data.
+  if (CURRENT_USER && CURRENT_USER.role === 'Billing') return Promise.resolve();
   if (PREFETCH) return PREFETCH;
   PREFETCH = loadAll(true).catch(() => {});   // silent: no overlay behind the fact card
   return PREFETCH;
@@ -4521,6 +4599,7 @@ function enterDashboard(){
   const lo = document.getElementById('loginOverlay');
   if (lo) lo.style.display = 'none';
   document.getElementById('appShell').style.display = 'block';
+  if (CURRENT_USER && CURRENT_USER.role === 'Billing') { enterBillingMode(); return; }
   applyRoleRestrictions();
   // Something useful on screen at once: the copy of the data saved on this phone last time, or —
   // on the very first open — the Home tiles with a spinner. The fresh data, already on its way
@@ -14144,7 +14223,7 @@ function exportCsv(filename, headers, rows, maskOpt){
 const TAB_GROUPS = {
   reports:   ['reports'],                                         // the list of every report
   home:      ['home', 'myday'],                                   // Today: what needs doing
-  month:     ['mymonth', 'overview', 'analytics', 'delivery', 'numr'], // how the month is going
+  month:     ['mymonth', 'overview', 'analytics', 'delivery', 'numr', 'billing'], // how the month is going
   bookings:  ['booking'],                                         // what is still pending
   bikes:     ['stock', 'festive', 'pending', 'pricelist', 'specs'],// what we have, at what price
   customers: ['walkin', 'walkinlog', 'leads', 'riders', 'qrcodes'],// tools for the customer
@@ -14154,7 +14233,8 @@ const SUBTABS = {
   month:     [{ id: 'me', label: 'My month', panels: ['mymonth'] },
               { id: 'team', label: 'Team', panels: ['overview', 'analytics'] },
               { id: 'deliveries', label: 'Deliveries', panels: ['delivery'] },
-              { id: 'numr', label: 'Numr rating', panels: ['numr'] }],
+              { id: 'numr', label: 'Numr rating', panels: ['numr'] },
+              { id: 'billing', label: 'Billing', panels: ['billing'] }],
   bikes:     [{ id: 'stock', label: 'Stock', panels: ['stock', 'festive', 'pending'] },
               { id: 'price', label: 'Price list', panels: ['pricelist'] },
               { id: 'specs', label: 'Specs', panels: ['specs'] }],
@@ -14174,6 +14254,7 @@ let HIDDEN_PANELS = new Set();  // panels this login may not see (set in applyRo
 const SUBTAB_PICK = {};         // tab -> sub-tab id last opened
 function panelAllowed(p){
   if (p === 'numr' && !NUMR_DATA) return false;   // shown only once a Numr report has been added
+  if (p === 'billing' && !(CURRENT_USER && CURRENT_USER.role === 'Admin')) return false;   // the billing login has its own screen
   if (HIDDEN_PANELS.has(p)) return false;
   return !ALLOWED_PANELS || ALLOWED_PANELS.has(p);
 }
@@ -14410,7 +14491,7 @@ const RP_SERIES = [
   ['targets', 'Targets', 'Where the month stands', ['meters', 'month meters', 'monthBars', 'targets this month', 'target vs actual', 'my target & standing', 'mytarget', 'retail trend', 'incentive']],
   ['team', 'Team', 'How each sales person is doing', ['team retail', 'executive leaderboard', 'sales person-wise model sales', 'my attach rates', 'google reviews summary', 'sales person analysis', 'executive × channel']],
   ['numr', 'Customer rating (Numr)', 'Numr survey: rating and NPS for everyone', ['numrTitle', 'numr']],
-  ['delivery', 'Deliveries & payment', 'Bikes billed and how they were paid', ['delivery overview', 'mode of payment', 'enquiry funnel', 'booking funnel']],
+  ['delivery', 'Deliveries & payment', 'Bikes billed and how they were paid', ['delivery overview', 'mode of payment', 'billingTitle', 'enquiry funnel', 'booking funnel']],
   ['stock', 'Stock', 'Bikes in hand against bookings', ['daily stock', 'model-wise stock', 'aged stock', 'bvsTitle', 'book vs stock', 'booking vs stock', 'model finder', 'festive', 'hold list', 'sell or hold', 'order plan']],
   ['price', 'Price & specs', 'For the customer at the counter', ['on-road price list', 'price list', 'model specifications']],
   ['customers', 'Customers & riders', 'Walk-ins, leads and the riders club', ['walk-in check', 'walkin', 'lead follow-up', 'rider registration', 'riders by bike model', 'rider birthdays', 'birthdays', 'customer qr codes', 'qr codes', 'riders']],
@@ -14499,6 +14580,204 @@ function loadNumr(){
 }
 loadNumr();
 
+// ── Billing page ──
+// Talks to the Apps Script billing add-on (actions billingList / billingMark / billingChassis /
+// billingUndo). The billing login works only at the showroom: its location goes with every call
+// and the server checks it. Admin can open the same page from anywhere.
+const BIL = { rows: [], loaded: 0, view: 'p', q: '', busy: false, err: '', errCode: '', at: '', billedToday: 0, edit: null, undo: null, timer: null };
+function bilMode(){ return document.body.classList.contains('billing-only'); }
+function bilGeo(){
+  if (!bilMode() || !navigator.geolocation) return Promise.resolve({});
+  return new Promise(resolve => navigator.geolocation.getCurrentPosition(
+    pos => resolve({ lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6), acc: Math.round(pos.coords.accuracy) }),
+    err => resolve({ denied: err.code === 1 }),
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }));
+}
+async function bilCall(params){
+  const g = await bilGeo();
+  return api(Object.assign({ token: AUTH.token }, params, { lat: g.lat || '', lng: g.lng || '', acc: g.acc || '' }), 30000);
+}
+async function billingLoad(){
+  if (BIL.busy) return;
+  BIL.busy = true; renderBilling();
+  const res = await bilCall({ action: 'billingList' });
+  BIL.busy = false;
+  if (!res || !res.ok) {
+    BIL.errCode = (res && res.error) || 'ERROR';
+    BIL.err = BIL.errCode === 'AUTH' ? 'Your sign-in has expired. Please sign in again.'
+      : /unknown action|not found/i.test(String(res && (res.message || res.error) || '')) ? 'The billing add-on is not on the server yet.'
+      : (res && (res.message || res.error)) || 'Could not load the billing list.';
+  } else {
+    BIL.err = ''; BIL.errCode = '';
+    BIL.rows = Array.isArray(res.rows) ? res.rows : [];
+    BIL.billedToday = res.billedToday || 0; BIL.at = res.at || ''; BIL.loaded = Date.now();
+  }
+  renderBilling();
+}
+function bilMatch(r){
+  const q = BIL.q.trim().toUpperCase();
+  if (!q) return true;
+  return [r.cust, r.mob, r.rcpt, r.model, r.colour, r.chassis, r.exec, r.fin].join(' ').toUpperCase().indexOf(q) >= 0;
+}
+function renderBilling(){
+  const el = document.getElementById('billingApp');
+  if (!el) return;
+  const pend = BIL.rows.filter(r => r.status === 'P DONE');
+  const billed = BIL.rows.filter(r => r.status === 'BILLED').sort((a, b) => String(b.billKey).localeCompare(String(a.billKey)));
+  const list = (BIL.view === 'p' ? pend : billed).filter(bilMatch);
+  const who = CURRENT_USER ? `${esc(CURRENT_USER.name)} · ${esc(CURRENT_USER.role)}` : '';
+  const chCell = (r) => r.chassis
+    ? `<span class="bil-mono">${esc(r.chassis)}</span> <button type="button" class="bil-link" data-bil-ch="${r.row}">✏️ Edit</button>`
+    : `<span class="bil-miss">Not added</span> <button type="button" class="bil-link" data-bil-ch="${r.row}">＋ Add</button>`;
+  const head = BIL.view === 'p'
+    ? '<tr><th>Receipt / Pmt date</th><th>Customer</th><th>Mobile</th><th>Model</th><th>Colour</th><th>Cash / Fin</th><th>Executive</th><th>Status</th><th></th></tr>'
+    : '<tr><th>Receipt / Pmt date</th><th>Bill date</th><th>Customer</th><th>Mobile</th><th>Model</th><th>Colour</th><th>Cash / Fin</th><th>Executive</th><th>Chassis no</th><th>Status</th></tr>';
+  const rowHtml = (r) => BIL.view === 'p'
+    ? `<tr><td>${esc(r.rcpt)}<small>${esc(r.pmt)}</small></td><td><b>${esc(r.cust)}</b></td><td>${esc(r.mob)}</td><td>${esc(r.model)}</td><td>${esc(r.colour)}</td>
+       <td>${esc(r.fin)}</td><td>${esc(r.exec)}</td><td><span class="bil-pill p">P DONE</span></td><td><button type="button" class="bil-btn" data-bil-mark="${r.row}">BILLED ✓</button></td></tr>`
+    : `<tr><td>${esc(r.rcpt)}<small>${esc(r.pmt)}</small></td><td>${esc(r.bill)}</td><td><b>${esc(r.cust)}</b></td><td>${esc(r.mob)}</td><td>${esc(r.model)}</td><td>${esc(r.colour)}</td>
+       <td>${esc(r.fin)}</td><td>${esc(r.exec)}</td><td>${chCell(r)}</td><td><span class="bil-pill b">BILLED</span></td></tr>`;
+  const cardHtml = (r) => `<div class="bil-card"><div class="bil-c1"><span class="bil-n">${esc(r.cust)}</span><span class="bil-pill ${r.status === 'P DONE' ? 'p' : 'b'}">${esc(r.status)}</span></div>
+      <div class="bil-d">${esc(r.model)} · ${esc(r.colour)}</div>
+      <div class="bil-d">📞 ${esc(r.mob)} · ${esc(r.fin)} · ${esc(r.exec)}</div>
+      <div class="bil-d">Receipt ${esc(r.rcpt)} · Paid ${esc(r.pmt)}${r.status === 'BILLED' ? ` · Bill date ${esc(r.bill)}` : ''}</div>
+      ${r.status === 'P DONE' ? `<button type="button" class="bil-btn wide" data-bil-mark="${r.row}">BILLED ✓</button>` : `<div class="bil-d">Chassis: ${chCell(r)}</div>`}</div>`;
+  let body;
+  if (BIL.err && !BIL.rows.length) {
+    body = `<div class="bil-err">⚠️ ${esc(BIL.err)}${BIL.errCode === 'AUTH' ? ' <button type="button" class="bil-btn" data-bil-signout="1">Sign in again</button>' : ' <button type="button" class="bil-btn ghost" data-bil-reload="1">Try again</button>'}</div>`;
+  } else if (!BIL.loaded && BIL.busy) {
+    body = '<div class="bil-empty">Loading the billing list…</div>';
+  } else if (!list.length) {
+    body = `<div class="bil-empty">${BIL.q ? `No entry matches "${esc(BIL.q)}".` : BIL.view === 'p' ? '✅ No bill pending. Every paid entry is billed.' : 'No BILLED entry this month yet.'}</div>`;
+  } else {
+    body = `<div class="bil-table"><table>${head}${list.map(rowHtml).join('')}</table></div><div class="bil-cards">${list.map(cardHtml).join('')}</div>`;
+  }
+  el.innerHTML = `<div class="bil-top"><p class="bil-sub">From DELIVERY SHEET · P DONE = payment done, bill pending${BIL.at ? ` · updated ${esc(BIL.at.slice(11, 16))}` : ''}</p>
+      <div class="bil-acts">${bilMode() ? `<span class="bil-who">${who}</span>` : ''}<button type="button" class="bil-btn ghost" data-bil-reload="1">${BIL.busy ? 'Loading…' : '↻ Refresh'}</button>${bilMode() ? '<button type="button" class="bil-btn ghost" data-bil-signout="1">⎋ Sign out</button>' : ''}</div></div>`
+    + (BIL.err && BIL.rows.length ? `<div class="bil-err">⚠️ ${esc(BIL.err)}</div>` : '')
+    + `<div class="bil-kpis"><div class="bil-k amber"><b>${fmtInt(pend.length)}</b><span>Bill pending (P DONE)</span></div>
+       <div class="bil-k green"><b>${fmtInt(billed.length)}</b><span>Billed this month</span></div>
+       <div class="bil-k gold"><b>${fmtInt(BIL.billedToday)}</b><span>Billed today</span></div></div>`
+    + `<div class="bil-bar"><div class="bil-seg" role="group" aria-label="Show"><button type="button" class="${BIL.view === 'p' ? 'on' : ''}" data-bil-view="p">Pending (${fmtInt(pend.length)})</button>`
+    + `<button type="button" class="${BIL.view === 'b' ? 'on' : ''}" data-bil-view="b">Billed this month (${fmtInt(billed.length)})</button></div>`
+    + `<input type="search" id="bilFind" placeholder="Search name, mobile, receipt no, model, chassis" aria-label="Search billing list" value="${esc(BIL.q)}"></div>`
+    + body
+    + (bilMode() ? '<p class="bil-lock">🔒 This login sees only the Billing page, and only at the showroom.</p>' : '');
+}
+function bilRowByNo(n){ return BIL.rows.find(r => String(r.row) === String(n)); }
+function bilOpen(kind, n){
+  const r = bilRowByNo(n); if (!r) return;
+  BIL.edit = { kind, r, force: false };
+  let m = document.getElementById('bilModal');
+  if (!m) { m = document.createElement('div'); m.id = 'bilModal'; m.className = 'bil-modal'; document.body.appendChild(m); }
+  const today = fmtYmd(new Date());
+  m.innerHTML = `<div class="bil-mc" role="dialog" aria-modal="true" aria-labelledby="bilMt">
+    <h3 id="bilMt">${kind === 'mark' ? 'Mark as BILLED' : r.chassis ? 'Edit chassis no' : 'Add chassis no'}</h3>
+    <p class="bil-md">${esc(r.cust)} · ${esc(r.model)} ${esc(r.colour)} · Receipt ${esc(r.rcpt)}</p>
+    ${kind === 'mark' ? `<label for="bilDate">Bill date</label><input type="date" id="bilDate" max="${today}">` : ''}
+    <label for="bilCh">Chassis no</label>
+    <input type="text" id="bilCh" class="bil-mono" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="17 letters / numbers" value="${esc(r.chassis || '')}">
+    <p class="bil-hint" id="bilHint">17 letters/numbers · saved in DELIVERY SHEET column "Chassis No"</p>
+    <div class="bil-warn" id="bilWarn" hidden></div>
+    <div class="bil-row"><button type="button" class="bil-btn ghost" data-bil-close="1">Cancel</button>
+      <button type="button" class="bil-btn" id="bilSave" disabled>${kind === 'mark' ? '✓ Mark BILLED' : '✓ Save chassis no'}</button></div></div>`;
+  m.style.display = 'flex';
+  bilValidate();
+  const f = document.getElementById(kind === 'mark' ? 'bilDate' : 'bilCh'); if (f) f.focus();
+}
+function bilClose(){ const m = document.getElementById('bilModal'); if (m) m.style.display = 'none'; BIL.edit = null; }
+function bilNormCh(v){ return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function bilValidate(){
+  if (!BIL.edit) return;
+  const chEl = document.getElementById('bilCh'), dEl = document.getElementById('bilDate');
+  const ch = bilNormCh(chEl && chEl.value), hint = document.getElementById('bilHint'), warn = document.getElementById('bilWarn');
+  let ok = ch.length === 17;
+  if (hint) { hint.textContent = !ch ? '17 letters/numbers · saved in DELIVERY SHEET column "Chassis No"'
+      : ok ? `✓ ${ch}` : `Chassis no must be 17 letters/numbers (now ${ch.length}).`;
+    hint.className = 'bil-hint' + (ch && !ok ? ' bad' : ok ? ' good' : ''); }
+  if (dEl) ok = ok && !!dEl.value && dEl.value <= fmtYmd(new Date());
+  const other = ch.length === 17 && BIL.rows.find(x => x.chassis === ch && x.row !== BIL.edit.r.row);
+  if (warn && !BIL.edit.force) { warn.hidden = !other; if (other) warn.textContent = `⚠️ This chassis no is already on receipt ${other.rcpt} (${other.cust}).`; }
+  const save = document.getElementById('bilSave'); if (save) save.disabled = !ok;
+}
+async function bilSave(){
+  const e = BIL.edit; if (!e) return;
+  const save = document.getElementById('bilSave'); if (save) { save.disabled = true; save.textContent = 'Saving…'; }
+  const params = { action: e.kind === 'mark' ? 'billingMark' : 'billingChassis', row: e.r.row, rcpt: e.r.rcpt, mob: e.r.mob,
+    chassis: bilNormCh(document.getElementById('bilCh').value), force: e.force ? '1' : '' };
+  if (e.kind === 'mark') params.billDate = document.getElementById('bilDate').value;
+  const res = await bilCall(params);
+  if (res && res.ok) {
+    bilClose();
+    bilToast(e.kind === 'mark' ? `✓ Marked BILLED · ${e.r.cust} · Bill date ${res.bill || ''}` : `✓ Chassis no saved · ${e.r.cust}`, res.logId);
+    billingLoad();
+    return;
+  }
+  const warn = document.getElementById('bilWarn');
+  if (res && res.error === 'DUP_CHASSIS') {
+    e.force = true;
+    if (warn) { warn.hidden = false; warn.textContent = `⚠️ ${res.message} Press the button again to save it anyway.`; }
+    if (save) { save.disabled = false; save.textContent = 'Save anyway'; }
+    return;
+  }
+  if (warn) { warn.hidden = false; warn.textContent = '⚠️ ' + ((res && (res.message || res.error)) || 'Could not save. Check the internet and try again.'); }
+  if (save) { save.disabled = false; save.textContent = e.kind === 'mark' ? '✓ Mark BILLED' : '✓ Save chassis no'; }
+}
+function bilToast(text, logId){
+  let t = document.getElementById('bilToast');
+  if (!t) { t = document.createElement('div'); t.id = 'bilToast'; t.className = 'bil-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  clearInterval(BIL.timer);
+  let left = 10;
+  const paint = () => { t.innerHTML = `<span>${esc(text)}</span>${logId ? `<button type="button" data-bil-undo="${esc(logId)}">Undo (${left})</button>` : ''}`; };
+  paint(); t.style.display = 'flex';
+  BIL.timer = setInterval(() => { left--; if (left <= 0) { clearInterval(BIL.timer); t.style.display = 'none'; } else paint(); }, 1000);
+}
+async function bilUndo(logId){
+  clearInterval(BIL.timer);
+  const t = document.getElementById('bilToast'); if (t) t.innerHTML = '<span>Undoing…</span>';
+  const res = await bilCall({ action: 'billingUndo', logId });
+  bilToast(res && res.ok ? '↩ Undone. The entry is back as it was.' : '⚠️ ' + ((res && (res.message || res.error)) || 'Could not undo.'), '');
+  billingLoad();
+}
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  const mk = t.closest('[data-bil-mark]'); if (mk) { bilOpen('mark', mk.dataset.bilMark); return; }
+  const ch = t.closest('[data-bil-ch]'); if (ch) { bilOpen('chassis', ch.dataset.bilCh); return; }
+  const v = t.closest('[data-bil-view]'); if (v) { BIL.view = v.dataset.bilView; renderBilling(); return; }
+  if (t.closest('[data-bil-reload]')) { billingLoad(); return; }
+  if (t.closest('[data-bil-close]') || t.id === 'bilModal') { bilClose(); return; }
+  if (t.id === 'bilSave') { bilSave(); return; }
+  const u = t.closest('[data-bil-undo]'); if (u) { bilUndo(u.dataset.bilUndo); return; }
+  if (t.closest('[data-bil-signout]')) { const lb = document.getElementById('logoutBtn'); if (lb) lb.click(); }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'bilFind') {
+    BIL.q = e.target.value; const pos = e.target.selectionStart; renderBilling();
+    const f = document.getElementById('bilFind'); if (f) { f.focus(); try { f.setSelectionRange(pos, pos); } catch (er) {} }
+  } else if (e.target.id === 'bilCh' || e.target.id === 'bilDate') {
+    if (BIL.edit) BIL.edit.force = false;
+    if (e.target.id === 'bilCh') { const pos = e.target.selectionStart; e.target.value = e.target.value.toUpperCase(); try { e.target.setSelectionRange(pos, pos); } catch (er) {} }
+    bilValidate();
+  }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && BIL.edit) bilClose(); });
+// Admin: load the list the first time the Billing page comes into view, and again if it is stale.
+try {
+  new IntersectionObserver((ents) => {
+    if (ents.some(x => x.isIntersecting) && CURRENT_USER && (Date.now() - BIL.loaded) > 60000) billingLoad();
+  }).observe(document.getElementById('billingApp'));
+} catch (e) {}
+// The billing login: one screen, nothing else loads.
+function enterBillingMode(){
+  document.body.classList.add('billing-only');
+  try { localStorage.removeItem(DATA_COPY_KEY); } catch (e) {}   // an older full-data copy kept on this device
+  ['loading'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+  document.querySelectorAll('section.tabpanel').forEach(s => s.classList.toggle('active', s.id === 'tab-billing'));
+  renderBilling();
+  billingLoad();
+  setInterval(() => { if (!document.hidden && !BIL.edit) billingLoad(); }, 120000);
+}
+
 let RP_Q = '';
 // One plain line per report, shown when "What each report means" is switched on.
 const RP_INFO = {
@@ -14539,7 +14818,8 @@ const RP_INFO = {
   'qrcodes-0': 'QR codes for customers to scan at the counter.',
   'pricelist-0': 'On-road price of every model.',
   walkinLogTitle: 'Walk-in customers entered today.',
-  numrTitle: 'Numr survey ratings this month: sales person-wise, source-wise and both together.'
+  numrTitle: 'Numr survey ratings this month: sales person-wise, source-wise and both together.',
+  billingTitle: 'Paid but not billed (P DONE) — mark BILLED with bill date and chassis no. Same page the billing login uses.'
 };
 // "To do today": the few things that need action now, worked out from the data, each opening the right report.
 let RP_ACTS = [];
