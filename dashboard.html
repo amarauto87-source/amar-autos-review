@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202612272045';
+  window.__BUILD = '202612272050';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -14662,7 +14662,7 @@ async function bilGeo(){
 }
 async function bilCall(params){
   const g = await bilGeo();
-  return api(Object.assign({ token: AUTH.token }, params, { lat: g.lat || '', lng: g.lng || '', acc: g.acc || '' }), 30000);
+  return api(Object.assign({ token: AUTH.token }, params, { lat: g.lat || '', lng: g.lng || '', acc: g.acc || '', dev: deviceId() }), 30000);
 }
 async function billingLoad(){
   if (BIL.busy) return;
@@ -14711,7 +14711,7 @@ function renderBilling(){
       ${r.status === 'P DONE' ? `<button type="button" class="bil-btn wide" data-bil-mark="${r.row}">BILLED ✓</button>` : `<div class="bil-d">Chassis: ${chCell(r)}</div>`}</div>`;
   let body;
   if (BIL.err && !BIL.rows.length) {
-    body = `<div class="bil-err">⚠️ ${esc(BIL.err)}${BIL.errCode === 'AUTH' ? ' <button type="button" class="bil-btn" data-bil-signout="1">Sign in again</button>' : ' <button type="button" class="bil-btn ghost" data-bil-reload="1">Try again</button>'}</div>`;
+    body = `<div class="bil-err">⚠️ ${esc(BIL.err)}${BIL.errCode === 'AUTH' ? ' <button type="button" class="bil-btn" data-bil-signout="1">Sign in again</button>' : ' <button type="button" class="bil-btn ghost" data-bil-reload="1">Try again</button>'}<div style="margin-top:6px;font-size:12px;opacity:.8">Code: ${esc(BIL.errCode || '-')} · Computer ID: ${esc(deviceId())} · Build ${esc(window.__BUILD || '')}</div></div>`;
   } else if (!BIL.loaded && BIL.busy) {
     body = '<div class="bil-empty">Loading the billing list…</div>';
   } else if (!list.length) {
