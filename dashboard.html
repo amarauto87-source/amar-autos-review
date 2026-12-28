@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202612272050';
+  window.__BUILD = '202612281600';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -2511,6 +2511,7 @@
   .wfu-last b { color: var(--gold-light); }
   .wfu-fb { margin-top: 6px; font-size: 12.5px; color: #C9A6FF; }
   .wfu-acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .wfu-callrow { margin: 4px 0 12px; } .wfu-callrow .bil-btn { font-size: 15px; padding: 12px 14px; }
   .wfu-acts .bil-btn { flex: 1 1 auto; text-align: center; text-decoration: none; padding: 10px 12px; }
   .bil-btn.wa { background: #25D366; color: #052e16; }
   .wfu-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 12px; white-space: nowrap;
@@ -14653,10 +14654,17 @@ function bilMode(){ return document.body.classList.contains('billing-only'); }
 // checks the distance to the showroom).
 async function bilGeo(){
   if (!bilMode() || !navigator.geolocation) return {};
+  // Reuse a recent answer: asking the browser again can take up to 15 s on a desktop without GPS.
+  if (BIL.geoAt && Date.now() - BIL.geoAt < 5 * 60000 && BIL.geo) return BIL.geo;
+  if (BIL.geoP) return BIL.geoP;
+  BIL.geoP = bilGeoAsk().then(g => { BIL.geoP = null; if (g && g.lat) { BIL.geo = g; BIL.geoAt = Date.now(); } return g; });
+  return BIL.geoP;
+}
+async function bilGeoAsk(){
   const pick = r => r && r.ok ? { lat: r.pos.coords.latitude.toFixed(6), lng: r.pos.coords.longitude.toFixed(6), acc: Math.round(r.pos.coords.accuracy) } : null;
-  let r = await geoOnce({ enableHighAccuracy: true, timeout: 6000, maximumAge: 120000 });
+  let r = await geoOnce({ enableHighAccuracy: true, timeout: 4000, maximumAge: 300000 });
   let g = pick(r);
-  if (!g && !(r && r.code === 1)) g = pick(await geoOnce({ enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }));
+  if (!g && !(r && r.code === 1)) g = pick(await geoOnce({ enableHighAccuracy: false, timeout: 6000, maximumAge: 600000 }));
   if (!g && GEO && GEO.lat) g = { lat: GEO.lat, lng: GEO.lng, acc: GEO.acc };
   return g || { denied: !!(r && r.code === 1) };
 }
@@ -14741,7 +14749,7 @@ function bilOpen(kind, n){
   m.innerHTML = `<div class="bil-mc" role="dialog" aria-modal="true" aria-labelledby="bilMt">
     <h3 id="bilMt">${kind === 'mark' ? 'Mark as BILLED' : r.chassis ? 'Edit chassis no' : 'Add chassis no'}</h3>
     <p class="bil-md">${esc(r.cust)} · ${esc(r.model)} ${esc(r.colour)} · Receipt ${esc(r.rcpt)}</p>
-    ${kind === 'mark' ? `<label for="bilDate">Bill date</label><input type="date" id="bilDate" max="${today}">` : ''}
+    ${kind === 'mark' ? `<label for="bilDate">Bill date</label><input type="date" id="bilDate" max="${today}" value="${esc(bilLastDate(today))}">` : ''}
     <label for="bilCh">Chassis no</label>
     <input type="text" id="bilCh" class="bil-mono" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="17 letters / numbers" value="${esc(r.chassis || '')}">
     <p class="bil-hint" id="bilHint">17 letters/numbers · saved in DELIVERY SHEET column "Chassis No"</p>
@@ -14752,6 +14760,16 @@ function bilOpen(kind, n){
   bilValidate();
   const f = document.getElementById(kind === 'mark' ? 'bilDate' : 'bilCh'); if (f) f.focus();
 }
+// The bill date entered last time stays filled in until it is changed (kept in this browser only).
+function bilLastDate(today){
+  let v = ''; try { v = localStorage.getItem('amarBilLastDate') || ''; } catch (e) {}
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) && v <= today ? v : '';
+}
+// Tapping a date box opens the calendar straight away (instead of only the small icon).
+document.addEventListener('click', (e) => {
+  const el = e.target;
+  if (el && el.matches && el.matches('#bilDate, #wfuNext') && typeof el.showPicker === 'function') { try { el.showPicker(); } catch (x) {} }
+});
 function bilClose(){ const m = document.getElementById('bilModal'); if (m) m.style.display = 'none'; BIL.edit = null; }
 function bilNormCh(v){ return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 function bilValidate(){
@@ -14772,7 +14790,7 @@ async function bilSave(){
   const save = document.getElementById('bilSave'); if (save) { save.disabled = true; save.textContent = 'Saving…'; }
   const params = { action: e.kind === 'mark' ? 'billingMark' : 'billingChassis', row: e.r.row, rcpt: e.r.rcpt, mob: e.r.mob,
     chassis: bilNormCh(document.getElementById('bilCh').value), force: e.force ? '1' : '' };
-  if (e.kind === 'mark') params.billDate = document.getElementById('bilDate').value;
+  if (e.kind === 'mark') { params.billDate = document.getElementById('bilDate').value; try { localStorage.setItem('amarBilLastDate', params.billDate); } catch (x) {} }
   const res = await bilCall(params);
   if (res && res.ok) {
     bilClose();
@@ -14997,7 +15015,8 @@ function wfuPaint(){
   const hist = r.h.slice().reverse().map(h => `<div class="wfu-h"><b>${esc(wfuNice(h.t))} ${esc(String(h.t).slice(11, 16))}</b> · ${esc(h.result)}${h.interest ? ' · ' + esc(h.interest) : ''}${h.remark ? ` · "${esc(h.remark)}"` : ''}${h.next ? ' · next ' + esc(wfuNice(h.next)) : ''}${WFU.seesAll && h.by ? ' · ' + esc(h.by) : ''}</div>`).join('');
   m.innerHTML = `<div class="bil-mc wfu-mc" role="dialog" aria-modal="true" aria-labelledby="wfuMt">
     <h3 id="wfuMt">${first ? '1st call' : 'Follow-up'} · ${esc(w.cust)}</h3>
-    <p class="bil-md">${esc(w.model)} · ${esc(w.fin || '—')} · Walk-in ${esc(wfuNice(w.date))} · 📞 ${esc(wfuFmtMob(w.mob))}</p>
+    <p class="bil-md">${esc(w.model)} · ${esc(w.fin || '—')} · Walk-in ${esc(wfuNice(w.date))}</p>
+    <div class="wfu-acts wfu-callrow">${w.mob ? `<a class="bil-btn" href="${wfuTel(w.mob)}">📞 Call ${esc(wfuFmtMob(w.mob))}</a>` : '<span class="bil-hint">No mobile number on this walk-in.</span>'}${(e.alt || r.alt) ? `<a class="bil-btn ghost" href="${wfuTel(e.alt || r.alt)}">📞 Alt ${esc(wfuFmtMob(e.alt || r.alt))}</a>` : ''}</div>
     <div class="wfu-lb">What happened?</div>
     <div class="wfu-chips">${WFU_RESULTS.map(([k, ic]) => `<button type="button" class="${e.result === k ? 'on' : ''}" data-wfu-res="${esc(k)}">${ic} ${esc(k)}</button>`).join('')}</div>
     <div class="wfu-lb">How interested? ${needInt ? '<span class="wfu-req">required — first talk with the customer</span>' : r.interest ? `<span class="wfu-opt">now ${esc(r.interest)} · change if it moved</span>` : '<span class="wfu-opt">optional</span>'}</div>
