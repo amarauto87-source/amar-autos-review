@@ -15,7 +15,7 @@
   // The page is served from the phone's cache for speed, which meant a freshly uploaded version
   // only appeared on the SECOND open — staff kept seeing a build that no longer existed. Here the
   // page checks the live copy once, quietly, and reloads a single time if it is out of date.
-  window.__BUILD = '202612281600';
+  window.__BUILD = '202612302000';
   (function () {
     if (location.protocol === 'file:') return;
     var KEY = 'amarAutosReloadedFor';
@@ -14749,7 +14749,7 @@ function bilOpen(kind, n){
   m.innerHTML = `<div class="bil-mc" role="dialog" aria-modal="true" aria-labelledby="bilMt">
     <h3 id="bilMt">${kind === 'mark' ? 'Mark as BILLED' : r.chassis ? 'Edit chassis no' : 'Add chassis no'}</h3>
     <p class="bil-md">${esc(r.cust)} · ${esc(r.model)} ${esc(r.colour)} · Receipt ${esc(r.rcpt)}</p>
-    ${kind === 'mark' ? `<label for="bilDate">Bill date</label><input type="date" id="bilDate" max="${today}" value="${esc(bilLastDate(today))}">` : ''}
+    ${kind === 'mark' ? `<label for="bilDate">Bill date</label><input type="date" id="bilDate" min="${esc(bilPmtYmd(r))}" max="${today}" value="${esc(bilLastDate(today, bilPmtYmd(r)))}"><p class="bil-hint" id="bilDateHint">${bilPmtYmd(r) ? `Payment date ${esc(r.pmt)} · the bill date cannot be before it` : ''}</p>` : ''}
     <label for="bilCh">Chassis no</label>
     <input type="text" id="bilCh" class="bil-mono" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="17 letters / numbers" value="${esc(r.chassis || '')}">
     <p class="bil-hint" id="bilHint">17 letters/numbers · saved in DELIVERY SHEET column "Chassis No"</p>
@@ -14761,9 +14761,15 @@ function bilOpen(kind, n){
   const f = document.getElementById(kind === 'mark' ? 'bilDate' : 'bilCh'); if (f) f.focus();
 }
 // The bill date entered last time stays filled in until it is changed (kept in this browser only).
-function bilLastDate(today){
+function bilLastDate(today, minYmd){
   let v = ''; try { v = localStorage.getItem('amarBilLastDate') || ''; } catch (e) {}
-  return /^\d{4}-\d{2}-\d{2}$/.test(v) && v <= today ? v : '';
+  // The remembered date is used only if it is allowed for this entry (not before its payment date).
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) && v <= today && (!minYmd || v >= minYmd) ? v : '';
+}
+// Payment date of a billing row as yyyy-mm-dd ('' if missing). The bill date cannot be earlier.
+function bilPmtYmd(r){
+  const m = String((r && r.pmt) || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : '';
 }
 // Tapping a date box opens the calendar straight away (instead of only the small icon).
 document.addEventListener('click', (e) => {
@@ -14780,7 +14786,12 @@ function bilValidate(){
   if (hint) { hint.textContent = !ch ? '17 letters/numbers · saved in DELIVERY SHEET column "Chassis No"'
       : ok ? `✓ ${ch}` : `Chassis no must be 17 letters/numbers (now ${ch.length}).`;
     hint.className = 'bil-hint' + (ch && !ok ? ' bad' : ok ? ' good' : ''); }
-  if (dEl) ok = ok && !!dEl.value && dEl.value <= fmtYmd(new Date());
+  if (dEl) {
+    const minD = bilPmtYmd(BIL.edit.r), dh = document.getElementById('bilDateHint');
+    const early = !!(dEl.value && minD && dEl.value < minD);
+    ok = ok && !!dEl.value && dEl.value <= fmtYmd(new Date()) && !early;
+    if (dh && minD) { dh.textContent = early ? `Bill date cannot be before the payment date (${BIL.edit.r.pmt}).` : `Payment date ${BIL.edit.r.pmt} · the bill date cannot be before it`; dh.className = 'bil-hint' + (early ? ' bad' : ''); }
+  }
   const other = ch.length === 17 && BIL.rows.find(x => x.chassis === ch && x.row !== BIL.edit.r.row);
   if (warn && !BIL.edit.force) { warn.hidden = !other; if (other) warn.textContent = `⚠️ This chassis no is already on receipt ${other.rcpt} (${other.cust}).`; }
   const save = document.getElementById('bilSave'); if (save) save.disabled = !ok;
