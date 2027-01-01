@@ -2497,6 +2497,68 @@
   .rp-ch-t { flex: 1; min-width: 0; font-size: 16px; font-weight: 800; color: var(--text-primary); }
   .rp-ch-t small { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
   .rp-ch-c { font-size: 12.5px; color: var(--text-muted); }
+  /* Number lookup — find any customer in the register by mobile, whoever owns the lead */
+  .wfu-lk { background: var(--surface-1); border-radius: 14px; padding: 14px 15px; margin-bottom: 14px; box-shadow: inset 0 0 0 1px var(--border); }
+  .wfu-lk-h { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 16px; letter-spacing: .6px; text-transform: uppercase; margin: 0 0 2px; }
+  .wfu-lk-s { font-size: 12.5px; color: var(--text-muted); margin: 0 0 11px; }
+  .wfu-lk-r { display: flex; gap: 9px; }
+  .wfu-lk-r input { flex: 1; min-width: 0; height: 46px; border-radius: 12px; padding: 0 14px; font-size: 16px; letter-spacing: 1px;
+    background: var(--field-bg); color: var(--text-primary); border: 1px solid var(--border); }
+  .wfu-lk-r input:focus { outline: none; border-color: var(--gold); }
+  .wfu-lk-r button { flex: 0 0 auto; height: 46px; padding: 0 18px; border: none; border-radius: 12px; cursor: pointer;
+    background: var(--gold); color: var(--on-gold); font-weight: 800; font-size: 15px; }
+  .wfu-lk-r button[disabled] { opacity: .55; cursor: default; }
+  .wfu-lk-out { margin-top: 12px; }
+  .wfu-lk-card { border-radius: 12px; background: var(--field-bg); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; margin-bottom: 10px; }
+  .wfu-lk-top { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; gap: 9px; align-items: flex-start; flex-wrap: wrap; }
+  .wfu-lk-who { flex: 1; min-width: 0; }
+  .wfu-lk-who b { display: block; font-size: 17px; }
+  .wfu-lk-who span { display: block; font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .wfu-lk-body { padding: 12px 14px; }
+  .wfu-lk-kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; font-size: 13.5px; margin: 0; }
+  .wfu-lk-kv dt { color: var(--text-muted); } .wfu-lk-kv dd { margin: 0; }
+  .wfu-lk-kv dd b { color: var(--gold-light); }
+  .wfu-lk-own { margin: 11px 0 0; padding: 9px 12px; border-radius: 10px; font-size: 13px; color: #7CB8FF;
+    background: rgba(124,184,255,.09); border: 1px solid rgba(124,184,255,.22); }
+  .wfu-lk-hh { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 13px; letter-spacing: .8px; text-transform: uppercase;
+    color: var(--text-muted); margin: 16px 0 9px; padding-top: 12px; border-top: 1px solid var(--border); }
+  ol.wfu-lk-t { list-style: none; margin: 0; padding: 0 0 0 19px; position: relative; }
+  ol.wfu-lk-t::before { content: ''; position: absolute; left: 4px; top: 5px; bottom: 8px; width: 2px; background: var(--border); }
+  ol.wfu-lk-t li { position: relative; padding-bottom: 13px; }
+  ol.wfu-lk-t li:last-child { padding-bottom: 0; }
+  ol.wfu-lk-t li::before { content: ''; position: absolute; left: -19px; top: 5px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--text-muted); box-shadow: 0 0 0 3px var(--field-bg); }
+  ol.wfu-lk-t li.ok::before { background: #5FF0D8; }
+  ol.wfu-lk-t li.warm::before { background: #FFC46B; }
+  ol.wfu-lk-t li.bad::before { background: #FF6B81; }
+  .wfu-lk-1 { font-size: 13.5px; font-weight: 700; }
+  .wfu-lk-1 em { font-style: normal; font-weight: 500; font-size: 12.5px; color: var(--text-muted); margin-left: 6px; }
+  .wfu-lk-2 { font-size: 13.5px; color: var(--text-primary); margin-top: 2px; }
+  .wfu-lk-3 { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .wfu-lk-none { padding: 20px 14px; text-align: center; border-radius: 12px; background: var(--field-bg); box-shadow: inset 0 0 0 1px var(--border); }
+  .wfu-lk-none b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+  .wfu-lk-none span { font-size: 13px; color: var(--text-muted); }
+  /* Walk-in follow-up charts — Overdue and Due today kept apart, so a person who is
+     sitting on old work and a person who simply has a busy day do not look alike. */
+  .wfu-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .wfu-ch { background: var(--surface-1); border-radius: 14px; padding: 14px 15px; box-shadow: inset 0 0 0 1px var(--border); }
+  .wfu-ch-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .wfu-ch-d { flex: 0 0 auto; width: 11px; height: 11px; border-radius: 3px; }
+  .wfu-ch-t { flex: 1; min-width: 0; }
+  .wfu-ch-t b { display: block; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 16px; letter-spacing: .6px; text-transform: uppercase; }
+  .wfu-ch-t span { display: block; font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+  .wfu-ch-n { flex: 0 0 auto; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 26px; line-height: 1; }
+  .wfu-ch-r { display: grid; grid-template-columns: 82px 1fr 34px; gap: 9px; align-items: center; margin-bottom: 8px; }
+  .wfu-ch-r:last-child { margin-bottom: 0; }
+  .wfu-ch-r button.wfu-ch-nm { border: none; background: none; padding: 0; text-align: left; cursor: pointer; font: inherit;
+    font-size: 13px; font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wfu-ch-r button.wfu-ch-nm:hover { color: var(--gold-light); }
+  .wfu-ch-r.on button.wfu-ch-nm { color: var(--gold); }
+  .wfu-ch-bar { height: 19px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+  .wfu-ch-bar i { display: block; height: 100%; border-radius: 6px; }
+  .wfu-ch-v { font-size: 13px; color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .wfu-ch-z { font-size: 12.5px; color: var(--text-muted); margin: 10px 0 0; }
+  @media (max-width: 760px) { .wfu-charts { grid-template-columns: 1fr; } .wfu-ch-r { grid-template-columns: 70px 1fr 30px; } }
   /* Walk-in follow-ups */
   .wfu-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .bil-k.red b { color: #FF7A6E; } .bil-k.blue b { color: #7CB8FF; }
@@ -2531,7 +2593,19 @@
   .wfu-modal { align-items: flex-end; }
   .wfu-mc { max-width: 480px; max-height: 92vh; overflow: auto; border-radius: 18px 18px 0 0; }
   .wfu-lb { font-size: 13px; color: var(--text-muted); margin: 12px 0 6px; font-weight: 600; }
-  .wfu-req { color: #FF9A90; font-size: 12px; font-weight: 700; margin-left: 6px; } .wfu-opt { color: var(--text-muted); font-size: 12px; margin-left: 6px; font-weight: 500; }
+  .wfu-req { color: #FF9A90; font-size: 12px; font-weight: 700; margin-left: 6px; }
+
+  /* Shown once a customer has not answered five calls in a row. A suggestion, not a rule —
+     nothing closes on its own, the sales person decides. */
+  .wfu-nudge { margin-top: 10px; border: 1px solid rgba(255,196,107,.40); background: rgba(255,196,107,.10);
+    border-radius: 10px; padding: 9px 12px; font-size: 12.5px; color: var(--warning); line-height: 1.5;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .wfu-nudge b { color: var(--text-primary); }
+  .wfu-nudge button { margin-left: auto; border: 1px solid var(--warning); background: transparent;
+    color: var(--warning); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 12px;
+    font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .wfu-nudge button:hover { background: rgba(255,196,107,.16); }
+  @media (max-width: 760px) { .wfu-nudge button { margin-left: 0; flex: 1 1 100%; } } .wfu-opt { color: var(--text-muted); font-size: 12px; margin-left: 6px; font-weight: 500; }
   .wfu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .wfu-chips button { border: 1px solid var(--border); border-radius: 999px; padding: 8px 12px; font-size: 14px; font-weight: 700; cursor: pointer;
     background: transparent; color: var(--text-primary); text-transform: none; letter-spacing: 0; }
@@ -14883,7 +14957,16 @@ const WFU_REACHED = ['Talked', 'Visit planned', 'Test ride done'];
 const WFU_CLOSING = ['Booked', 'Not interested'];
 const WFU_INTEREST = [['Hot', '🔥'], ['Warm', '🙂'], ['Cold', '❄️']];
 const WFU_REMARKS = ['Price issue', 'Waiting for loan', 'Wants another colour', 'Will visit', 'Comparing other brand', 'Family to decide'];
-const WFU = { walkins: [], fus: [], booked: [], loaded: 0, busy: false, err: '', view: 'today', person: '', q: '', edit: null, seesAll: false, feedback: false };
+// Why a walk-in was lost. One of these is required with "Not interested", so that at month end
+// the lost customers can actually be counted by reason instead of sitting in one bucket.
+const WFU_LOST = ['Purchased from another dealer', 'Price too high', 'Plan postponed',
+                  'Bought another brand', 'Finance rejected', 'Just looking'];
+// Calls where the customer was never reached. Five of these in a row and the sales person is
+// shown a suggestion to drop the customer — a suggestion only, nothing closes on its own.
+const WFU_NOREPLY = ['Not answered', 'Switched off'];
+const WFU_DROP_AFTER = 5;
+const WFU = { walkins: [], fus: [], booked: [], loaded: 0, busy: false, err: '', view: 'today', person: '', q: '', edit: null, seesAll: false, feedback: false,
+              lk: { q: '', busy: false, done: false, hits: [], err: '' } };
 function wfuAllowed(){ return !!(CURRENT_USER && ['Admin', 'Sales', 'CRT', 'DP'].indexOf(CURRENT_USER.role) >= 0); }
 function wfuStart(){
   if (!wfuAllowed() || WFU.started) return;
@@ -14923,8 +15006,109 @@ function wfuRows(){
     const closed = bk ? 'booked' : last && last.result === 'Booked' ? 'booked' : last && last.result === 'Not interested' ? 'lost' : '';
     const next = last ? last.next : '';
     const state = closed || (!h.length ? 'new' : !next || next < today ? 'over' : next === today ? 'due' : 'later');
-    return { w, h, last, alt, interest, bk, closed, next, state, reachedBefore: h.some(x => WFU_REACHED.indexOf(x.result) >= 0 && x.interest) };
+    // How many calls in a row ended with nobody answering. Counted from the newest backwards,
+    // so one real conversation resets it.
+    let noReply = 0;
+    for (let i = h.length - 1; i >= 0; i--) { if (WFU_NOREPLY.indexOf(h[i].result) < 0) break; noReply++; }
+    return { w, h, last, alt, interest, bk, closed, next, state, noReply,
+             reachedBefore: h.some(x => WFU_REACHED.indexOf(x.result) >= 0 && x.interest) };
   });
+}
+// One chart per thing. Overdue and Due today are different problems: a long red bar is
+// work left to rot, a long amber bar is only today's load. Mixing them hid that.
+function wfuChart(title, sub, key, colour, rows, seesAll){
+  const people = {};
+  rows.forEach(r => { const k = (r.w.exec || '').toUpperCase() || '—';
+    people[k] = (people[k] || 0) + (r.state === key ? 1 : 0); });
+  let list = Object.keys(people).map(k => ({ n: k, v: people[k] })).sort((a, b) => b.v - a.v || a.n.localeCompare(b.n));
+  const total = list.reduce((a, x) => a + x.v, 0);
+  const max = Math.max(1, ...list.map(x => x.v));
+  const bars = list.map(x => `<div class="wfu-ch-r ${WFU.person === x.n ? 'on' : ''}">`
+    + (seesAll ? `<button type="button" class="wfu-ch-nm" data-wfu-person="${esc(x.n)}">${esc(x.n)}</button>`
+               : `<button type="button" class="wfu-ch-nm" disabled>${esc(x.n)}</button>`)
+    + `<div class="wfu-ch-bar"><i style="width:${x.v / max * 100}%;background:${colour}"></i></div>`
+    + `<div class="wfu-ch-v">${x.v}</div></div>`).join('');
+  return `<div class="wfu-ch"><div class="wfu-ch-h"><span class="wfu-ch-d" style="background:${colour}"></span>`
+    + `<div class="wfu-ch-t"><b>${esc(title)}</b><span>${esc(sub)}</span></div>`
+    + `<div class="wfu-ch-n" style="color:${colour}">${total}</div></div>`
+    + (list.length ? bars : '<p class="wfu-ch-z">Nothing here.</p>') + `</div>`;
+}
+function wfuCharts(rows, seesAll){
+  return `<div class="wfu-charts">`
+    + wfuChart('Overdue', 'Next call date already passed', 'over', '#FF6B81', rows, seesAll)
+    + wfuChart('Today follow-up', 'To be called today', 'due', '#FFC46B', rows, seesAll)
+    + `</div>`;
+}
+// Number lookup. The walk-in list a sales person holds covers only their own customers of the
+// last 60 days, so this asks the server instead, which searches the whole register for anyone.
+const WFU_LK_DOT = { 'Booked': 'ok', 'Test ride done': 'ok', 'Visit planned': 'ok', 'Talked': 'warm', 'Not interested': 'bad' };
+function wfuLkBox(){
+  const L = WFU.lk;
+  return `<div class="wfu-lk"><h3 class="wfu-lk-h">Check a number</h3>
+    <p class="wfu-lk-s">Any customer's mobile number — their status, next call date and every remark.</p>
+    <div class="wfu-lk-r">
+      <input type="tel" inputmode="numeric" maxlength="10" id="wfuLkQ" placeholder="10-digit mobile"
+        aria-label="Customer mobile number" value="${esc(L.q)}">
+      <button type="button" data-wfu-lk="1" ${L.busy ? 'disabled' : ''}>${L.busy ? 'Looking…' : 'Search'}</button>
+    </div>
+    <div class="wfu-lk-out">${wfuLkOut()}</div></div>`;
+}
+function wfuLkOut(){
+  const L = WFU.lk;
+  if (L.err) return `<div class="bil-err">⚠️ ${esc(L.err)}</div>`;
+  if (!L.done) return '';
+  if (!L.hits.length) return `<div class="wfu-lk-none"><b>This number is not in the register</b>
+    <span>No walk-in has been recorded against it. Treat the customer as new.</span></div>`;
+  const today = fmtYmd(new Date());
+  return L.hits.map(h => {
+    const last = h.h.length ? h.h[h.h.length - 1] : null;
+    const closed = last && WFU_CLOSING.indexOf(last.result) >= 0;
+    let pill, line;
+    if (h.bk) { pill = '<span class="wfu-pill green">Booked ✓</span>';
+      line = `Receipt <b>${esc(h.bk.rcpt)}</b> on ${esc(wfuNice(h.bk.date))}`; }
+    else if (closed && last.result === 'Not interested') { pill = '<span class="wfu-pill grey">Dropped</span>';
+      line = `${esc(last.reason || 'Not interested')} · ${esc(wfuNice(String(last.t).slice(0, 10)))}`; }
+    else if (closed) { pill = '<span class="wfu-pill green">Booked ✓</span>'; line = esc(wfuNice(String(last.t).slice(0, 10))); }
+    else if (!last) { pill = '<span class="wfu-pill blue">Open · not called yet</span>'; line = 'No follow-up recorded yet'; }
+    else if (last.next && last.next < today) { const d = wfuDaysBetween(last.next, today);
+      pill = '<span class="wfu-pill red">Open · overdue</span>';
+      line = `Next call was <b>${esc(wfuNice(last.next))}</b> — ${d} day${d === 1 ? '' : 's'} late`; }
+    else { pill = '<span class="wfu-pill amber">Open</span>';
+      line = last.next ? `Next call <b>${esc(wfuNice(last.next))}</b>` : 'No next date set'; }
+    const rows = h.h.slice().reverse().map(x => `<li class="${WFU_LK_DOT[x.result] || ''}">
+        <div class="wfu-lk-1">${esc(x.result)}${x.interest ? `<em>${esc(x.interest)}</em>` : ''}</div>
+        ${x.remark ? `<div class="wfu-lk-2">"${esc(x.remark)}"</div>` : ''}
+        ${x.reason ? `<div class="wfu-lk-2">Reason: <b style="color:#FF6B81">${esc(x.reason)}</b></div>` : ''}
+        <div class="wfu-lk-3">${esc(wfuNice(String(x.t).slice(0, 10)))} ${esc(String(x.t).slice(11))} · ${esc(x.by)}</div></li>`).join('');
+    return `<div class="wfu-lk-card">
+      <div class="wfu-lk-top"><div class="wfu-lk-who"><b>${esc(h.cust)}</b>
+        <span>${esc(h.model || '—')} · ${esc(h.fin || '—')} · Walk-in ${esc(wfuNice(h.date))}</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">${pill}${h.mine
+          ? '<span class="wfu-pill amber">Your customer</span>'
+          : `<span class="wfu-pill blue">${esc(h.exec || '—')}</span>`}</div></div>
+      <div class="wfu-lk-body">
+        <dl class="wfu-lk-kv"><dt>Status</dt><dd>${line}</dd>
+          <dt>Sales person</dt><dd>${esc(h.exec || '—')}</dd>
+          <dt>Calls</dt><dd>${h.h.length} follow-up${h.h.length === 1 ? '' : 's'}</dd>${h.viaAlt
+            ? '<dt>Matched on</dt><dd>Alternate number</dd>' : ''}</dl>
+        ${h.mine ? '' : `<p class="wfu-lk-own">This lead belongs to <b>${esc(h.exec || 'someone else')}</b>. Do not enter the customer again as new.</p>`}
+        ${h.h.length ? `<p class="wfu-lk-hh">All remarks — newest first</p><ol class="wfu-lk-t">${rows}</ol>` : ''}
+      </div></div>`;
+  }).join('');
+}
+async function wfuLkGo(){
+  const box = document.getElementById('wfuLkQ');
+  const raw = ((box ? box.value : WFU.lk.q) || '').replace(/\D/g, '').slice(-10);
+  WFU.lk.q = raw;
+  if (raw.length < 10) { WFU.lk.err = 'Enter the full 10-digit mobile number.'; WFU.lk.done = false; renderWfu(); return; }
+  WFU.lk.err = ''; WFU.lk.busy = true; renderWfu();
+  const res = await api({ action: 'walkinLookup', mob: raw, token: AUTH.token }, 30000);
+  WFU.lk.busy = false;
+  if (res && res.ok) { WFU.lk.hits = res.hits || []; WFU.lk.done = true; WFU.lk.err = ''; }
+  else { WFU.lk.done = false; WFU.lk.hits = [];
+    WFU.lk.err = /unknown action/i.test(String(res && (res.message || res.error) || ''))
+      ? 'The number lookup is not on the server yet.' : (res && (res.message || res.error)) || 'Could not search.'; }
+  renderWfu();
 }
 function wfuCounts(){
   if (!WFU.loaded || !wfuAllowed()) return null;
@@ -14979,9 +15163,8 @@ function renderWfu(){
       <div class="wfu-d">${esc(w.model)} · ${esc(w.fin || '—')} · Walk-in ${esc(wfuNice(w.date))}${WFU.seesAll ? ' · ' + esc(w.exec) : ''} ${intPill(r)}</div>
       <div class="wfu-d">📞 ${esc(wfuFmtMob(w.mob))}${r.alt ? ` · <span class="wfu-alt">Alt: ${esc(wfuFmtMob(r.alt))}</span>` : ''}</div>
       ${lastLine || nextLine ? `<div class="wfu-last">${lastLine}${lastLine && nextLine ? '<br>' : ''}${nextLine}</div>` : ''}${fb}
-      ${r.closed ? '' : `<div class="wfu-acts">${w.mob ? `<a class="bil-btn ghost" href="${wfuTel(w.mob)}">📞 Call</a>` : ''}${r.alt ? `<a class="bil-btn ghost" href="${wfuTel(r.alt)}">📞 Alt</a>` : ''}`
-        + `${w.mob ? `<a class="bil-btn wa" href="${wfuWa(w.mob)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}`
-        + `<button type="button" class="bil-btn" data-wfu-fu="${esc(w.id)}">${r.h.length ? '+ Follow-up' : '1st call'}</button></div>`}</div>`;
+      ${r.closed || r.noReply < WFU_DROP_AFTER ? '' : `<div class="wfu-nudge"><span>📵 Called <b>${r.noReply} times</b>, never reached. Worth dropping?</span></div>`}
+      ${r.closed ? '' : `<div class="wfu-acts"><button type="button" class="bil-btn" data-wfu-fu="${esc(w.id)}">Call</button></div>`}</div>`;
   };
   let team = '';
   if (WFU.seesAll) {
@@ -15000,9 +15183,11 @@ function renderWfu(){
     .map(([k, l]) => `<button type="button" class="${WFU.view === k ? 'on' : ''}" data-wfu-view="${k}">${l}</button>`).join('');
   el.innerHTML = `<div class="bil-top"><p class="bil-sub">${WFU.seesAll ? 'Every walk-in of the last 60 days' : 'Your walk-ins of the last 60 days'} from the walk-in register${WFU.feedback ? '' : ' · financer feedback calls are not shown here'}</p>
       <div class="bil-acts"><button type="button" class="bil-btn ghost" data-wfu-reload="1">${WFU.busy ? 'Loading…' : '↻ Refresh'}</button></div></div>`
+    + wfuLkBox()
     + (WFU.err ? `<div class="bil-err">⚠️ ${esc(WFU.err)}</div>` : '')
     + `<div class="bil-kpis wfu-kpis"><div class="bil-k red"><b>${c.over}</b><span>Overdue</span></div><div class="bil-k amber"><b>${c.due}</b><span>Due today</span></div>`
     + `<div class="bil-k blue"><b>${c.fresh}</b><span>New · not called yet</span></div><div class="bil-k green"><b>${c.booked}</b><span>Booked</span></div></div>`
+    + wfuCharts(WFU.seesAll ? wfuRows() : rows, WFU.seesAll)
     + team
     + `<div class="bil-bar"><div class="bil-seg" role="group" aria-label="Show">${seg}</div>`
     + `<input type="search" id="wfuFind" placeholder="Search name, mobile, model" aria-label="Search walk-ins" value="${esc(WFU.q)}"></div>`
@@ -15011,7 +15196,7 @@ function renderWfu(){
 }
 function wfuOpen(wid){
   const r = wfuRows().find(x => x.w.id === wid); if (!r) return;
-  WFU.edit = { r, result: '', interest: '', next: '', remark: '', alt: r.alt || '' };
+  WFU.edit = { r, result: '', interest: '', next: '', remark: '', alt: r.alt || '', reason: '' };
   let m = document.getElementById('wfuModal');
   if (!m) { m = document.createElement('div'); m.id = 'wfuModal'; m.className = 'bil-modal wfu-modal'; document.body.appendChild(m); }
   wfuPaint(); m.style.display = 'flex';
@@ -15023,13 +15208,17 @@ function wfuPaint(){
   const closing = WFU_CLOSING.indexOf(e.result) >= 0;
   const today = fmtYmd(new Date()), max = (() => { const d = new Date(); d.setDate(d.getDate() + 60); return fmtYmd(d); })();
   const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return fmtYmd(d); };
-  const hist = r.h.slice().reverse().map(h => `<div class="wfu-h"><b>${esc(wfuNice(h.t))} ${esc(String(h.t).slice(11, 16))}</b> · ${esc(h.result)}${h.interest ? ' · ' + esc(h.interest) : ''}${h.remark ? ` · "${esc(h.remark)}"` : ''}${h.next ? ' · next ' + esc(wfuNice(h.next)) : ''}${WFU.seesAll && h.by ? ' · ' + esc(h.by) : ''}</div>`).join('');
+  const hist = r.h.slice().reverse().map(h => `<div class="wfu-h"><b>${esc(wfuNice(h.t))} ${esc(String(h.t).slice(11, 16))}</b> · ${esc(h.result)}${h.reason ? ' · ' + esc(h.reason) : ''}${h.interest ? ' · ' + esc(h.interest) : ''}${h.remark ? ` · "${esc(h.remark)}"` : ''}${h.next ? ' · next ' + esc(wfuNice(h.next)) : ''}${WFU.seesAll && h.by ? ' · ' + esc(h.by) : ''}</div>`).join('');
   m.innerHTML = `<div class="bil-mc wfu-mc" role="dialog" aria-modal="true" aria-labelledby="wfuMt">
-    <h3 id="wfuMt">${first ? '1st call' : 'Follow-up'} · ${esc(w.cust)}</h3>
+    <h3 id="wfuMt">Follow-up · ${esc(w.cust)}</h3>
     <p class="bil-md">${esc(w.model)} · ${esc(w.fin || '—')} · Walk-in ${esc(wfuNice(w.date))}</p>
     <div class="wfu-acts wfu-callrow">${w.mob ? `<a class="bil-btn" href="${wfuTel(w.mob)}">📞 Call ${esc(wfuFmtMob(w.mob))}</a>` : '<span class="bil-hint">No mobile number on this walk-in.</span>'}${(e.alt || r.alt) ? `<a class="bil-btn ghost" href="${wfuTel(e.alt || r.alt)}">📞 Alt ${esc(wfuFmtMob(e.alt || r.alt))}</a>` : ''}</div>
+    ${r.noReply >= WFU_DROP_AFTER ? `<div class="wfu-nudge"><span>📵 Called <b>${r.noReply} times</b>, never reached. Worth dropping?</span>
+      <button type="button" data-wfu-drop="1">Drop this one</button></div>` : ''}
     <div class="wfu-lb">What happened?</div>
     <div class="wfu-chips">${WFU_RESULTS.map(([k, ic]) => `<button type="button" class="${e.result === k ? 'on' : ''}" data-wfu-res="${esc(k)}">${ic} ${esc(k)}</button>`).join('')}</div>
+    ${e.result === 'Not interested' ? `<div class="wfu-lb">Why? <span class="wfu-req">required</span></div>
+    <div class="wfu-chips">${WFU_LOST.map(t => `<button type="button" class="${e.reason === t ? 'on' : ''}" data-wfu-why="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
     <div class="wfu-lb">How interested? ${needInt ? '<span class="wfu-req">required — first talk with the customer</span>' : r.interest ? `<span class="wfu-opt">now ${esc(r.interest)} · change if it moved</span>` : '<span class="wfu-opt">optional</span>'}</div>
     <div class="wfu-chips int">${WFU_INTEREST.map(([k, ic]) => `<button type="button" class="${e.interest === k ? 'on ' + k.toLowerCase() : ''}" data-wfu-int="${esc(k)}">${ic} ${esc(k)}</button>`).join('')}</div>
     <div class="wfu-lb">Alternate number <span class="wfu-opt">optional</span></div>
@@ -15059,15 +15248,18 @@ function wfuValidate(){
   const closing = WFU_CLOSING.indexOf(e.result) >= 0;
   const n = document.getElementById('wfuNext'); if (n) e.next = n.value;
   const today = fmtYmd(new Date());
-  const ok = !!e.result && (!needInt || !!e.interest) && altOk && (closing || (e.next && e.next >= today));
+  const needWhy = e.result === 'Not interested' && !e.reason;
+  const ok = !!e.result && (!needInt || !!e.interest) && !needWhy && altOk && (closing || (e.next && e.next >= today));
   const save = document.getElementById('wfuSave'); if (save) save.disabled = !ok;
 }
 async function wfuSave(){
   const e = WFU.edit; if (!e) return;
   const save = document.getElementById('wfuSave'); if (save) { save.disabled = true; save.textContent = 'Saving…'; }
   const alt = wfuAltDigits(document.getElementById('wfuAlt').value);
+  const rmEl = document.getElementById('wfuRemark');
   const params = { action: 'walkinFollowup', token: AUTH.token, wid: e.r.w.id, result: e.result, interest: e.interest,
-    next: WFU_CLOSING.indexOf(e.result) >= 0 ? '' : e.next, remark: (document.getElementById('wfuRemark').value || '').trim() };
+    next: WFU_CLOSING.indexOf(e.result) >= 0 ? '' : e.next, remark: (rmEl ? rmEl.value : e.remark || '').trim(),
+    reason: e.reason || '' };
   if (alt && alt !== e.r.alt) params.alt = alt;
   if (!alt && e.r.alt) params.altClear = '1';
   const res = await api(params, 30000);
@@ -15087,6 +15279,7 @@ document.addEventListener('click', (ev) => {
   const t = ev.target;
   const fu = t.closest('[data-wfu-fu]'); if (fu) { wfuOpen(fu.dataset.wfuFu); return; }
   const v = t.closest('[data-wfu-view]'); if (v) { WFU.view = v.dataset.wfuView; renderWfu(); return; }
+  if (t.closest('[data-wfu-lk]')) { wfuLkGo(); return; }
   const pe = t.closest('[data-wfu-person]'); if (pe) { WFU.person = pe.dataset.wfuPerson; renderWfu(); return; }
   if (t.closest('[data-wfu-reload]')) { wfuLoad(); return; }
   if (!WFU.edit) return;
@@ -15095,6 +15288,11 @@ document.addEventListener('click', (ev) => {
   const rs = t.closest('[data-wfu-res]'); if (rs) { keep(); WFU.edit.result = rs.dataset.wfuRes; wfuPaint(); return; }
   const it = t.closest('[data-wfu-int]'); if (it) { keep(); WFU.edit.interest = WFU.edit.interest === it.dataset.wfuInt ? '' : it.dataset.wfuInt; wfuPaint(); return; }
   const nx = t.closest('[data-wfu-next]'); if (nx) { const n = document.getElementById('wfuNext'); if (n) { n.value = nx.dataset.wfuNext; WFU.edit.next = n.value; } wfuValidate(); return; }
+  const wy = t.closest('[data-wfu-why]'); if (wy) { keep(); WFU.edit.reason = wy.dataset.wfuWhy; wfuPaint(); return; }
+  if (t.closest('[data-wfu-drop]')) { keep();
+    WFU.edit.result = 'Not interested';
+    WFU.edit.reason = 'No answer after ' + WFU.edit.r.noReply + ' calls';
+    wfuPaint(); wfuSave(); return; }
   const rk = t.closest('[data-wfu-rmk]'); if (rk) { const ta = document.getElementById('wfuRemark'); if (ta) { ta.value = (ta.value.trim() ? ta.value.trim() + ', ' : '') + rk.dataset.wfuRmk; WFU.edit.remark = ta.value; } return; }
   if (t.closest('[data-wfu-close]') || t.id === 'wfuModal') { wfuClose(); return; }
   if (t.id === 'wfuSave') { wfuSave(); return; }
@@ -15103,9 +15301,14 @@ document.addEventListener('input', (ev) => {
   if (ev.target.id === 'wfuFind') {
     WFU.q = ev.target.value; const pos = ev.target.selectionStart; renderWfu();
     const f = document.getElementById('wfuFind'); if (f) { f.focus(); try { f.setSelectionRange(pos, pos); } catch (er) {} }
+  } else if (ev.target.id === 'wfuLkQ') {
+    WFU.lk.q = ev.target.value;
   } else if (WFU.edit && ['wfuAlt', 'wfuNext', 'wfuRemark'].indexOf(ev.target.id) >= 0) wfuValidate();
 });
-document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && WFU.edit) wfuClose(); });
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && WFU.edit) wfuClose();
+  if (ev.key === 'Enter' && ev.target && ev.target.id === 'wfuLkQ') { ev.preventDefault(); wfuLkGo(); }
+});
 
 let RP_Q = '';
 // One plain line per report, shown when "What each report means" is switched on.
